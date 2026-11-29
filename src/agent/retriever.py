@@ -237,8 +237,26 @@ class HybridGuidelineRetriever:
 
             encoder = SentenceTransformer(os.environ["MCDSS_DENSE_MODEL"], local_files_only=True)
             self.embedding_fn = lambda text: encoder.encode(text, normalize_embeddings=True).tolist()
+        # Label of the query encoder actually used for the dense branch (reported in metadata).
+        if embedding_fn is not None:
+            self.dense_encoder = "caller_supplied"
+        elif self.embedding_fn is not None:
+            self.dense_encoder = os.environ["MCDSS_DENSE_MODEL"]
+        else:
+            self.dense_encoder = None
         if self.embedding_fn is None and self.qdrant_client is not None:
-            self.embedding_fn = _hashed_dense_fallback
+            # Hashed vectors do not share the embedding space of a corpus ingested with a
+            # sentence-transformer, so their similarity scores are not semantic retrieval.
+            # Without the matching encoder the dense branch is disabled (BM25-only) unless the
+            # experimental hashed mode is requested explicitly (e.g. for a hash-ingested corpus).
+            if os.getenv("MCDSS_ALLOW_HASHED_DENSE") == "1":
+                self.embedding_fn = _hashed_dense_fallback
+                self.dense_encoder = "hashed_experimental_not_semantic"
+            else:
+                logger.warning(
+                    "Qdrant is configured but no matching dense encoder (MCDSS_DENSE_MODEL) is set; "
+                    "dense retrieval disabled, using BM25 only."
+                )
 
     def _tokenize(self, text: str) -> List[str]:
         """Simple lower-case word tokenizer."""
@@ -330,8 +348,17 @@ class HybridGuidelineRetriever:
                 # Keep sparse fallback resilient only when strict_qdrant=False
                 dense = []
 
+        if dense:
+            mode = "hybrid_rrf_hashed_experimental" if self.dense_encoder == "hashed_experimental_not_semantic" else "hybrid_rrf"
+        elif dense_error:
+            mode = "bm25_fallback_on_error"
+        elif self.qdrant_client is not None and self.embedding_fn is None:
+            mode = "bm25_only_no_dense_encoder"
+        else:
+            mode = "bm25_only"
         self.last_retrieval_metadata = {
-            "mode": "hybrid_rrf" if dense else ("bm25_fallback_on_error" if dense_error else "bm25_only"),
+            "mode": mode,
+            "dense_encoder": self.dense_encoder,
             "qdrant_configured": self.qdrant_client is not None,
             "dense_hit_count": len(dense),
             "dense_error": dense_error,

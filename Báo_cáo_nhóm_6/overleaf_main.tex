@@ -1,0 +1,1643 @@
+% ==============================================================================
+% KHÓA LUẬN TỐT NGHIỆP M-CDSS (CHUẨN TRIPOD-AI & PROBAST)
+% ĐỊNH DẠNG CHỮ ĐEN & TEMPLATE KHÓA LUẬN (1 FILE .TEX DUY NHẤT CHO OVERLEAF)
+% Biên dịch trên Overleaf bằng: pdfLaTeX
+% ==============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- 1. Ngôn ngữ & Mã hóa Font chữ Tiếng Việt ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[english,vietnamese]{babel}
+\usepackage{adjustbox}
+% --- 2. Bố cục Trang & Lề giấy Chuẩn Khóa luận A4 ---
+\usepackage[
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3.2cm,
+    right=2.0cm,
+    headheight=16pt,
+    footskip=1.2cm
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{1.2em}
+
+% --- 3. Toán học & Ký hiệu Khoa học ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bm}
+\usepackage{mathtools}
+
+% --- 4. Bảng biểu, Danh sách & Định dạng ---
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\newcommand{\stk}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+\newcommand{\stkl}[1]{\begin{tabular}[c]{@{}l@{}}#1\end{tabular}}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\captionsetup{
+    font=small,
+    labelfont={bf,color=black},
+    textfont={color=black},
+    labelsep=period,
+    skip=6pt
+}
+
+% --- 5. Bảng màu Đen Chuẩn Khóa Luận ---
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{mcdssPrimary}{HTML}{000000}    % Đen tuyền cho tiêu đề và chữ
+\definecolor{mcdssSecondary}{HTML}{1E293B}  % Xám than đậm
+\definecolor{mcdssAccent}{HTML}{334155}     % Xám đậm
+\definecolor{mcdssDanger}{HTML}{000000}     % Đen
+\definecolor{mcdssBgLight}{HTML}{F8FAFC}    % Nền xám rất nhạt cho hộp/bảng
+\definecolor{mcdssBorder}{HTML}{64748B}     % Viền xám đậm
+\definecolor{mcdssTextDark}{HTML}{000000}   % Chữ đen
+
+% --- 6. Đồ họa Vector TikZ ---
+\usepackage{graphicx}
+\graphicspath{{figures/}{figures/generated/}{./}}
+\usepackage{tikz}
+\usetikzlibrary{
+    shapes.geometric,
+    shapes.multipart,
+    arrows.meta,
+    positioning,
+    calc,
+    fit,
+    backgrounds
+}
+
+\tikzset{
+    >=Stealth,
+    mcdssBox/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=black,
+        line width=0.8pt,
+        fill=white,
+        text width=3.4cm,
+        minimum height=1.1cm,
+        align=center,
+        font=\footnotesize\sffamily\color{black}
+    },
+    mcdssService/.style={
+        rectangle,
+        rounded corners=5pt,
+        draw=black,
+        line width=0.9pt,
+        fill=mcdssBgLight,
+        text width=3.8cm,
+        minimum height=1.3cm,
+        align=center,
+        font=\footnotesize\sffamily\bfseries\color{black}
+    },
+    mcdssAgent/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=black,
+        line width=0.8pt,
+        fill=gray!8,
+        text width=3.2cm,
+        minimum height=1.1cm,
+        align=center,
+        font=\footnotesize\sffamily\color{black}
+    },
+    mcdssGroup/.style={
+        rectangle,
+        rounded corners=6pt,
+        draw=black!60,
+        dashed,
+        line width=0.8pt,
+        inner sep=8pt
+    },
+    mcdssArrow/.style={
+        ->,
+        line width=0.8pt,
+        draw=black
+    },
+    mcdssDashedArrow/.style={
+        ->,
+        dashed,
+        line width=0.8pt,
+        draw=black!75
+    }
+}
+
+% --- 7. Hộp Thông tin & Mã nguồn ---
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\footnotesize\color{black},
+    backgroundcolor=\color{mcdssBgLight},
+    frame=single,
+    rulecolor=\color{black!50},
+    breaklines=true,
+    captionpos=b,
+    numbers=left,
+    numberstyle=\tiny\color{black!60},
+    keywordstyle=\color{black}\bfseries,
+    commentstyle=\color{black!70}\itshape,
+    stringstyle=\color{black}
+}
+
+\newenvironment{clinicalbox}[1]{%
+    \par\vspace{0.5em}\noindent
+    \begin{tabular}{|p{0.95\textwidth}|}
+    \hline
+    \rowcolor{mcdssBgLight}
+    \textbf{\color{black}#1} \\[0.3ex]
+}{%
+    \\ \hline
+    \end{tabular}\par\vspace{0.5em}
+}
+
+% --- 8. Định dạng Tiêu đề Chương & Mục (Chữ đen, không dùng titlesec cho chapter để tránh lỗi lặp vô hạn) ---
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{8\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \large\bfseries\color{black} CHƯƠNG \thechapter \par\nobreak
+        \vskip 6\p@
+    \fi
+    \interlinepenalty\@M
+    \LARGE \bfseries \color{black} #1\par\nobreak
+    \vskip 6\p@
+    \hrule height 1.0pt
+    \vskip 18\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{8\p@}%
+  {\parindent \z@ \centering
+    \normalfont
+    \interlinepenalty\@M
+    \LARGE \bfseries \color{black} #1\par\nobreak
+    \vskip 16\p@
+  }}
+\makeatother
+
+\usepackage{titlesec}
+\titleformat{\section}
+    {\normalfont\Large\bfseries\color{black}}
+    {\thesection}{0.6em}{}
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\color{black}}
+    {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries\color{black}}
+    {\thesubsubsection}{0.6em}{}
+
+% --- 9. Header & Footer (Chữ đen) ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{black}}
+\fancyfoot[C]{\footnotesize\color{black}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\footnotesize\color{black}\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- 10. Siêu liên kết màu đen ---
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black
+]{hyperref}
+
+
+% --- SỐ LIỆU TỰ ĐỘNG TỪ RESULTS/REGISTRY.JSON ---
+% AUTO-GENERATED by scripts/export_latex_tables.py from results/registry.json. Do not edit.
+\newcommand{\aucLRTab}{0.945}
+\newcommand{\aucsdLRTab}{0.000}
+\newcommand{\eceLRTab}{0.078}
+\newcommand{\deltaLRTab}{+0.013}
+\newcommand{\deltaciLRTab}{[-0.005; 0.033]}
+\newcommand{\pLRTab}{0.456}
+\newcommand{\aucCatBoost}{0.925}
+\newcommand{\aucsdCatBoost}{0.003}
+\newcommand{\eceCatBoost}{0.061}
+\newcommand{\deltaCatBoost}{+0.033}
+\newcommand{\deltaciCatBoost}{[0.014; 0.053]}
+\newcommand{\pCatBoost}{0.010}
+\newcommand{\aucFTT}{0.929}
+\newcommand{\aucsdFTT}{0.019}
+\newcommand{\eceFTT}{0.092}
+\newcommand{\deltaFTT}{+0.010}
+\newcommand{\deltaciFTT}{[-0.008; 0.027]}
+\newcommand{\pFTT}{0.516}
+\newcommand{\aucTfidf}{0.917}
+\newcommand{\aucsdTfidf}{0.000}
+\newcommand{\eceTfidf}{0.094}
+\newcommand{\deltaTfidf}{+0.041}
+\newcommand{\deltaciTfidf}{[0.019; 0.065]}
+\newcommand{\pTfidf}{0.009}
+\newcommand{\aucBertFrozen}{0.899}
+\newcommand{\aucsdBertFrozen}{0.027}
+\newcommand{\eceBertFrozen}{0.116}
+\newcommand{\deltaBertFrozen}{+0.054}
+\newcommand{\deltaciBertFrozen}{[0.029; 0.080]}
+\newcommand{\pBertFrozen}{0.009}
+\newcommand{\aucBertFT}{0.975}
+\newcommand{\aucsdBertFT}{0.004}
+\newcommand{\eceBertFT}{0.072}
+\newcommand{\deltaBertFT}{-0.020}
+\newcommand{\deltaciBertFT}{[-0.033; -0.008]}
+\newcommand{\pBertFT}{0.012}
+\newcommand{\aucConcat}{0.929}
+\newcommand{\aucsdConcat}{0.021}
+\newcommand{\eceConcat}{0.116}
+\newcommand{\deltaConcat}{+0.066}
+\newcommand{\deltaciConcat}{[0.048; 0.086]}
+\newcommand{\pConcat}{0.009}
+\newcommand{\aucXattn}{0.956}
+\newcommand{\aucsdXattn}{0.008}
+\newcommand{\eceXattn}{0.081}
+\newcommand{\aucXattnFT}{0.961}
+\newcommand{\aucsdXattnFT}{0.015}
+\newcommand{\eceXattnFT}{0.106}
+\newcommand{\deltaXattnFT}{+0.000}
+\newcommand{\deltaciXattnFT}{[-0.010; 0.010]}
+\newcommand{\pXattnFT}{0.930}
+\newcommand{\aucEnsemble}{0.978}
+\newcommand{\aucsdEnsemble}{0.003}
+\newcommand{\eceEnsemble}{0.116}
+\newcommand{\deltaEnsemble}{-0.024}
+\newcommand{\deltaciEnsemble}{[-0.035; -0.013]}
+\newcommand{\pEnsemble}{0.009}
+\newcommand{\rqtwoTfidfFull}{0.917}
+\newcommand{\rqtwoBertFTFull}{0.974}
+\newcommand{\rqtwoBertFrozenFull}{0.895}
+\newcommand{\rqtwoXattnFull}{0.954}
+\newcommand{\rqtwoTfidfNumMasked}{0.541}
+\newcommand{\rqtwoBertFTNumMasked}{0.679}
+\newcommand{\rqtwoBertFrozenNumMasked}{0.655}
+\newcommand{\rqtwoXattnNumMasked}{0.920}
+\newcommand{\rqtwoTfidfNoVitals}{0.885}
+\newcommand{\rqtwoBertFTNoVitals}{0.905}
+\newcommand{\rqtwoBertFrozenNoVitals}{0.923}
+\newcommand{\rqtwoXattnNoVitals}{0.965}
+\newcommand{\rqtwoTfidfNarrative}{0.826}
+\newcommand{\rqtwoBertFTNarrative}{0.776}
+\newcommand{\rqtwoBertFrozenNarrative}{0.777}
+\newcommand{\rqtwoXattnNarrative}{0.917}
+\newcommand{\eceUncal}{0.079}
+\newcommand{\eceTemp}{0.077}
+\newcommand{\deploySeed}{101}
+\newcommand{\testN}{302}
+\newcommand{\cvLRTab}{0.909}
+\newcommand{\cvsdLRTab}{0.021}
+\newcommand{\cvminLRTab}{0.883}
+\newcommand{\cvCatBoost}{0.892}
+\newcommand{\cvsdCatBoost}{0.036}
+\newcommand{\cvminCatBoost}{0.842}
+\newcommand{\cvTfidf}{0.904}
+\newcommand{\cvsdTfidf}{0.084}
+\newcommand{\cvminTfidf}{0.759}
+\newcommand{\cvBertFrozen}{0.833}
+\newcommand{\cvsdBertFrozen}{0.064}
+\newcommand{\cvminBertFrozen}{0.772}
+\newcommand{\cvBertFT}{0.894}
+\newcommand{\cvsdBertFT}{0.148}
+\newcommand{\cvminBertFT}{0.633}
+\newcommand{\cvXattn}{0.949}
+\newcommand{\cvsdXattn}{0.016}
+\newcommand{\cvminXattn}{0.933}
+\newcommand{\cvEnsemble}{0.931}
+\newcommand{\cvsdEnsemble}{0.066}
+\newcommand{\cvminEnsemble}{0.816}
+\newcommand{\tmpBertFrozen}{0.879}
+\newcommand{\tmpCatBoost}{0.936}
+\newcommand{\tmpTfidf}{0.904}
+\newcommand{\tmpXattn}{0.879}
+\newcommand{\testSourcePatients}{62}
+\newcommand{\allSourcePatients}{478}
+\newcommand{\ragRecallOne}{0.700}
+\newcommand{\ragRecallThree}{0.883}
+\newcommand{\ragRecallFive}{0.967}
+\newcommand{\ragMRR}{0.791}
+\newcommand{\ragNDCG}{0.802}
+\newcommand{\ragDenseRecallOne}{0.550}
+\newcommand{\ragDenseRecallThree}{0.633}
+\newcommand{\ragDenseRecallFive}{0.683}
+\newcommand{\ragDenseMRR}{0.610}
+\newcommand{\ragDenseNDCG}{0.588}
+\newcommand{\ragBmRecallOne}{0.900}
+\newcommand{\ragBmRecallThree}{0.983}
+\newcommand{\ragBmRecallFive}{0.983}
+\newcommand{\ragBmMRR}{0.935}
+\newcommand{\ragBmNDCG}{0.937}
+\newcommand{\ragQueries}{60}
+\newcommand{\ragKappa}{0.945}
+\newcommand{\ragChunks}{64}
+\newcommand{\ragCases}{50}
+\newcommand{\ragClaims}{200}
+\newcommand{\ragGrounded}{199}
+\newcommand{\ragSpanMatch}{1.00}
+\newcommand{\ragProbes}{50/50}
+\newcommand{\ragNotesSource}{data/processed\_rebuilt\_strict/test.parquet}
+\newcommand{\ragManualChecked}{20}
+\newcommand{\ragManualVerified}{17}
+\newcommand{\ragManualPrecision}{85.0\%}
+\newcommand{\latPfiftyMultimodal}{782}
+\newcommand{\latPninetyfiveMultimodal}{943}
+\newcommand{\latStatusMultimodal}{200}
+\newcommand{\latPfiftyBaseline}{203}
+\newcommand{\latPninetyfiveBaseline}{332}
+\newcommand{\latStatusBaseline}{200}
+\newcommand{\latPfiftyExplain}{19}
+\newcommand{\latPninetyfiveExplain}{28}
+\newcommand{\latStatusExplain}{200}
+\newcommand{\latMode}{in\_process\_asgi\_testclient}
+\newcommand{\latDevice}{Windows 11 -- AMD64 -- CPU (20 logical cores)}
+
+% AUTO-GENERATED by scripts/export_latex_tables.py from results/registry.json. Do not edit.
+\newcommand{\rqthreeBestDelta}{+0.060}
+\newcommand{\rqthreeBestRho}{0.25}
+\newcommand{\rqthreeBestSigma}{1}
+\newcommand{\rqthreeBaseDelta}{-0.005}
+\newcommand{\rqthreePositive}{9/15}
+
+
+\begin{document}
+\selectlanguage{vietnamese}
+\color{black}
+
+
+\sloppy
+% ---------------- Trang bìa ----------------
+\begin{titlepage}
+
+% ================== VIỀN TRANG ==================
+\begin{tikzpicture}[overlay,remember picture]
+	\draw [line width=3pt,rounded corners=0pt]
+	($ (current page.north west) + (25mm,-25mm) $)
+	rectangle
+	($ (current page.south east) + (-15mm,25mm) $);
+	
+	\draw [line width=1pt,rounded corners=0pt]
+	($ (current page.north west) + (26.5mm,-26.5mm) $)
+	rectangle
+	($ (current page.south east) + (-16.5mm,26.5mm) $);
+\end{tikzpicture}
+
+% ================== NỘI DUNG ==================
+\begin{center}
+
+% Dịch toàn bộ nội dung sang phải 5mm
+\hspace*{5mm}
+\begin{minipage}{\textwidth}
+\begin{center}
+
+% ================== TRƯỜNG ==================
+{\large\textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}}\\
+{\large\textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}}
+
+\vspace{0.7cm}
+
+% ================== LOGO ==================
+\includegraphics[width=0.18\linewidth]{figures/uet}
+
+\vspace{0.35cm}
+
+% ================== NHÓM ==================
+{\large\textbf{NHÓM 6}}
+
+\vspace{0.75cm}
+
+% ================== TÊN BÁO CÁO ==================
+{\LARGE\textbf{BÁO CÁO}}
+
+\vspace{0.35cm}
+
+% ================== TÊN ĐỀ TÀI ==================
+{\Large\textbf{Multimodal Clinical Decision Support System}}\\[0.35cm]
+
+
+
+\vspace{0.35cm}
+
+% ================== NGÀNH ==================
+{\large\textbf{Ngành: Công nghệ thông tin}}
+
+\vspace{0.9cm}
+
+
+\vspace{0.65cm}
+
+% ================== THÀNH VIÊN ==================
+{\normalsize Thành viên nhóm:}
+
+\vspace{0.3cm}
+
+{\normalsize
+\textbf{Nguyễn Nho Dương: 23020034}\\[0.3cm]
+\textbf{Lê Tuấn Cảnh: 23020013}\\[0.3cm]
+\textbf{Nguyễn Văn Cường: 23020019}
+}
+
+\end{center}
+\end{minipage}
+
+\end{center}
+
+\vfill
+
+% ================== HÀ NỘI - 2026 ==================
+\begin{center}
+	{\hspace*{10mm}\large\textbf{HÀ NỘI - 2026}}
+\end{center}
+
+\end{titlepage}
+
+\cleardoublepage
+
+
+
+% ==============================================================================
+% PHẦN MỞ ĐẦU (FRONTMATTER)
+% ==============================================================================
+
+
+\chapter*{Tóm Tắt}
+\addcontentsline{toc}{chapter}{Tóm Tắt}
+
+Các mô hình trí tuệ nhân tạo hỗ trợ chẩn đoán từ hồ sơ sức khỏe điện tử thường gặp nguy cơ sai lệch cao do rò rỉ dữ liệu, trong khi lợi ích của việc kết hợp dữ liệu bảng với ghi chú lâm sàng ít khi được đối chứng công bằng với các phương pháp đơn giản hơn. Trong báo cáo này, chúng tôi xây dựng và đánh giá một hệ thống hỗ trợ chẩn đoán phân biệt bốn bệnh lý hô hấp -- tim mạch phổ biến (hen phế quản, COPD, suy tim và viêm phổi) bằng mô hình dung hợp chú ý chéo FT-Transformer kết hợp Bio\_ClinicalBERT trên tập dữ liệu bán tổng hợp có kiểm soát rò rỉ chặt chẽ ở cả cấp độ bệnh nhân và nội dung ghi chú.
+
+Kết quả thực nghiệm so sánh công bằng cho thấy: trên tập kiểm thử độc lập, mô hình dung hợp chú ý chéo chưa vượt qua được mô hình chỉ dùng văn bản tinh chỉnh hay phương pháp kết hợp trung bình đơn giản; tuy nhiên, khi kiểm định chéo theo nhóm bệnh nhân, mô hình dung hợp lại thể hiện độ ổn định cao nhất. Phân tích sâu hơn bằng cách che toàn bộ con số trong bệnh án cho thấy hiệu năng cao của mô hình văn bản chủ yếu bắt nguồn từ việc đọc lại các chỉ số sinh hiệu và tuổi được chép vào ghi chú. Ngược lại, mô phỏng có kiểm soát khẳng định kiến trúc dung hợp thực sự phát huy hiệu quả khi văn bản mang thông tin triệu chứng riêng biệt và dữ liệu bảng bị nhiễu. Bên cạnh đánh giá mô hình, nhóm còn phát triển nguyên mẫu phần mềm hoàn chỉnh có khả năng hiệu chuẩn xác suất và giải trình dựa trên phác đồ y khoa, neo trực tiếp bằng chứng vào đúng vị trí ký tự trong bệnh án. Toàn bộ kết luận hiện chỉ áp dụng trên tập dữ liệu bán tổng hợp và cần được kiểm chứng thêm trên dữ liệu bệnh viện thực tế trước khi ứng dụng lâm sàng.
+
+
+\vspace{0.6em}
+\noindent\textbf{Từ khóa:} hồ sơ sức khỏe điện tử, dung hợp đa phương thức, chú ý chéo, học lối tắt, rò rỉ dữ liệu, hiệu chuẩn xác suất, truy xuất tăng cường, TRIPOD+AI.
+
+\cleardoublepage
+
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\cleardoublepage
+
+
+% ==============================================================================
+% NỘI DUNG CHÍNH (MAINMATTER)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+% Phân mục 01: Mở đầu (Introduction) – THÀNH VIÊN 1, Backlog 10 Nhiệm vụ 1.1
+% ==============================================================================
+\chapter{Mở Đầu}
+\label{sec:introduction}
+
+\section{Bối cảnh lâm sàng và thách thức chẩn đoán phân biệt}
+Khó thở cấp và bán cấp là một trong những lý do nhập viện và khám cấp cứu phổ biến nhất ở người trưởng thành, đặc biệt tại tuyến chăm sóc ban đầu và khoa cấp cứu. Bốn nguyên nhân tim mạch -- hô hấp thường gặp nhưng có biểu hiện lâm sàng chồng lấp rõ rệt gồm: hen phế quản (asthma), bệnh phổi tắc nghẽn mạn tính (COPD), suy tim (heart failure) và viêm phổi (PNEUMONIA) mắc phải cộng đồng . Dù các bệnh lý này đều có thể biểu hiện bằng khó thở, thở nhanh, ran phổi hoặc giảm oxy máu, hướng xử trí ban đầu lại khác biệt căn bản: thuốc giãn phế quản và corticosteroid cho đợt cấp hen hoặc COPD, thuốc lợi tiểu và giãn mạch cho suy tim mất bù, và kháng sinh sớm cho viêm phổi. Chẩn đoán phân biệt chậm trễ hoặc nhầm lẫn ngay tại thời điểm tiếp nhận ban đầu có thể dẫn đến điều trị không phù hợp, làm tăng nguy cơ biến cố bất lợi và chi phí y tế.
+
+Trong thực hành hiện đại, hồ sơ sức khỏe điện tử (EHR) lưu trữ đồng thời hai nguồn thông tin về lý thuyết bổ sung cho nhau: (i) \textbf{dữ liệu bảng có cấu trúc} gồm nhân khẩu học, chỉ số sinh hiệu (huyết áp, nhịp tim, nhịp thở, thân nhiệt, $\text{SpO}_2$), xét nghiệm máu cơ bản (bạch cầu WBC, protein phản ứng C -- CRP) và tiền sử bệnh nền; và (ii) \textbf{ghi chú lâm sàng tự do} ghi lại bệnh sử, diễn tiến triệu chứng, yếu tố khởi phát và ghi nhận khám thực thể của bác sĩ. Việc kết hợp hiệu quả hai nguồn dữ liệu này là động lực tự nhiên cho các hệ thống hỗ trợ quyết định lâm sàng đa phương thức (Multimodal Clinical Decision Support System -- M-CDSS).
+
+\section{Khoảng trống trong y văn AI y tế và động lực nghiên cứu}
+Mặc dù số lượng công bố về mô hình chẩn đoán dựa trên trí tuệ nhân tạo (AI) và EHR tăng nhanh, chất lượng phương pháp luận của các nghiên cứu này vẫn còn nhiều hạn chế nghiêm trọng. Tổng quan hệ thống của Hunik và cộng sự \cite{hunik2024diagnostic} về các mô hình chẩn đoán dựa trên AI và EHR trong chăm sóc ban đầu đã sàng lọc 10.657 bản ghi và chỉ chọn được 15 nghiên cứu đủ điều kiện; khi thẩm định bằng công cụ PROBAST \cite{collins2021protocol}, không một nghiên cứu nào đạt mức nguy cơ sai lệch thấp, chủ yếu do mô tả thiếu minh bạch về dữ liệu, xử lý khuyết thiếu và kiểm soát rò rỉ. Các tác giả kết luận chưa có mô hình nào sẵn sàng triển khai lâm sàng.
+
+Để khắc phục tình trạng này, các hướng dẫn quốc tế mới như \textbf{TRIPOD+AI} \cite{collins2024tripod} và \textbf{PROBAST+AI} \cite{probastai2024bmj} nhấn mạnh yêu cầu báo cáo minh bạch, hiệu chuẩn xác suất dự đoán, kiểm soát rò rỉ dữ liệu và đánh giá lợi ích ròng lâm sàng. Song song đó, y văn học máy chỉ ra hai cạm bẫy phổ biến khiến hiệu năng mô hình bị thổi phồng giả tạo:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{Học lối tắt (\textit{shortcut learning}) và rò rỉ dữ liệu:} Mô hình có thể đạt AUROC rất cao nhờ khai thác các tín hiệu giả hoặc biến hậu kiểm thay vì quy luật bệnh học thực sự \cite{geirhos2020shortcut,kapoor2023leakage}.
+  \item \textbf{Thiếu so sánh công bằng trong học máy đa phương thức:} Các khảo sát trong y khoa \cite{huang2020multimodal,kline2022multimodal} ghi nhận lợi ích của dung hợp đa phương thức thường được báo cáo mà thiếu đối chứng với các mô hình đơn phương thức mạnh hoặc các phương án kết hợp đơn giản như ensemble xác suất, cũng như thiếu đồng bộ về chế độ huấn luyện backbone.
+\end{itemize}
+
+Nghiên cứu này khởi đầu từ mục tiêu xây dựng nguyên mẫu M-CDSS dung hợp FT-Transformer \cite{gorishniy2021revisiting} cho dữ liệu bảng và Bio\_ClinicalBERT \cite{alsentzer2019publicly} cho ghi chú lâm sàng bằng cơ chế chú ý chéo có cổng (gated cross-attention), tích hợp hiệu chuẩn xác suất \cite{guo2017calibration} và lớp giải trình truy xuất phác đồ neo vào vị trí ký tự. Tuy nhiên, trong quá trình kiểm toán dữ liệu, nhóm phát hiện ghi chú trong tập dữ liệu bán tổng hợp Synthea \cite{walonoski2018synthea} + MTSamples \cite{mtsamples2012} có chèn lại chính các giá trị sinh hiệu ở phần đầu. Phát hiện này thúc đẩy nghiên cứu chuyển từ việc chỉ tối ưu điểm số sang trả lời một bộ câu hỏi nghiên cứu đăng ký trước nhằm kiểm chứng bản chất tín hiệu và điều kiện thực sự để dung hợp có ích.
+
+\section{Mục tiêu, câu hỏi nghiên cứu và đóng góp chính}
+Theo kế hoạch phân tích đăng ký trước (Mục~\ref{sec:methodology}), nghiên cứu trả lời năm câu hỏi trọng tâm:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{RQ1 (So sánh công bằng):} Dưới điều kiện so sánh công bằng (cùng tập chia theo nhóm, cùng chế độ backbone, nhiều seed, khoảng tin cậy bootstrap và hiệu chỉnh đa kiểm định), dung hợp chú ý chéo có vượt các mô hình đơn phương thức mạnh nhất và các phương án dung hợp đơn giản không?
+  \item \textbf{RQ2 (Nguồn gốc tín hiệu văn bản):} Tín hiệu dự báo của nhánh văn bản thực sự đến từ phần tự sự lâm sàng hay từ các con số sinh hiệu và tuổi được chép lại trong ghi chú?
+  \item \textbf{RQ3 (Điều kiện để dung hợp có ích):} Trong mô phỏng bổ trợ có kiểm soát, khi văn bản mang thông tin triệu chứng độc lập và dữ liệu bảng bị nhiễu, kiến trúc chú ý chéo có khai thác được lợi thế bổ trợ hay không?
+  \item \textbf{RQ4 (Hiệu chuẩn, lợi ích ròng và độ bền):} Mô hình dung hợp có đạt mức hiệu chuẩn tin cậy, mang lại lợi ích ròng qua phân tích đường cong quyết định, và duy trì hiệu năng khi thiếu dữ liệu hoặc thay đổi cách chia tập không?
+  \item \textbf{RQ5 (Truy xuất và neo bằng chứng):} Lớp giải trình có truy xuất đúng phác đồ hướng dẫn điều trị và neo chính xác câu trích dẫn vào vị trí ký tự trong bệnh án hay không?
+\end{enumerate}
+
+\paragraph{Đóng góp của nghiên cứu.}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{Quy trình dữ liệu có kiểm toán rò rỉ ở mức nội dung}: chia tập theo nhóm hợp nhất bệnh nhân gốc và ghi chú nguồn, khóa mốc thời gian trước chẩn đoán, loại biến tiêu chuẩn vàng, khử định danh 18 nhóm PHI (bao gồm ngữ cảnh tiếng Việt), và kiểm tra tự động tên chẩn đoán chưa che cũng như ghi chú nguồn bị dùng lại mang thông tin nhãn. Kiểm tra này đã phát hiện và loại bỏ kịp thời một bản dữ liệu trung gian tái đưa rò rỉ vào (Mục~\ref{sec:clinical_cohort}).
+  \item \textbf{So sánh công bằng, đăng ký trước}: đánh giá 10 mô hình qua 5 seed, cùng chế độ backbone cho mô hình văn bản và dung hợp, hiệu chuẩn trên tập validation, khoảng tin cậy bootstrap ($B=2.000$) và hiệu chỉnh Holm. Kết quả cho thấy trên tập test strict, dung hợp chú ý chéo không vượt Bio\_ClinicalBERT tinh chỉnh và ensemble đơn giản; ngược lại, trong 5-fold grouped CV post-hoc, dung hợp ổn định nhất -- chứng minh thứ hạng mô hình không bền trên tập dữ liệu ít bệnh nhân gốc (Mục~\ref{sec:empirical_results}).
+  \item \textbf{Phân rã tín hiệu văn bản và mô phỏng bổ trợ có kiểm soát}: chứng minh bằng thực nghiệm che số rằng lợi thế của mô hình văn bản đến từ các con số chép lại trong ghi chú, đồng thời định lượng điều kiện để kiến trúc chú ý chéo phát huy tác dụng khi hai phương thức thực sự bổ trợ thông tin.
+  \item \textbf{Nguyên mẫu phần mềm mã nguồn mở tái lập được}: hệ thống Web + API trả xác suất đã hiệu chuẩn kèm cảnh báo bất định, giải pháp truy xuất phác đồ lai BM25 + Qdrant với cổng neo bằng chứng theo vị trí ký tự, và quy trình tự động sinh toàn bộ bảng biểu, hình vẽ và macro số liệu từ một registry kết quả duy nhất.
+\end{itemize}
+
+\section{Bố cục báo cáo}
+Phần còn lại của báo cáo được tổ chức như sau: Chương~\ref{sec:clinical_cohort} trình bày chi tiết tập dữ liệu bán tổng hợp, quy trình khử định danh, khóa thời gian và kiểm toán rò rỉ; Chương~\ref{sec:methodology} mô tả kiến trúc mô hình, thiết kế thực nghiệm và phương pháp thống kê; Chương~\ref{sec:software_architecture} và Chương~\ref{sec:multi_agent_rag} trình bày kiến trúc phần mềm hai tầng, kiểm định biên an toàn và hệ thống truy xuất phác đồ neo bằng chứng; Chương~\ref{sec:empirical_results} báo cáo đầy đủ kết quả thực nghiệm cho RQ1--RQ5 kèm phân tích lỗi; Chương~\ref{sec:discussion_ethics} thảo luận ý nghĩa kết quả, thẩm định PROBAST+AI, kiểm toán PHI và ranh giới đạo đức; Chương~\ref{sec:conclusion} tổng kết đóng góp và hướng phát triển; cuối cùng là Phụ lục TRIPOD+AI và PROBAST+AI chi tiết.
+
+
+% ==============================================================================
+% Phân mục 02: Tập dữ liệu Bệnh án & Quy trình Dữ liệu (Clinical Cohort & Data Pipeline)
+% Tác giả phụ trách: Thành viên 2 (Data Engineer & Privacy) - Backlog 10 Nhiệm vụ 2.1
+% ==============================================================================
+\chapter{Tập Dữ Liệu Bệnh Án và Quy Trình Quản Trị Dữ Liệu}
+\label{sec:clinical_cohort}
+
+\section{Thiết Kế Tập Dữ Liệu và Bản Chất Tạo Dữ Liệu Bán Tổng Hợp}
+Nhằm khắc phục triệt để các khiếm khuyết phương pháp luận được chỉ ra trong tổng quan hệ thống của Hunik và cộng sự \cite{hunik2024diagnostic} (trong đó đa số nghiên cứu tiền nhiệm gặp nguy cơ sai lệch cao do rò rỉ thông tin hoặc mất đồng bộ thời gian), nghiên cứu này thiết lập tập dữ liệu hồi cứu chuẩn hóa gồm $N_{\text{total}} = 2.000$ hồ sơ bệnh án điện tử đa phương thức. 
+
+Để đảm bảo tính trung thực khoa học theo khuyến nghị của TRIPOD+AI \cite{collins2024tripod} và PROBAST+AI \cite{probastai2024bmj}, quy trình kiến tạo tập dữ liệu được mô tả minh bạch qua bốn thành phần cốt lõi:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Dữ liệu dạng bảng từ Synthea EHR:} Vector đặc trưng sinh lý học số hóa ($\bm{x}_{\text{tab}} \in \mathbb{R}^{13}$) được trích xuất từ bộ sinh bệnh nhân tổng hợp Synthea \cite{walonoski2018synthea}, bao gồm $2$ biến nhân khẩu học (Tuổi, Giới tính), $6$ chỉ số sinh hiệu đo đạc lúc tiếp nhận (Huyết áp tâm thu SBP, Huyết áp tâm trương DBP, Nhịp tim HR, Nhịp thở RR, Thân nhiệt Temp, Độ bão hòa oxy máu $\text{SpO}_2$), $2$ chỉ số xét nghiệm phản ứng viêm pha cấp (Bạch cầu WBC, Nồng độ CRP) và $3$ tiền sử bệnh nền/yếu tố nguy cơ (Hút thuốc lá, Tăng huyết áp, Đái tháo đường).
+    \item \textbf{Văn bản ghi chú lâm sàng từ MTSamples và mẫu chuẩn hóa:} Mỗi bản ghi đi kèm một ghi chú bệnh sử tự do (lý do vào viện, bệnh sử diễn tiến, khám thực thể nghe phổi), gồm 305 ghi chú (15,2\%) chọn lọc từ kho ghi chú y khoa mở MTSamples\cite{mtsamples2012} và 1.695 ghi chú sinh theo mẫu chuẩn hóa, phản ánh ngữ cảnh mô tả lâm sàng của bác sĩ.
+    \item \textbf{Chèn khối sinh hiệu vào văn bản:} Trong quá trình ghép nối bán tổng hợp, một bản mẫu hành chính tiếp nhận được áp dụng, trong đó các chỉ số sinh hiệu đo đạc tại phòng khám ban đầu (ví dụ: \texttt{"BP: 128/82 mmHg, HR: 92 bpm, SpO2: 92\%"}) được chèn trực tiếp vào phần mở đầu của ghi chú tự sự. Sự trùng lặp thông tin này phản ánh đúng thực tế thói quen sao chép kết quả đo vào bệnh án tại phòng khám, nhưng đồng thời tạo ra hiện tượng dư thừa phương thức. Như được chứng minh trong phần thực nghiệm (RQ2), hiện tượng này chính là nguyên nhân khiến bộ mã hóa văn bản Bio\_ClinicalBERT có thể đạt hiệu năng cao chỉ bằng cách đọc lại các con số sinh hiệu thay vì trích xuất tín hiệu ngữ nghĩa thực sự từ lời văn.
+    \item \textbf{Cài cắm thông tin định danh giả lập:} Nhằm phục vụ kiểm thử nghiêm ngặt năng lực khử định danh trước khi ứng dụng vào hệ thống thực tế, các trường thông tin nhận dạng cá nhân giả lập đã được tạo lập có chủ đích trong tiêu đề bệnh án: số Căn cước công dân/CMND, mã số thẻ Bảo hiểm Y tế Việt Nam, số điện thoại di động, họ tên bệnh nhân, tên bác sĩ kèm học hàm/học vị và tên bệnh viện viết HOA toàn bộ.
+\end{enumerate}
+
+Tập dữ liệu bao phủ 4 hội chứng tim mạch -- hô hấp gây khó thở phổ biến nhất tại tuyến y tế cơ sở: Hen phế quản (ASTHMA, nhãn 0), Bệnh phổi tắc nghẽn mạn tính (COPD, nhãn 1), Suy tim sung huyết (HEART\_FAILURE, nhãn 2) và Viêm phổi mắc phải cộng đồng (PNEUMONIA, nhãn 3). Tập dữ liệu cân bằng hoàn hảo ở mức tổng thể với 500 ca cho mỗi nhóm bệnh lý.
+
+% ==============================================================================
+% Hình: Sơ đồ dòng đối tượng theo chuẩn TRIPOD-AI (Flow Diagram of Study Participants)
+% M-CDSS Phase 3 / Backlog 10 - Nhiệm vụ 2.1 (Thành viên 2)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.4cm,
+    font=\footnotesize\sffamily,
+    >=Stealth
+]
+
+    % --- KHỐI NGUỒN DỮ LIỆU ---
+    \node[mcdssBox, text width=5.2cm, fill=blue!5] (src_synthea) {
+        \textbf{Synthea EHR Simulation}\\
+        $N_1 = 1.171$ bệnh nhân tổng hợp\\
+        \scriptsize (Dữ liệu bảng: nhân khẩu, sinh hiệu, lab)
+    };
+    
+    \node[mcdssBox, text width=5.2cm, fill=teal!5, right=1.2cm of src_synthea] (src_mtsamples) {
+        \textbf{MTSamples Repository}\\
+        $N_2 = 4.999$ ghi chú phiên mã (MTSamples)\\
+        \scriptsize (Văn bản tự do: bệnh sử, khám thực thể)
+    };
+
+    % --- KHỐI LOẠI TRỪ & LỌC ---
+    \node[mcdssBox, text width=4.6cm, draw=mcdssDanger, fill=red!4, below right=0.9cm and -1.8cm of src_synthea] (filter_box) {
+        \textbf{Tiêu chí Loại trừ \& Lọc chất lượng}\\
+        \scriptsize
+        $\bullet$ Chọn lần khám có mã điều kiện thuộc 4 nhóm; tái sử dụng bệnh nhân khi thiếu lần khám $\Rightarrow$ 2.000 bản ghi từ \textbf{478 bệnh nhân gốc} (viêm phổi: 8)\\
+        $\bullet$ Ghi chú MTSamples khớp từ khoá theo lớp, khử trùng lặp: dùng 305; 1.695 bản ghi dùng ghi chú template\\
+        $\bullet$ Tuổi chặn trong $[18; 100]$; sinh hiệu cắt theo ngưỡng sinh lý\\
+        $\bullet$ Cấm xét nghiệm tiêu chuẩn vàng: $FEV_1/FVC$, siêu âm tim $LVEF$, cấy đờm vi sinh\\
+        $\bullet$ Che từ khóa nhãn (\texttt{[REDACTED\_DIAGNOSIS]})\\
+        $\bullet$ Thêm PHI giả lập để kiểm thử de-ID
+    };
+
+    % --- KHỐI TẬP DỮ LIỆU CHUẨN HÓA ---
+    \node[mcdssService, text width=7.2cm, fill=mcdssBgLight, below=2.6cm of filter_box] (canonical_cohort) {
+        \textbf{Tập Dữ Liệu Chuẩn Hóa M-CDSS ($N = 2.000$)}\\
+        \normalfont\scriptsize Cân bằng 4 nhóm bệnh ($25\%$ mỗi nhóm, $n = 500$ ca/bệnh):\\
+        Hen phế quản ($500$), COPD ($500$), Suy tim ($500$), Viêm phổi ($500$)
+    };
+
+    % --- KHỐI PHÂN CHIA STRICT SPLIT ---
+    \node[mcdssBox, text width=3.8cm, fill=green!6, below left=1.2cm and 0.4cm of canonical_cohort] (split_train) {
+        \textbf{Tập Huấn Luyện (Train)}\\
+        $N_{\text{train}} = 1.425$ ($71,25\%$)\\
+        \scriptsize
+        Hen: $358$ | COPD: $358$\\
+        Suy tim: $340$ | Viêm phổi: $369$\\
+        \textit{Khớp tham số mô hình \& MICE}
+    };
+
+    \node[mcdssBox, text width=3.8cm, fill=orange!6, below=1.2cm of canonical_cohort] (split_val) {
+        \textbf{Tập Hiệu Chuẩn (Val)}\\
+        $N_{\text{val}} = 273$ ($13,65\%$)\\
+        \scriptsize
+        Hen: $71$ | COPD: $71$\\
+        Suy tim: $54$ | Viêm phổi: $77$\\
+        \textit{Early stopping \& Temperature $T$}
+    };
+
+    \node[mcdssBox, text width=3.8cm, fill=purple!6, below right=1.2cm and 0.4cm of canonical_cohort] (split_test) {
+        \textbf{Tập Kiểm Thử (Test)}\\
+        $N_{\text{test}} = 302$ ($15,10\%$)\\
+        \scriptsize
+        Hen: $71$ | COPD: $71$\\
+        Suy tim: $106$ | Viêm phổi: $54$\\
+        \textit{Bệnh nhân gốc: Hen 8, COPD 56, Suy tim 1, Viêm phổi 1}
+    };
+
+    % --- ĐƯỜNG KẾT NỐI ---
+    \coordinate (merge_pt) at ($(src_synthea.south)!0.5!(src_mtsamples.south)$);
+    \draw[mcdssArrow] (src_synthea.south) |- (merge_pt) -- (filter_box.north);
+    \draw[mcdssArrow] (src_mtsamples.south) |- (merge_pt);
+    
+    \draw[mcdssArrow] (filter_box.south) -- (canonical_cohort.north);
+
+    \draw[mcdssArrow] (canonical_cohort.south) -| (split_train.north);
+    \draw[mcdssArrow] (canonical_cohort.south) -- (split_val.north);
+    \draw[mcdssArrow] (canonical_cohort.south) -| (split_test.north);
+
+    % --- KHUNG BAO CHỨNG NHẬN KHÔNG RÒ RỈ ---
+    \begin{scope}[on background layer]
+        \node[mcdssGroup, fill=gray!3, fit=(split_train) (split_val) (split_test), 
+              label={[font=\scriptsize\bfseries\color{mcdssPrimary}]below:Stratified Group Split theo \texttt{patient\_id} \& \texttt{source\_note\_group} (Kiểm toán 0\% rò rỉ: $\mathcal{P}_{\text{train}} \cap \mathcal{P}_{\text{val}} \cap \mathcal{P}_{\text{test}} = \emptyset$)}] (split_group) {};
+    \end{scope}
+
+\end{tikzpicture}%
+}
+\caption[Sơ đồ dòng thiết kế và phân chia tập dữ liệu M-CDSS]{Sơ đồ dòng thiết kế và phân chia tập dữ liệu M-CDSS theo chuẩn TRIPOD-AI.}
+\label{fig:tripod_flow}
+\end{figure}
+
+
+\section{Đặc Điểm Lâm Sàng Ban Đầu của Tập Dữ Liệu}
+Bảng~\ref{tab:cohort_characteristics} mô tả chi tiết các thông số nhân khẩu học, sinh hiệu và xét nghiệm lâm sàng trên toàn bộ tập dữ liệu $N = 2.000$, phân tách theo các tập phân chia (Train/Val/Test) và phân tách đặc trưng bệnh học theo từng nhóm chẩn đoán mục tiêu. Theo khuyến cáo của chuẩn TRIPOD+AI \cite{collins2024tripod}, các biến số liên tục có phân bố lệch được báo cáo dưới dạng Trung vị kèm Khoảng tứ phân hồi cứu, cùng tỷ lệ khuyết thiếu thực tế.
+
+% AUTO-GENERATED by scripts/export_cohort_table.py. Do not edit.
+\begin{table}[htbp]\centering\scriptsize
+\caption[Đặc điểm tập dữ liệu theo split và theo nhóm chẩn đoán]{Đặc điểm tập dữ liệu theo split và theo nhóm chẩn đoán. Lưu ý tập test có phân bố khác train: toàn bộ ca suy tim trong test là nam và không có người đang hút thuốc.}
+\label{tab:cohort_characteristics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc|cccc@{}}\toprule
+Biến & \textbf{Toàn bộ} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Hen} & \textbf{COPD} & \textbf{Suy tim} & \textbf{Viêm phổi} \\
+ & ($n=2000$) & ($n=1425$) & ($n=273$) & ($n=302$) & ($n=500$) & ($n=500$) & ($n=500$) & ($n=500$) \\ \midrule
+Nam & 1088 (54.4\%) & 787 (55.2\%) & 95 (34.8\%) & 206 (68.2\%) & 194 (38.8\%) & 261 (52.2\%) & 335 (67.0\%) & 298 (59.6\%) \\
+Đang hút thuốc & 2 (0.1\%) & 2 (0.1\%) & 0 (0.0\%) & 0 (0.0\%) & 0 (0.0\%) & 2 (0.4\%) & 0 (0.0\%) & 0 (0.0\%) \\
+Từng hút thuốc & 741 (37.0\%) & 473 (33.2\%) & 126 (46.2\%) & 142 (47.0\%) & 123 (24.6\%) & 146 (29.2\%) & 194 (38.8\%) & 278 (55.6\%) \\
+Tăng huyết áp & 644 (32.2\%) & 434 (30.5\%) & 72 (26.4\%) & 138 (45.7\%) & 84 (16.8\%) & 146 (29.2\%) & 303 (60.6\%) & 111 (22.2\%) \\
+Đái tháo đường & 823 (41.1\%) & 558 (39.2\%) & 136 (49.8\%) & 129 (42.7\%) & 58 (11.6\%) & 164 (32.8\%) & 376 (75.2\%) & 225 (45.0\%) \\
+Tuổi (năm) & 61 [29--97] & 65 [30--97] & 61 [23--97] & 61 [32--61] & 25 [18--41] & 35 [19--53] & 71 [61--96] & 100 [97--100] \\
+HA tâm thu (mmHg) & 118 [111--125] & 118 [111--125] & 113 [106--119] & 118 [113--125] & 121 [114--126] & 119 [112--128] & 118 [111--124] & 114 [106--119] \\
+HA tâm trương (mmHg) & 80 [76--84] & 80 [76--84] & 80 [78--84] & 81 [77--85] & 80 [76--84] & 79 [75--83] & 80 [77--84] & 81 [77--85] \\
+Nhịp tim (/phút) & 79 [69--88] & 81 [71--89] & 83 [72--88] & 68 [65--74] & 76 [68--87] & 79 [68--89] & 78 [67--83] & 85 [73--89] \\
+Nhịp thở (/phút) & 14 [13--15] & 14 [13--15] & 14 [13--15] & 15 [14--16] & 14 [13--15] & 14 [13--15] & 15 [14--16] & 15 [14--16] \\
+Thân nhiệt ($^\circ$C) & 37.4 [37.0--37.8] & 37.5 [37.1--37.8] & 37.4 [37.0--37.8] & 37.3 [36.7--37.7] & 37.4 [37.0--37.7] & 37.5 [37.0--37.8] & 37.3 [36.9--37.7] & 37.6 [37.1--37.8] \\
+SpO$_2$ (\%) & 92.3 [83.7--95.6] & 92.4 [84.3--95.7] & 92.7 [88.6--95.6] & 91.0 [69.0--95.2] & 94.2 [91.4--96.5] & 93.8 [90.6--96.7] & 77.1 [69.0--79.8] & 94.1 [91.6--96.8] \\
+Bạch cầu ($10^9$/L) & 7.1 [6.0--8.5] & 7.1 [5.8--8.4] & 7.5 [6.3--9.4] & 7.2 [6.7--7.8] & 7.5 [6.5--8.7] & 7.2 [5.6--8.2] & 6.8 [5.8--7.2] & 7.2 [6.6--9.4] \\
+CRP (mg/L) & 13.9 [5.1--19.7] & 13.9 [4.8--19.6] & 13.9 [8.5--21.5] & 13.9 [5.2--19.4] & 13.9 [3.7--20.5] & 13.9 [5.9--19.1] & 13.9 [5.4--19.1] & 13.9 [5.9--20.2] \\
+Thiếu WBC trước gán MICE & 410 (20.5\%) & 287 (20.1\%) & 54 (19.8\%) & 69 (22.8\%) & 104 (20.8\%) & 104 (20.8\%) & 106 (21.2\%) & 96 (19.2\%) \\
+Thiếu CRP trước gán MICE & 447 (22.4\%) & 327 (22.9\%) & 59 (21.6\%) & 61 (20.2\%) & 101 (20.2\%) & 117 (23.4\%) & 116 (23.2\%) & 113 (22.6\%) \\
+Ghi chú dạng MTSamples & 305 (15.2\%) & 208 (14.6\%) & 46 (16.8\%) & 51 (16.9\%) & 83 (16.6\%) & 76 (15.2\%) & 87 (17.4\%) & 59 (11.8\%) \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\paragraph{Bất thường của dữ liệu tổng hợp.} Bảng~\ref{tab:cohort_characteristics} cho thấy tập dữ liệu có những đặc điểm không hợp lý về mặt lâm sàng: tuổi trung vị của nhóm COPD chỉ khoảng 35 trong khi nhóm viêm phổi tập trung quanh 100 tuổi, và SpO$_2$ trung vị của nhóm suy tim thấp bất thường (khoảng 77\%). Vì vậy tuổi và SpO$_2$ gần như tự phân tách các lớp (Logistic Regression chỉ với tuổi đạt macro AUROC khoảng 0.81 trên tập test). Quan trọng hơn, 2.000 bản ghi được sinh từ chỉ 478 bệnh nhân Synthea gốc (lớp viêm phổi: 8 bệnh nhân gốc; hen và suy tim: 57; COPD: 402), mỗi bệnh nhân gốc đóng góp nhiều lần khám. Việc chia theo nhóm nguồn ngăn rò rỉ giữa các split nhưng làm tập test strict chỉ còn \testSourcePatients{} bệnh nhân gốc: toàn bộ 106 bản ghi suy tim và 54 bản ghi viêm phổi trong test mỗi lớp đến từ một bệnh nhân gốc (vì vậy mọi ca suy tim trong test là nam và không có người đang hút thuốc). Hệ quả: hiệu năng theo lớp và DCA cho suy tim thực chất mô tả hành vi trên một bệnh nhân tổng hợp, và khoảng tin cậy bootstrap theo bản ghi đánh giá thấp độ bất định (Mục~\ref{sec:methodology}). Mọi kết quả hiệu năng trong bài cần được hiểu trong bối cảnh này: chúng mô tả hành vi của các mô hình trên một benchmark tổng hợp có tín hiệu nhân khẩu học mạnh, không phải độ khó của bài toán lâm sàng thực.
+
+\section{Quy Trình Khử Định Danh Bảo Vệ Quyền Riêng Tư}
+Để đảm bảo an toàn tuyệt đối cho người bệnh và tuân thủ các quy định quốc tế nhu HIPAA Safe Harbor \cite{hhs2012hipaa}, GDPR Điều 9 cũng như Nghị định 13/2023/NĐ-CP của Chính phủ Việt Nam về bảo vệ dữ liệu cá nhân, thực thi pipeline làm sạch 18 nhóm thông tin định danh cá nhân (PHI) qua kiến trúc lai ghép:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Động cơ Biểu thức chính quy nâng cao:} Được nâng cấp toàn diện để loại bỏ các dạng thức PHI đặc thù của Việt Nam:
+    \begin{itemize}[leftmargin=1.5em, itemsep=0.1em]
+        \item Mã thẻ BHYT Việt Nam theo cấu trúc mới: \texttt{\textbackslash b[A-Z]\{2\}\textbackslash d\{1,2\}\textbackslash d\{10,13\}\textbackslash b} (loại bỏ hoàn toàn các mã dạng \texttt{DN418667188111}).
+        \item Tên bác sĩ kèm học hàm, học vị y khoa Việt Nam: biểu thức \texttt{(?:GS|PGS|TS|ThS|BS|BSCK|CKI\{1,2\})\textbackslash.?(?:\textbackslash s*[A-Z]+\textbackslash.)*\textbackslash s+[A-ZĐ][\textbackslash wÀ-ỹ]+...} nhận diện chính xác các tiền tố như \texttt{PGS.TS. Lê Hoàng Nam}, \texttt{BS.CKII. Nguyễn Văn Bình}.
+        \item Tên cơ sở y tế viết HOA toàn bộ: \texttt{\textbackslash bBỆNH VIỆN(?:\textbackslash s+[A-ZĐÀ-Ỹ0-9]+)+\textbackslash b} che phủ triệt để các tiêu đề như \texttt{BỆNH VIỆN BẠCH MAI}, \texttt{BỆNH VIỆN CHỢ RẪY}.
+        \item Số Căn cước công dân/CMND (9--12 chữ số), số điện thoại di động Việt Nam (đầu số \texttt{03, 05, 07, 08, 09} hoặc mã quốc tế \texttt{+84}), địa chỉ email và các mốc ngày tháng (\texttt{DD/MM/YYYY}, \texttt{YYYY-MM-DD}).
+    \end{itemize}
+    \item \textbf{Động cơ Nhận diện thực thể tên riêng y sinh:} Sử dụng mô hình NLP chuyên biệt để phát hiện tên cá nhân (\texttt{PERSON}), cơ sở khám chữa bệnh (\texttt{FACILITY}), và địa danh nhỏ hơn cấp tỉnh/thành phố (\texttt{GPE}).
+    \item \textbf{Thay thế bằng Token ngữ cảnh chuẩn hóa:} Các thực thể nhạy cảm bị phát hiện được thay thế bằng token đại diện đồng nhất: \texttt{[REDACTED\_NAME]}, \texttt{[REDACTED\_DATE]}, \texttt{[REDACTED\_PHONE]}, \texttt{[REDACTED\_HOSPITAL]}, \texttt{[REDACTED\_ID]}. Phương pháp này bảo toàn cấu trúc ngữ pháp và tính liền mạch ngữ nghĩa, giúp mô hình ngôn ngữ Bio\_ClinicalBERT tiếp thu ngữ cảnh mà không thể tái định danh đối tượng.
+    \item \textbf{Bảo toàn tuyệt đối chỉ số sinh hiệu:} Kiểm thử tự động trên toàn bộ các chuỗi sinh hiệu viết tắt (\texttt{BP}, \texttt{HR}, \texttt{SpO2}, \texttt{WBC}, \texttt{CRP}, \texttt{Temp}) xác nhận tỷ lệ che nhầm là $0\%$, bảo toàn toàn vẹn dữ liệu lâm sàng đầu vào.
+\end{enumerate}
+
+\section{Cơ Chế Khóa Chuỗi Thời Gian và Loại Trừ Tiêu Chuẩn Vàng}
+Hiện tượng rò rỉ thông tin tương lai là sai sót phổ biến hàng đầu trong các mô hình AI chẩn đoán, xảy ra khi thông tin cận lâm sàng phát sinh sau khi chẩn đoán đã hoàn tất bị đưa nhầm vào tập huấn luyện \cite{kapoor2023leakage,hunik2024diagnostic}. Nghiên cứu thực thi hai hàng rào kỹ thuật nghiêm ngặt:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Khóa chuỗi thời gian quan sát:} Thiết lập mốc thời gian nghiêm ngặt: gọi $t_{\text{diag}}$ là thời điểm bác sĩ xác lập kết luận chẩn đoán mã ICD-10 trong hệ thống EHR. Mọi dữ liệu biến số đầu vào $X_j(t)$ bắt buộc phải thỏa mãn:
+    \begin{equation}
+        t(X_j) < t_{\text{diag}}
+    \end{equation}
+    Bất kỳ chỉ số xét nghiệm hoặc ghi chú điều trị nào phát sinh tại mốc $t \ge t_{\text{diag}}$ đều bị loại bỏ tự động khỏi ma trận đầu vào của mô hình.
+    \item \textbf{Danh mục cấm xét nghiệm tiêu chuẩn vàng:} Để khắc phục triệt để nghịch lý chẩn đoán bị JMIR phê phán (ví dụ: dùng đo phế dung khí chẩn đoán Hen/COPD hoặc dùng siêu âm tim chẩn đoán suy tim), hệ thống cấm tuyệt đối đưa các tiêu chuẩn vàng vào dữ liệu đầu vào:
+    \begin{itemize}[leftmargin=1.5em, itemsep=0.1em]
+        \item Cấm chỉ số Hô hấp ký/Phế dung ký ($FEV_1, FVC, FEV_1/FVC$ sau nghiệm pháp giãn phế quản) vốn là tiêu chuẩn vàng định nghĩa COPD theo GOLD 2024 \cite{gold2024copd}.
+        \item Cấm chỉ số Phân suất tống máu thất trái LVEF trên Siêu âm tim Doppler màu (tiêu chuẩn vàng phân loại suy tim HFrEF/HFpEF theo ESC 2023 \cite{mcdonagh2023esc}).
+        \item Cấm kết quả cấy đờm vi sinh định danh vi khuẩn và kháng sinh đồ (tiêu chuẩn vàng viêm phổi).
+        \item Loại bỏ và che phủ mọi từ khóa chẩn đoán trực tiếp trong văn bản bằng token \texttt{[REDACTED\_DIAGNOSIS]}.
+    \end{itemize}
+\end{enumerate}
+
+\section{Phân Chia Tập Dữ Liệu Nghiêm Ngặt Theo Bệnh Nhân}
+Khi một bệnh nhân có nhiều đợt khám hoặc nhiều bản ghi tiến triển trong hệ thống, việc phân chia ngẫu nhiên thông thường sẽ làm phân tán các bản ghi của cùng một bệnh nhân sang cả tập Train và tập Test. Hiện tượng này tạo ra rò rỉ định danh bệnh nhân, khiến mô hình học thuộc đặc điểm cá nhân thay vì học quy luật bệnh học tổng quát.
+
+Để ngăn chặn triệt để nguy cơ này, nghiên cứu áp dụng kỹ thuật \textbf{Stratified Group Splitting} với tỷ lệ phân chia mục tiêu 70\%/15\%/15\% (thực tế: Huấn luyện $N = 1.425$ : $71{,}25\%$, Kiểm định $N = 273$ : $13{,}65\%$ và Kiểm thử độc lập $N = 302$ : $15{,}10\%$). Phân chia được nhóm hóa đồng thời theo cả mã định danh bệnh nhân (patient\_id) và nguồn gốc văn bản gốc (source\_note\_group), đảm bảo tính tách biệt tuyệt đối về mặt toán học:
+\begin{equation}
+    \mathcal{P}_{\text{train}} \cap \mathcal{P}_{\text{val}} = \emptyset, \quad \mathcal{P}_{\text{train}} \cap \mathcal{P}_{\text{test}} = \emptyset, \quad \mathcal{P}_{\text{val}} \cap \mathcal{P}_{\text{test}} = \emptyset
+\end{equation}
+
+\section{Nội Suy Đa Biến MICE Kèm Biến Chỉ Báo Khuyết Thiếu}
+Trong thực hành lâm sàng ngoại trú ban đầu, dữ liệu cận lâm sàng thường xuyên bị thiếu khuyết có chủ đích: bác sĩ chỉ chỉ định xét nghiệm công thức máu WBC hoặc định lượng CRP khi bệnh nhân có biểu hiện sốt, ho đờm đục hoặc nghi ngờ nhiễm khuẩn cấp tính. Do đó, việc xóa bỏ dòng chứa dữ liệu khuyết sẽ làm mất đi 30\%--40\% đối tượng nghiên cứu và gây méo mó nghiêm trọng phân bố bệnh nhân.
+
+Nghiên cứu sử dụng thuật toán \textbf{Nội suy Đa biến bằng Phương trình Chuỗi liên kết (MICE)} \cite{vanbuuren2011mice}, tuân thủ nghiêm ngặt kỷ luật học máy y tế:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Kỷ luật Fit-Transform chặt chẽ:} Bộ nội suy MICE chỉ được khớp tham số hồi quy duy nhất trên tập Huấn luyện, sau đó áp dụng phép biến đổi suy luận sang tập Validation và Test. Nghiêm cấm tuyệt đối việc fit bộ nội suy trên toàn bộ dữ liệu gộp.
+    \item \textbf{Bổ sung Biến chỉ báo khuyết thiếu:} Đối với mỗi biến số có tỷ lệ khuyết thiếu (WBC khuyết 20,5\% [410/2.000], CRP khuyết 22,4\% [447/2.000] trên toàn bộ tập dữ liệu), hệ thống tự động sinh thêm biến nhị phân chỉ thị $I_{\text{missing}} \in \{0, 1\}$ (wbc\_missing, crp\_missing). Cơ chế này cho phép mô hình học được giá trị chẩn đoán tiềm ẩn từ chính hành vi không chỉ định xét nghiệm của bác sĩ điều trị.
+\end{enumerate}
+
+
+% ==============================================================================
+% Phân mục 03: Phương pháp – mô hình, thiết kế thực nghiệm và phân tích thống kê
+% [THÀNH VIÊN 1 – BACKLOG 10 NHIỆM VỤ 1.1]. Kế hoạch phân tích đăng ký trước:
+% docs/11_ANALYSIS_PLAN.md (phụ lục A, hash đóng băng tại results/preregistration/).
+% ==============================================================================
+\chapter{Phương Pháp}
+\label{sec:methodology}
+
+\section{Câu hỏi nghiên cứu}
+Nghiên cứu trả lời năm câu hỏi đã đăng ký trước khi chạy thực nghiệm:
+\textbf{RQ1} -- dưới so sánh công bằng (cùng split, cùng chế độ huấn luyện backbone, nhiều seed, khoảng tin cậy), dung hợp chú ý chéo có vượt mô hình đơn phương thức tốt nhất và các cách dung hợp đơn giản không;
+\textbf{RQ2} -- tín hiệu dự báo của nhánh văn bản đến từ đâu;
+\textbf{RQ3} -- trong điều kiện nào thì dung hợp thực sự có ích;
+\textbf{RQ4} -- mô hình có hiệu chuẩn, có lợi ích ròng (DCA) và bền vững khi thiếu một phương thức không;
+\textbf{RQ5} -- lời giải trình có đối chiếu vào bằng chứng và truy xuất đúng phác đồ không (Mục~\ref{sec:multi_agent_rag}).
+
+\section{Bộ mã hóa từng phương thức}
+\textbf{Nhánh bảng FT-Transformer \cite{gorishniy2021revisiting}.} Chín biến số liên tục chuẩn hóa theo trung bình/độ lệch chuẩn của tập huấn luyện và bốn biến danh mục được ánh xạ thành token $\bm{t}_j\in\mathbb{R}^{d}$, $d=128$:
+\begin{equation}
+  \bm{t}_j^{(\text{num})}=x_j\,\bm{W}_j+\bm{b}_j,\qquad
+  \bm{T}_{\text{tab}}=\mathrm{TransformerEncoder}_{4\times}\big([\bm{t}_{\text{[CLS]}},\bm{t}_1,\dots,\bm{t}_{13}]\big)\in\mathbb{R}^{14\times d}.
+\end{equation}
+\textbf{Nhánh văn bản Bio\_ClinicalBERT \cite{alsentzer2019publicly}.} Ghi chú đã khử định danh được tách thành tối đa L=512 subword token. Mười một khối encoder đầu luôn đóng băng; trạng thái đầu ra khối 11 được tính một lần và lưu lại. Khối encoder cuối được chạy lại trong mỗi bước huấn luyện ở một trong hai chế độ: đóng băng (cho đầu ra trùng khớp tuyệt đối với \texttt{last\_hidden\_state} của mô hình gốc) hoặc fine-tune (khối cuối được cập nhật với tốc độ học $2\times10^{-5}$). Đầu ra được chiếu tuyến tính về $\bm{H}_{\text{text}}\in\mathbb{R}^{L\times d}$. Thiết kế này cho phép so sánh mô hình chỉ văn bản và mô hình dung hợp dưới cùng một chế độ backbone.
+
+\section{Đầu dung hợp}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.35em]
+  \item \textbf{Cross-attention có cổng :} Token \texttt{[CLS]} của nhánh bảng làm truy vấn trên các token văn bản không phải padding:
+  \begin{align}
+    \bm{c} &= \mathrm{softmax}\!\left(\frac{(\bm{t}_{\text{[CLS]}}\bm{W}_Q)(\bm{H}_{\text{text}}\bm{W}_K)^\top}{\sqrt{d_k}}+\bm{M}_{\text{pad}}\right)\bm{H}_{\text{text}}\bm{W}_V, \\
+    \bm{g} &= \sigma\big(\bm{W}_g[\bm{t}_{\text{[CLS]}};\bm{c}]\big), \qquad
+    \bm{h} = \bm{g}\odot\bm{t}_{\text{[CLS]}}+(1-\bm{g})\odot\bm{c},
+  \end{align}
+  với 4 đầu chú ý; đầu ra logit phân loại là $\bm{z}=\bm{W}_o\,\mathrm{LN}(\bm{h})\in\mathbb{R}^4$.
+  \item \textbf{Concat fusion (đối chứng):} Ghép nối trực tiếp vector bảng và trung bình các token văn bản hợp lệ $\overline{\bm{H}}_{\text{text}}$:
+  \begin{equation}
+    \bm{z}=\bm{W}\,\mathrm{LN}\big([\bm{t}_{\text{[CLS]}};\overline{\bm{H}}_{\text{text}}]\big)\in\mathbb{R}^4.
+  \end{equation}
+  \item \textbf{Ensemble xác suất (đối chứng):} Lấy trung bình xác suất đã hiệu chuẩn của CatBoost và Bio\_ClinicalBERT fine-tune trên cùng seed.
+\end{itemize}
+
+Tổng thể luồng kết nối từ hai nhánh đầu vào đến đầu dung hợp, bước hiệu chuẩn nhiệt độ và lớp giải trình được minh họa tại Hình~\ref{fig:arch}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[font=\small,
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, text width=24mm, fill=blue!6},
+  a/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[b] (tab) at (0,0) {Dữ liệu bảng\\(13 biến)};
+\node[b] (txt) at (0,-1.8) {Ghi chú\\lâm sàng};
+\node[b] (ftt) at (3.2,0) {FT-Transformer};
+\node[b] (bert) at (3.2,-1.8) {Bio\_Clinical-\\BERT};
+\node[b, fill=orange!12] (xa) at (6.5,-0.9) {Cross-attention\\có cổng};
+\node[b] (ts) at (9.7,-0.9) {Temperature\\scaling};
+\node[b, fill=green!8, text width=54mm] (rag) at (8.1,-2.9) {Truy xuất phác đồ + đối chiếu bằng chứng\\theo vị trí ký tự};
+\draw[a] (tab) -- (ftt);
+\draw[a] (txt) -- (bert);
+\draw[a] (ftt.east) -- (xa.north west);
+\draw[a] (bert.east) -- (xa.south west);
+\draw[a] (xa) -- (ts);
+\draw[a] (ts.south) -- (ts.south |- rag.north);
+\end{tikzpicture}}
+\caption[Kiến trúc M-CDSS]{Kiến trúc M-CDSS: hai bộ mã hóa, dung hợp chú ý chéo có cổng, hiệu chuẩn nhiệt độ và lớp giải trình.}
+\label{fig:arch}
+\end{figure}
+
+\section{Huấn luyện và hiệu chuẩn}
+Mọi mạng nơ-ron dùng AdamW, batch 32, tối đa 12 epoch, dừng sớm khi NLL validation không giảm sau 4 epoch, cắt gradient chuẩn 1,0 và mixed precision. Logistic Regression và TF-IDF + LR chọn hệ số điều chuẩn $C\in\{0{,}25;1;4;16\}$ theo NLL validation. Với mọi mô hình, xác suất được hiệu chuẩn bằng temperature scaling \cite{guo2017calibration}, $\hat p_c=\exp(z_c/T)/\sum_j\exp(z_j/T)$, với $T$ tối ưu theo NLL trên tập validation ($N=273$); với mô hình sklearn, $z=\log\hat p$. Tập kiểm thử chỉ được dùng để báo cáo.
+
+\section{Thiết kế thực nghiệm}
+\textbf{RQ1.} Mười mô hình (Bảng~\ref{tab:rq1}) huấn luyện với 5 seed (13, 42, 101, 2024, 7); mô hình tất định chạy một lần. Seed đại diện của mỗi mô hình là seed có NLL validation thấp nhất; checkpoint triển khai là cross-attention đóng băng ở seed đại diện. Mô hình triển khai được chọn trước khi xem kết quả test vì tương thích với dịch vụ suy luận (BERT đầy đủ, đóng băng).
+
+\textbf{RQ2 -- phân rã tín hiệu văn bản.} Bốn biến thể ghi chú được tạo bằng hàm tất định: gốc; che số; bỏ sinh hiệu; chỉ tự sự (chỉ lý do khám, bệnh sử, thuốc). TF-IDF + LR, BERT (đóng băng, fine-tune) và cross-attention được huấn luyện lại trên từng biến thể với 3 seed.
+
+\textbf{RQ3 -- mô phỏng bổ trợ có kiểm soát.} Trên biến thể che số, một câu triệu chứng đặc hiệu theo lớp (diễn giải từ tiêu chuẩn chẩn đoán GINA, GOLD, ESC, Bộ Y tế) được chèn vào đầu bệnh sử cho tỷ lệ $\rho\in\{0;0{,}25;0{,}5;0{,}75;1\}$ bệnh nhân; 10\% câu chèn lấy từ lớp sai. Nhiễu Gauss $\sigma\in\{0;0{,}5;1\}\times$SD được cộng vào chín biến số. Đại lượng báo cáo: $\Delta=\text{AUROC}_{\text{fusion}}-\max(\text{AUROC}_{\text{bảng}},\text{AUROC}_{\text{văn bản}})$. Đây là mô phỏng cơ chế, tín hiệu do nhóm nghiên cứu thiết kế, không phản ánh hiệu năng lâm sàng.
+
+\textbf{RQ4.} (a) Hiệu chuẩn: không hiệu chuẩn, temperature, vector scaling và isotonic one-vs-rest, đều khớp trên validation. (b) DCA \cite{vickers2006decision,vickers2016netbenefit}: suy tim one-vs-rest, hành động giả định là chỉ định NT-proBNP và siêu âm tim, dải ngưỡng $p_t\in[0{,}05;0{,}30]$; số can thiệp giảm ròng trên 100 bệnh nhân $=(\text{NB}-\text{NB}_{\text{all}})(1-p_t)/p_t\times100$. (c) Thiếu phương thức lúc suy luận: ghi chú rỗng; toàn bộ biến bảng thay bằng trung vị/mode của train; thiếu ngẫu nhiên 10/30/50\% biến số. (d) Temporal split có tôn trọng nhóm nguồn -- kiểm tra độ bền nội bộ trên dấu thời gian tổng hợp, không phải ngoại kiểm.
+
+\textbf{Phân tích độ nhạy post-hoc.} Do tập test strict có phân bố nhân khẩu học khác tập huấn luyện (Mục~\ref{sec:clinical_cohort}), chúng tôi bổ sung 5-fold grouped cross-validation trên toàn bộ 2.000 ca (seed 42). Phân tích này được đăng ký bổ sung sau khi thấy phân bố test nhưng trước khi chạy, và được gắn nhãn post-hoc.
+
+\section{Phân tích thống kê}
+Chỉ số chính là macro AUROC one-vs-rest; chỉ số phụ gồm macro AUPRC, macro-F1, Brier đa lớp và ECE (10 bin độ rộng bằng nhau; phụ: 15 bin equal-mass và classwise ECE). Kết quả đa seed được báo cáo dạng trung bình $\pm$ độ lệch chuẩn. Khoảng tin cậy 95\% dùng bootstrap theo bản ghi (mỗi \texttt{patient\_id}; $B=2000$, phân vị) trên seed đại diện. Vì các bản ghi được sinh từ một số ít bệnh nhân Synthea gốc (chỉ \testSourcePatients{} bệnh nhân gốc trong tập test, trong đó suy tim và viêm phổi mỗi lớp chỉ một bệnh nhân), CI này đánh giá thấp độ bất định thực; bootstrap theo cụm bệnh nhân gốc không khả thi vì hai lớp chỉ có một cụm. So sánh cặp dùng cùng các mẫu bootstrap cho hai mô hình, $p$ hai phía từ phân phối bootstrap của hiệu số, hiệu chỉnh Holm trên 9 so sánh với mô hình triển khai. Toàn bộ số liệu trong bài được sinh tự động từ hệ thống lưu trữ kết quả thống nhất.
+
+
+% ==============================================================================
+% Phân mục 04 [TRỌNG TÂM NHIỆM VỤ 3.2]: Kiến trúc Phần mềm & Giao thức RESTful
+% ==============================================================================
+\chapter{Kiến Trúc Giải Pháp Tổng Thể và Đảm Bảo An Toàn Suy Luận}
+\label{sec:software_architecture}
+
+Để chuyển hóa các mô hình học sâu đa phương thức thành một giải pháp hỗ trợ quyết định lâm sàng có khả năng vận hành an toàn tại bàn khám bệnh, hệ thống M-CDSS được thiết kế theo kiến trúc giải pháp 2 tầng tách biệt giữa kiểm soát đầu vào và lõi suy luận tri thức. Toàn bộ luồng giải pháp được minh họa tại Hình~\ref{fig:system_architecture}.
+
+% ==============================================================================
+% Hình 1: Sơ đồ Kiến trúc Giải pháp M-CDSS (Vector TikZ)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.2cm and 1.6cm]
+
+    % --- TẦNG 1: TIỀN XỬ LÝ, KIỂM SOÁT AN TOÀN & ĐIỀU PHỐI ---
+    \node[mcdssService] (ctrl_val) {
+        Kiểm soát Biên Sinh lý\\
+        \normalfont\scriptsize Ràng buộc ngưỡng hợp lệ sinh hiệu
+    };
+    \node[mcdssService, below=0.7cm of ctrl_val] (ctrl_phi) {
+        Khử Định danh PHI\\
+        \normalfont\scriptsize Ẩn danh 18 nhóm định danh Safe Harbor
+    };
+    \node[mcdssService, below=0.7cm of ctrl_phi] (ctrl_calib) {
+        Hiệu chuẩn \& Chuẩn hóa\\
+        \normalfont\scriptsize Temperature Scaling ($T$) \& Tiên đề $\sum \hat{p}_c = 1$
+    };
+    \node[mcdssService, below=0.7cm of ctrl_calib] (ctrl_dca) {
+        Thẩm định Lợi ích Ròng\\
+        \normalfont\scriptsize Phân tích DCA \& Kiểm toán PROBAST
+    };
+
+    \begin{scope}[on background layer]
+        \node[mcdssGroup, fill=teal!3, fit=(ctrl_val) (ctrl_dca), label={[font=\footnotesize\bfseries\sffamily, text=mcdssSecondary]above:Tầng Kiểm Soát An Toàn \& Điều Phối Giải Pháp}] (tier_ctrl) {};
+    \end{scope}
+
+    % --- TẦNG 2: LÕI AI ĐA PHƯƠNG THỨC & KHO TRI THỨC Y KHOA ---
+    \node[mcdssBox, right=2.4cm of ctrl_val, text width=4.1cm] (core_fusion) {
+        \textbf{Lõi Dung hợp Đa phương thức}\\
+        \scriptsize FT-Transformer + Bio\_ClinicalBERT\\
+        Cơ chế Chú ý Chéo có cổng (Cross-Attention)
+    };
+    \node[mcdssAgent, right=2.4cm of ctrl_phi, text width=4.1cm] (core_agent) {
+        \textbf{Giải trình Tất định}\\
+        \scriptsize Truy xuất lai + Đối chiếu giả thuyết\\
+        Kiểm chứng vị trí ký tự $\mathcal{O}(N)$
+    };
+    \node[mcdssBox, right=2.4cm of ctrl_calib, text width=4.1cm] (core_qdrant) {
+        \textbf{Kho Tri thức Phác đồ Y khoa}\\
+        \scriptsize 64 phân mảnh GINA, GOLD, ESC, BYT\\
+        Tìm kiếm lai (Vector + BM25 RRF)
+    };
+    \node[mcdssBox, right=2.4cm of ctrl_dca, text width=4.1cm] (core_store) {
+        \textbf{Tập Dữ Liệu Kiểm định Chuẩn hóa}\\
+        \scriptsize Tập kiểm thử độc lập ($N=302$)\\
+        0\% Rò rỉ theo bệnh nhân (Strict Split)
+    };
+
+    \begin{scope}[on background layer]
+        \node[mcdssGroup, fill=orange!3, fit=(core_fusion) (core_store), label={[font=\footnotesize\bfseries\sffamily, text=mcdssAccent]above:Tầng Lõi AI \& Lưu Trữ Tri Thức Y Sinh}] (tier_core) {};
+    \end{scope}
+
+    % --- KẾT NỐI LUỒNG GIẢI PHÁP ---
+    \draw[mcdssArrow] (ctrl_val.east) -- (core_fusion.west);
+    \draw[mcdssArrow] (ctrl_phi.east) -- (core_agent.west);
+    \draw[mcdssDashedArrow, <->] (core_agent.south) -- node[right, font=\tiny\sffamily] {Top-$k$ Phác đồ} (core_qdrant.north);
+    \draw[mcdssArrow] (ctrl_calib.east) -- (core_fusion.west);
+    \draw[mcdssArrow] (ctrl_dca.east) -- (core_store.west);
+
+\end{tikzpicture}%
+}
+\caption[Kiến trúc giải pháp tổng thể hai tầng của hệ thống M-CDSS]{Kiến trúc giải pháp tổng thể hai tầng của hệ thống M-CDSS, kết hợp tầng kiểm soát an toàn đầu vào -- hiệu chuẩn xác suất và tầng lõi học sâu đa phương thức cùng kho tri thức phác đồ y khoa.}
+\label{fig:system_architecture}
+\end{figure}
+
+\section{Phân Tách Hai Tầng Giải Pháp Chuyên Biệt}
+Kiến trúc giải pháp của M-CDSS được phân tách rõ ràng thành hai tầng chức năng nhằm đảm bảo tính mô-đun hóa và độ an toàn khi vận hành lâm sàng:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.25em]
+    \item \textbf{Tầng Kiểm soát An toàn \& Điều phối Giải pháp:} Đóng vai trò cổng gác an toàn y sinh, thực thi kiểm định biên giá trị sinh lý học, ẩn danh hóa thông tin định danh cá nhân (PHI) theo chuẩn HIPAA Safe Harbor, áp dụng hiệu chuẩn xác suất hậu nghiệm bằng Temperature Scaling và điều phối luồng dữ liệu giữa mô hình dự đoán với bộ giải trình lâm sàng.
+    \item \textbf{Tầng Lõi AI \& Tri thức Y sinh:} Bao gồm mô hình dung hợp đa phương thức (FT-Transformer kết hợp Bio\_ClinicalBERT qua chú ý chéo) vận hành song song với các mô hình đơn phương thức đối chứng, kết hợp kho tri thức véc-tơ lưu trữ 64 phân mảnh phác đồ điều trị chuẩn hóa từ GINA 2024, GOLD 2024, ESC 2023 và Bộ Y tế Việt Nam 2020.
+\end{enumerate}
+
+\section{Kiểm Định Biên Sinh Lý Học và Đảm Bảo Tiên Đề Xác Suất}
+Trong thực hành lâm sàng, sai sót do nhập nhầm đơn vị đo lường hoặc ghi nhận các giá trị sinh hiệu phi sinh lý (ví dụ: $\text{SpO}_2 > 100\%$ hoặc nhịp tim âm) có thể khiến mô hình học sâu đưa ra dự đoán sai lệch nghiêm trọng. Do đó, giải pháp tích hợp ba lớp rào cản an toàn tự động:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Ràng buộc miền giá trị sinh lý hợp lệ:} Tự động sàng lọc và cảnh báo ngay khi thông số nằm ngoài ngưỡng sinh lý khả dĩ của người trưởng thành: Tuổi $\in [0, 120]$ năm; Huyết áp tâm thu $\in [40, 300]\text{ mmHg}$; Huyết áp tâm trương $\in [20, 200]\text{ mmHg}$; Nhịp tim $\in [20, 300]\text{ bpm}$; Nhịp thở $\in [4, 80]\text{ lần/phút}$; Thân nhiệt $\in [30.0, 45.0]^\circ\text{C}$; Độ bão hòa oxy máu $\text{SpO}_2 \in [50.0, 100.0]\%$.
+    \item \textbf{Kiểm soát tính đầy đủ của bệnh án:} Đảm bảo ghi chú lâm sàng đầu vào chứa nội dung hợp lệ trước khi đưa vào bộ mã hóa ngôn ngữ, đồng thời kích hoạt cơ chế dự phòng an toàn khi thiếu hụt thành phần dữ liệu hoặc phụ thuộc tính toán.
+    \item \textbf{Đảm bảo tiên đề phân phối xác suất:} Mọi véc-tơ đầu ra chẩn đoán phân biệt trên 4 nhóm bệnh đều được chuẩn hóa và kiểm chứng thỏa mãn $\sum_{c=1}^{4} \hat{p}_c = 1.0 \pm 10^{-3}$ sau khi hiệu chuẩn nhiệt độ $T$.
+\end{itemize}
+
+\section{Tính Khả Thi Vận Hành Thời Gian Thực Trên Phần Cứng Phổ Thông}
+Để kiểm chứng khả năng áp dụng của giải pháp tại phòng khám ngoại trú hoặc tuyến y tế cơ sở, chúng tôi đo lường thời gian phản hồi của từng thành phần giải pháp trên cấu hình CPU phổ thông (100 lượt xử lý liên tiếp với bản ghi dài 340 ký tự). Kết quả tại Bảng~\ref{tab:system_latency} cho thấy:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+    \item Luồng truy xuất phác đồ lai và kiểm chứng bằng chứng ký tự hoàn thành ở mức trung vị $p_{50} = \latPfiftyExplain\,\text{ms}$ ($p_{95} = \latPninetyfiveExplain\,\text{ms}$), tức chưa tới 0,03 giây.
+    \item Nhóm mô hình cơ sở (Logistic Regression, CatBoost, TF-IDF) đạt $p_{50} = \latPfiftyBaseline\,\text{ms}$ ($p_{95} = \latPninetyfiveBaseline\,\text{ms}$).
+    \item Toàn bộ lõi dung hợp đa phương thức đầy đủ (chạy 12 tầng Bio\_ClinicalBERT trên chuỗi 512 token kèm FT-Transformer và Cross-Attention) đạt $p_{50} = \latPfiftyMultimodal\,\text{ms}$ ($p_{95} = \latPninetyfiveMultimodal\,\text{ms}$), đáp ứng hoàn toàn yêu cầu hỗ trợ ra quyết định dưới 1 giây ngay trên CPU thông thường.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption[Thời gian phản hồi của các thành phần giải pháp trên CPU (ms)]{Thời gian phản hồi của các thành phần giải pháp M-CDSS đo trên CPU thông thường (100 lượt xử lý liên tiếp, bản ghi chuẩn 340 ký tự).}
+\label{tab:system_latency}
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+\textbf{Thành phần giải pháp} & \textbf{Trung vị $p_{50}$ (ms)} & \textbf{Phân vị $p_{95}$ (ms)} \\
+\midrule
+Truy xuất phác đồ lai \& Neo bằng chứng ký tự & \latPfiftyExplain & \latPninetyfiveExplain \\
+Dự đoán nhóm mô hình cơ sở (3 mô hình) & \latPfiftyBaseline & \latPninetyfiveBaseline \\
+Suy luận dung hợp đa phương thức đầy đủ (BERT + FT-Trans.) & \latPfiftyMultimodal & \latPninetyfiveMultimodal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% Phân mục 05 [TRỌNG TÂM NHIỆM VỤ 3.2]: Hệ thống Đa tác tử & Neo bằng chứng
+% ==============================================================================
+\chapter{Giải Pháp Truy Xuất Phác Đồ, Neo Bằng Chứng và Giao Diện Lâm Sàng}
+\label{sec:multi_agent_rag}
+
+Một trong các nguyên tắc quan trọng trong y học chứng cứ là mọi gợi ý chẩn đoán phân biệt cần phải đối chiếu được từ hai nguồn căn cứ độc lập: (1) triệu chứng cụ thể của người bệnh, và (2) nội dung quy định tương ứng trong hướng dẫn thực hành lâm sàng chính thức. Để hạn chế nguy cơ tạo ra các trích dẫn không căn cứ từ bệnh án, nhóm đã xây dựng luồng giải trình lâm sàng tất định, kết hợp bộ truy xuất lai Qdrant-BM25 và bộ kiểm chứng tọa độ ký tự, được minh họa tại Hình~\ref{fig:multi_agent_rag_flow}.
+
+% ==============================================================================
+% Hình 2: Luồng Hội Chẩn Đa Tác Tử & Truy Xuất Tri Thức Lai (Agentic RAG Flow)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+
+    % Input node
+    \node[mcdssBox, fill=blue!5, text width=3.2cm] (input) {
+        \textbf{Đầu vào giải trình}\\
+        \scriptsize Sinh hiệu $\bm{x}_{\text{tab}}$, Bệnh án $T$,\\
+        Xác suất $\hat{\bm{p}}$ (Top-1, Top-2, tùy chọn)
+    };
+
+    % Node 1: Triage & Query Formulation
+    \node[mcdssAgent, right=2.5cm of input, text width=3.3cm] (triage) {
+        \textbf{1. Phân loại \& Tạo truy vấn}\\
+        \scriptsize Ẩn danh PHI \& tạo truy vấn y khoa
+    };
+
+    % Node 2: Hybrid Retriever
+    \node[mcdssService, right=2.5cm of triage, text width=3.5cm] (retriever) {
+        \textbf{2. Truy xuất Lai}\\
+        \normalfont\scriptsize Okapi BM25 + Qdrant Cosine (RRF)
+    };
+
+    % Node 3: Diagnostic Synthesis
+    \node[mcdssAgent, below=2.1cm of retriever, text width=3.5cm] (synthesis) {
+        \textbf{3. Tổng hợp Lập luận}\\
+        \scriptsize Mẫu tất định \& trích dẫn phác đồ
+    };
+
+    % Node 4: Evidence Grounder
+    \node[mcdssService, left=2.5cm of synthesis, text width=3.3cm, draw=mcdssDanger] (grounder) {
+        \textbf{4. Bộ Kiểm Chứng}\\
+        \normalfont\scriptsize Đối sánh chuỗi con \& tính tọa độ $[start, end]$
+    };
+
+    % Output Verified
+    \node[mcdssBox, left=2.5cm of grounder, fill=teal!8, text width=3.4cm] (output) {
+        \textbf{Báo cáo kèm span đã khớp}\\
+        \scriptsize Số ứng viên bị loại được ghi nhận\\
+        Tô sáng câu bệnh án \& điều khoản GINA/GOLD
+    };
+
+    % Arrows
+    \draw[mcdssArrow] (input) -- (triage);
+    \draw[mcdssArrow] (triage) -- node[above=3pt, font=\tiny\sffamily, align=center] {Truy vấn mẫu\\theo cặp $H_1$/$H_2$} (retriever);
+    \draw[mcdssArrow] (retriever) -- node[right=3pt, font=\tiny\sffamily, align=left] {Top-$k$\\Phác đồ} (synthesis);
+    \draw[mcdssArrow] (synthesis) -- node[above=3pt, font=\tiny\sffamily, align=center] {Ứng viên\\trích dẫn} (grounder);
+    \draw[mcdssArrow] (grounder) -- node[above=3pt, font=\tiny\sffamily, align=center] {Span\\khớp chuỗi} (output);
+
+    % Rejection of non-matching candidates (filter only, no regeneration loop)
+    \draw[mcdssDashedArrow, draw=mcdssDanger] (grounder.south) -- ++(0,-0.9) node[below, font=\tiny\sffamily\bfseries, text=mcdssDanger, align=center] {Loại ứng viên không khớp chuỗi};
+
+\end{tikzpicture}%
+}
+\caption[Luồng giải trình tất định và cổng kiểm chứng]{Luồng giải trình tất định \texttt{DiagnosticStateGraph}. Mọi câu trích dẫn chứng cứ do hệ thống trích từ bệnh án đều phải đi qua cổng kiểm chứng tất định \texttt{EvidenceGrounder} trước khi hiển thị cho bác sĩ. Các trích dẫn không khớp chuỗi bị loại, không có vòng sinh lại. Khi bên gọi không cung cấp xác suất, cặp giả thuyết được chọn bằng luật từ khóa dự phòng.}
+\label{fig:multi_agent_rag_flow}
+\end{figure}
+
+
+\section{Quy Trình Giải Trình Lâm Sàng Bốn Bước}
+Để tránh nguy cơ tự ý suy diễn của mô hình ngôn ngữ lớn, giải pháp giải trình của M-CDSS hoạt động theo cơ chế khuôn mẫu tất định, kết hợp bộ truy xuất lai phác đồ lâm sàng và cổng kiểm chứng tọa độ ký tự qua 4 bước tuần tự:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Khử định danh và xác định cặp giả thuyết:} Hệ thống tiếp nhận bệnh án gốc và ẩn danh hóa qua bộ khử định danh. Khi phía ứng dụng cung cấp vector xác suất đã hiệu chuẩn hoặc chẩn đoán đích, hệ thống lấy cặp chẩn đoán có xác suất cao nhất (Top-1 và Top-2). Nếu không có các thông tin này, hệ thống dùng luật từ khóa dự phòng trên ghi chú (ví dụ ``pneumonia'' hoặc ``sốt'' hướng về viêm phổi, ``orthopnea'' hoặc ``phù'' hướng về suy tim) và mặc định cặp \texttt{ASTHMA}-\texttt{COPD} khi không khớp từ khóa nào, đồng thời rà quét các dấu hiệu cờ đỏ.
+    \item \textbf{Truy xuất tri thức lai Qdrant-BM25:} Truy vấn lúc vận hành không sinh từ nội dung ghi chú mà dùng một mẫu cố định tiếng Việt chứa cặp giả thuyết: ``tiêu chuẩn chẩn đoán phân biệt \{Top-1\} và \{Top-2\} triệu chứng khó thở ho đờm'', trong đó \{Top-1\} và \{Top-2\} là mã nhãn tiếng Anh (ví dụ \texttt{HEART\_FAILURE}). Vì vậy, mọi ca có cùng cặp giả thuyết nhận cùng các đoạn phác đồ và hệ thống không lọc theo từng bệnh. Truy vấn này được đưa vào tìm kiếm từ khóa thưa BM25 trên 64 đoạn phác đồ chuẩn hóa, đồng thời truy vấn vector dày đặc qua cơ sở dữ liệu Qdrant trong không gian 768 chiều với mô hình \texttt{sentence-transformers/all-mpnet-base-v2}.
+
+    Nhánh vector chỉ chạy khi môi trường có đúng bộ mã hóa ngữ nghĩa đã dùng lúc nạp kho. Nếu thiếu bộ mã hóa này, hệ thống bỏ qua nhánh vector và chỉ dùng BM25. Chế độ vector băm tất định chỉ kích hoạt khi bật cấu hình thử nghiệm tường minh và không phải truy xuất ngữ nghĩa. Do vector băm không cùng không gian nhúng với \texttt{all-mpnet-base-v2}, chế độ này chỉ dùng cho kho được nạp bằng vector băm và không nằm trong phần đánh giá. Hai danh sách xếp hạng được hợp nhất bằng kỹ thuật Reciprocal Rank Fusion (RRF):
+    \begin{equation}
+        S_{\text{RRF}}(q, d_k) = \sum_{r \in \{\text{BM25}, \text{Dense}\}} \frac{1}{60 + \text{rank}_r(q, d_k)}
+    \end{equation}
+    trong đó thành phần BM25 trên tập ứng viên được tính theo công thức chuẩn:
+    \begin{equation}
+    \begin{split}
+        \text{BM25}(q, d_k) = \sum_{t \in q} & \ln\!\left(1 + \frac{N_{\text{doc}} - \text{df}(t) + 0.5}{\text{df}(t) + 0.5}\right) \\
+        & \cdot \frac{\text{tf}(t, d_k)\,(k_1 + 1)}{\text{tf}(t, d_k) + k_1 \left(1 - b + b\,\dfrac{|d_k|}{\text{avgdl}}\right)},
+    \end{split}
+    \end{equation}
+    \begin{itemize}[leftmargin=1.5em, itemsep=0.15em]
+        \item \textit{Quy mô và tính toàn vẹn của kho tri thức phác đồ:} Nhóm biên soạn kho tri thức gồm 64 đoạn văn bản chuẩn hóa (16 đoạn cho mỗi nhóm bệnh) từ các hướng dẫn thực hành lâm sàng chính thống của GINA 2024 (hen phế quản), GOLD 2024 (COPD), ESC 2023 (suy tim) và Bộ Y tế Việt Nam (viêm phổi mắc phải cộng đồng). Dữ liệu được mã hóa bằng mô hình nhúng ngữ nghĩa \texttt{all-mpnet-base-v2} (768 chiều) và lưu đồng thời trên chỉ mục từ khóa BM25 cùng cơ sở dữ liệu vector Qdrant. Quá trình kiểm chứng chỉ đọc xác nhận toàn bộ 64/64 đoạn đồng bộ hoàn toàn giữa dữ liệu gốc, chỉ mục từ khóa và kho vector về kích thước 768 chiều, mã định danh, mã băm toàn vẹn nội dung (SHA-256), 8 trường metadata truy nguyên và độ tương đồng cosin $\ge 0{,}999$. Ngoài ra, danh mục nguồn cũng đăng ký bổ sung các hướng dẫn về hen phế quản và COPD của Bộ Y tế để phục vụ đối chiếu và mở rộng.
+        \item \textit{Đánh giá truy xuất (RQ5):} Hệ thống được đánh giá ở chế độ chỉ đọc trên Qdrant cục bộ với \ragQueries{} truy vấn từ khóa ngắn tiếng Việt (15 truy vấn mỗi bệnh, ví dụ ``COPD hút thuốc khó thở FEV1/FVC''). Hai thành viên trong nhóm độc lập đánh giá mức độ liên quan của từng truy vấn trên toàn bộ \ragChunks{} đoạn tri thức (tổng cộng 3.840 cặp). Hai thành viên đồng thuận ở 70 cặp liên quan và bất đồng ở 8 cặp thuộc 7 truy vấn (1 cặp chỉ người thứ nhất chọn, 7 cặp chỉ người thứ hai chọn). Các bất đồng được nhóm hiệu chỉnh thủ công (giữ cả hai lựa chọn ở 2 truy vấn và lấy phần giao ở 5 truy vấn) để tạo thành tập chuẩn gồm 73 cặp liên quan (48 truy vấn có 1 đoạn, 11 truy vấn có 2 đoạn và 1 truy vấn có 3 đoạn). Do tập chuẩn đã qua hiệu chỉnh thủ công và chưa phân tích độ nhạy trên từng bộ nhãn độc lập, kết quả truy xuất này mang tính \emph{thăm dò}.
+
+        Về độ tin cậy giữa hai người đánh giá, hệ số $\kappa_{\text{Cohen}} = \ragKappa$ và tỷ lệ đồng thuận thô đạt 99,8\%. Vì dữ liệu mất cân bằng lớp nghiêm trọng (chỉ 1,9\% cặp được gán nhãn liên quan), chúng tôi báo cáo thêm đồng thuận dương $2n_{11}/(2n_{11}+n_{10}+n_{01}) = 0{,}946$ và đồng thuận âm $2n_{00}/(2n_{00}+n_{10}+n_{01}) = 0{,}999$ để phản ánh chính xác mức nhất quán trên từng nhóm nhãn.
+
+        Kết quả tại Bảng~\ref{tab:rag_eval} (với Recall@$k$ là tỷ lệ truy vấn có ít nhất một đoạn đúng trong top-$k$) cho thấy \texttt{bm25\_only} đạt hiệu năng cao nhất trên mọi chỉ số (Recall@1 $=\ragBmRecallOne$, MRR $=\ragBmMRR$). Ngược lại, \texttt{dense\_only} chỉ đạt Recall@1 $=\ragDenseRecallOne$ và MRR $=\ragDenseMRR$, nhiều khả năng do \texttt{all-mpnet-base-v2} được tiền huấn luyện chủ yếu trên tiếng Anh (cần kiểm chứng thêm bằng các mô hình đa ngữ). Phương pháp kết hợp \texttt{hybrid\_rrf} không trọng số cải thiện rõ so với \texttt{dense\_only} (Recall@5 $=\ragRecallFive$, MRR $=\ragMRR$) nhưng vẫn thấp hơn BM25 đơn.
+
+        Đánh giá này còn ba giới hạn chính: (1) bộ truy vấn dạng từ khóa ngắn tự nhiên ưu ái thuật toán BM25 và chưa phản ánh đầy đủ mẫu truy vấn theo cặp chẩn đoán khi vận hành thực tế ở Bước 2, (2) kịch bản truy xuất xuyên ngôn ngữ (truy vấn tiếng Anh trên kho tri thức tiếng Việt) chưa được kiểm thử, và (3) chế độ sinh lập luận bằng LLM chưa được triển khai (thảo luận tại Chương~\ref{sec:discussion_ethics}).
+    \end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption[Kết quả truy xuất phác đồ trên 60 truy vấn (thăm dò)]{Kết quả truy xuất phác đồ (thăm dò, do tập chuẩn được hiệu chỉnh thủ công ở 7 truy vấn mà quy trình chưa được ghi lại) trên \ragQueries{} truy vấn từ khóa tiếng Việt gán nhãn kép ($\kappa = \ragKappa$) và \ragChunks{} đoạn trong Qdrant cục bộ. Kho tri thức đã xác minh chỉ đọc về chiều vector 768, tập mã định danh, SHA-256 nội dung, 8 trường metadata và $\cos \ge 0{,}999$ so với \texttt{all-mpnet-base-v2}. R@$k$ = Recall@$k$ = hit@$k$.}
+\label{tab:rag_eval}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+\textbf{Cấu hình truy xuất} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{MRR} & \textbf{nDCG@5} \\
+\midrule
+\texttt{dense\_only} (\texttt{all-mpnet-base-v2}) & \ragDenseRecallOne & \ragDenseRecallThree & \ragDenseRecallFive & \ragDenseMRR & \ragDenseNDCG \\
+\textbf{\texttt{bm25\_only}} & \textbf{\ragBmRecallOne} & \textbf{\ragBmRecallThree} & \textbf{\ragBmRecallFive} & \textbf{\ragBmMRR} & \textbf{\ragBmNDCG} \\
+\texttt{hybrid\_rrf} (RRF, mặc định) & \ragRecallOne & \ragRecallThree & \ragRecallFive & \ragMRR & \ragNDCG \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\item \textbf{Tổng hợp lập luận theo mẫu tất định:} Hệ thống sinh câu đối chiếu giữa hai chẩn đoán cạnh tranh, kèm thông tin truy nguyên (mã nguồn, phiên bản, vị trí mục và trạng thái xác minh nguồn) của phác đồ trích dẫn và danh sách câu chứng cứ ứng viên $\{s_1, s_2, \dots, s_m\}$. Chế độ suy luận bằng LLM (tùy chọn trong kế hoạch) không được triển khai, nên toàn bộ kết quả giải trình trong báo cáo thuộc chế độ mẫu tất định.
+    \item \textbf{Cổng kiểm chứng tọa độ ký tự:} Hệ thống kiểm tra vị trí ký tự của toàn bộ câu ứng viên trước khi hiển thị kết quả giải trình cho bác sĩ (thuật toán trình bày tại Mục~\ref{sec:grounding_algo}, kết quả đánh giá tại Mục~\ref{sec:rq5_results}).
+\end{enumerate}
+
+\section{Thuật toán Neo Bằng Chứng Theo Vị Trí Ký Tự}
+\label{sec:grounding_algo}
+Để hạn chế việc tô sáng các trích dẫn không tồn tại nguyên văn trong hồ sơ bệnh án đã khử định danh, bộ neo bằng chứng thực thi cơ chế đối sánh chuỗi con tất định 3 tầng (khớp chính xác, không phân biệt hoa/thường và chuẩn hóa khoảng trắng) kết hợp loại bỏ các đoạn trùng lặp. Kết quả kiểm chứng tách biệt rạch ròi giữa tọa độ đoạn trích đã xác thực nguyên văn với phần nhận định lâm sàng cần bác sĩ kiểm tra độc lập (Hình~\ref{fig:evidence_grounding}).
+
+Cụ thể, hệ thống chỉ cấp tọa độ tô sáng trên giao diện cho những trích dẫn vượt qua cơ chế đối sánh 3 tầng này. Song song đó, trong nhật ký kiểm toán chi tiết, nếu một nhận định không khớp ở cả ba tầng đầu, hệ thống chạy thêm bước đối sánh mờ theo cửa sổ trượt (ngưỡng tương đồng $0{,}88$) và gắn nhãn ứng viên gợi ý, không đưa ra tô sáng cho bác sĩ. Quá trình tìm kiếm chuỗi con và biểu thức chính quy có chi phí thực tế xấp xỉ tuyến tính theo độ dài ghi chú $N$ cho mỗi nhận định (trường hợp xấu nhất là $\mathcal{O}(N\cdot M)$ với $M$ là độ dài nhận định). Với $K$ nhận định trên một bệnh án vài nghìn ký tự, chi phí tính toán này không đáng kể, giúp giữ độ trễ giải trình ở mức $p_{50}=\latPfiftyExplain$\,ms (Bảng~\ref{tab:system_latency}).
+
+% ==============================================================================
+% Hình 3: Cơ chế Neo Bằng Chứng Ký Tự (Character-Offset Evidence Grounding)
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+
+    % Raw Note Box
+    \node[mcdssBox, text width=13.5cm, align=left, fill=mcdssBgLight] (raw_note) {
+        \textbf{Văn bản bệnh án ($T$, độ dài $N$ ký tự, ví dụ minh họa không phải ghi chú thật của một ca cụ thể):}\\[0.2em]
+        \texttt{\footnotesize "... Patient is an \colorbox{yellow!35}{\textbf{18yo female presenting with acute wheezing}} and shortness of breath after exercise. History of childhood asthma, currently using \colorbox{teal!25}{\textbf{albuterol inhaler PRN}} ..."}
+    };
+
+    % Candidate Spans
+    \node[mcdssAgent, anchor=north, text width=6.2cm, minimum height=2.1cm, align=left] (cand_valid) at ($(raw_note.south) + (-3.6cm, -1.0cm)$) {
+        \textbf{Trích dẫn ứng viên hợp lệ $s_1$:}\\
+        \texttt{\scriptsize "18yo female presenting with acute wheezing"}\\
+        $\rightarrow$ Khớp chính xác tại $[start=18, end=60]$
+    };
+
+    \node[mcdssBox, anchor=north, text width=6.2cm, minimum height=2.1cm, align=left, draw=mcdssDanger, fill=red!4] (cand_invalid) at ($(raw_note.south) + (3.6cm, -1.0cm)$) {
+        \textbf{Chuỗi ngoài bệnh án $s_{\text{out}}$:}\\
+        \texttt{\scriptsize "Spirometry shows FEV1/FVC ratio of 0.58"}\\
+        $\rightarrow$ Không tồn tại trong $T$ ($\text{find}(s) = -1$)
+    };
+
+    % Verification Engine
+    \node[mcdssService, anchor=north, text width=9.2cm] (verifier) at ($(cand_valid.south)!0.5!(cand_invalid.south) + (0, -1.4cm)$) {
+        \textbf{Bộ đối sánh chuỗi con tất định (3 tầng)}\\
+        \normalfont\scriptsize Khớp chính xác $\rightarrow$ không phân biệt hoa/thường $\rightarrow$ chuẩn hóa khoảng trắng
+    };
+
+    % Final UI Output
+    \node[mcdssBox, below=0.9cm of verifier, text width=11.0cm, fill=teal!6] (ui_render) {
+        \textbf{Kết quả bằng chứng đã xác thực:}\\
+        \scriptsize Vị trí $[18, 60]$ (khớp chuỗi, bác sĩ cần kiểm tra ý nghĩa lâm sàng) - \textit{Lý giải mẫu: khởi phát trẻ tuổi + ran rít cấp}
+    };
+
+    % Connections
+    \draw[mcdssArrow] (raw_note.south) -- (cand_valid.north);
+    \draw[mcdssArrow, draw=mcdssDanger] (raw_note.south) -- (cand_invalid.north);
+    \draw[mcdssArrow] (cand_valid.south) -- node[midway, left=6pt, font=\tiny\sffamily\bfseries, text=mcdssSecondary] {Khớp chuỗi} ([xshift=-2.3cm]verifier.north);
+    \draw[mcdssDashedArrow, draw=mcdssDanger] (cand_invalid.south) -- node[midway, right=6pt, font=\tiny\sffamily\bfseries, text=mcdssDanger] {Bị loại} ([xshift=2.3cm]verifier.north);
+    \draw[mcdssArrow] (verifier.south) -- (ui_render.north);
+
+\end{tikzpicture}%
+}
+\caption[Cơ chế kiểm chứng vị trí ký tự trong bộ neo bằng chứng]{Cơ chế kiểm chứng vị trí ký tự trong bộ neo bằng chứng (ví dụ minh họa): chỉ những chuỗi con tồn tại nguyên vẹn trong văn bản hiển thị mới được cấp tọa độ $[start, end]$ để tô sáng trên bệnh án. Các chuỗi không tồn tại nguyên văn đều bị loại bỏ, nhưng cơ chế này không thay thế kiểm định ngữ nghĩa lâm sàng.}
+\label{fig:evidence_grounding}
+\end{figure}
+
+
+Nhờ cơ chế đối sánh tất định này, mọi đoạn trích được cấp phép hiển thị đều thỏa mãn bất biến cắt chuỗi trên văn bản đã khử định danh $T$:
+\begin{equation}
+    0 \le \text{start} < \text{end} \le |T| \quad \text{và} \quad T[\text{start}:\text{end}] \equiv \text{text}
+\end{equation}
+Nhờ đó, mọi cụm từ tô sáng trên bệnh án đều truy nguyên được đúng vị trí xuất hiện trong văn bản hiển thị. Trong nhật ký kiểm toán, các ứng viên chỉ khớp gần đúng được đánh dấu là ứng viên gợi ý, ứng viên không khớp được gắn trạng thái chưa xác thực và tổng số câu bị loại được ghi nhận lại. Tuy nhiên, cơ chế này không bảo đảm loại bỏ sai lệch ngữ nghĩa hoặc lỗi diễn giải y khoa.
+
+% ==============================================================================
+% Phân mục 06 [TRỌNG TÂM NHIỆM VỤ 3.2]: Giao diện Bác sĩ, DCA & Docker Compose
+% ==============================================================================
+\section{Giao Diện Bác Sĩ Lâm Sàng, Đồ Thị DCA Tương Tác và Đóng Gói Docker Compose}
+\label{sec:frontend_dca_ux}
+Để kết nối lõi suy luận đa phương thức và bộ giải trình với người dùng trong môi trường thử nghiệm nghiên cứu, nhóm xây dựng ứng dụng web bằng Next.js 14 gồm ba trang chính (nhập liệu và suy luận, đối sánh mô hình đơn phương thức, và không gian đánh giá) kết nối qua REST API FastAPI:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Biểu mẫu nhập liệu và công tắc thiếu phương thức:} Giao diện cho phép nhập 13 biến đầu vào (9 biến số gồm tuổi, huyết áp tâm thu/tâm trương, nhịp tim, nhịp thở, SpO$_2$, thân nhiệt, bạch cầu, CRP và 4 biến phân loại gồm giới tính, hút thuốc, tăng huyết áp, đái tháo đường) kèm ghi chú khám bệnh. Người dùng có thể nạp nhanh các ca bệnh từ tập kiểm thử strict (\texttt{PT-0044}, \texttt{PT-0254}) và bật công tắc ẩn văn bản hoặc ẩn dữ liệu bảng để kiểm chứng trực tiếp độ suy giảm hiệu năng (RQ4).
+    \item \textbf{Minh bạch mô hình và cảnh báo bất định:} Mọi trang đều gắn cố định biểu ngữ cảnh báo nguyên mẫu nghiên cứu. Chân trang đọc metadata từ dịch vụ dự đoán để hiển thị tên checkpoint triển khai, mã băm SHA-256 rút gọn của checkpoint, thời điểm huấn luyện, nhiệt độ hiệu chuẩn $T$, mã băm của tệp kê khai dữ liệu và chế độ giải trình mẫu tất định. Giao diện mặc định khóa chế độ giả lập (chỉ mở khi cấu hình tường minh), hiển thị cảnh báo bất định khi xác suất Top-1 dưới 55\% và trả thông báo lỗi HTTP 503 có cấu trúc khi thiếu trọng số mô hình.
+    \item \textbf{Tô sáng bằng chứng và ngăn kéo phác đồ:} Văn bản đã khử định danh được cắt tô sáng theo các khoảng tọa độ ký tự không chồng lấn, kèm thông báo rõ phạm vi kiểm chứng chỉ dừng ở khớp chuỗi. Ngăn kéo trượt bên phải hiển thị các đoạn phác đồ GINA 2024, GOLD 2024, ESC 2023 và Bộ Y tế Việt Nam 2020 cùng nguồn, phiên bản và mức chứng cứ. Với 18/64 đoạn có mức chứng cứ rỗng trong kho tri thức (bao gồm toàn bộ tài liệu Bộ Y tế 2020), dịch vụ và giao diện hiển thị là ``N/A''.
+    \item \textbf{Không gian đánh giá hợp nhất và đồ thị DCA tương tác:} Trang đánh giá đọc dữ liệu trực tiếp từ kho kết quả hợp nhất và tích hợp biểu đồ đường cong quyết định tương tác theo Vickers và Elkin \cite{vickers2006decision,vickers2016netbenefit}. Biểu đồ có thanh trượt ngưỡng $p_t$ từ 0,10 đến 0,45 và được gắn nhãn theo công thức \textit{Macro One-vs-Rest} trung bình 4 lớp (tách bạch với phân tích DCA suy tim ở Chương~\ref{sec:empirical_results}). Khi có tệp dự đoán hold-out thực nghiệm từ tập test strict ($N=302$, gồm xác suất của mô hình triển khai, CatBoost và BERT-FT), dịch vụ đánh giá tính DCA trực tiếp từ các dự đoán này trên 12 mốc ngưỡng từ 0,05 đến 0,60 theo tỷ lệ hiện mắc thực của tập test (hen 23,5\%, COPD 23,5\%, suy tim 35,1\%, viêm phổi 17,9\%), và chỉ lùi về chế độ mô phỏng có gắn nhãn cảnh báo khi thiếu tệp. Hiện tệp dự đoán đã sẵn có nên biểu đồ dùng số liệu thực nghiệm. Tuy nhiên, đây vẫn là kết quả nội bộ trên dữ liệu bán tổng hợp và dùng dải ngưỡng khác dải 0,05 đến 0,30 đã đăng ký trước cho bài toán suy tim, nên mọi kết luận về lợi ích ròng trong báo cáo chỉ dựa vào Bảng~\ref{tab:dca}.
+    \item \textbf{Đóng gói Docker Compose và kiểm thử tích hợp:} Ba dịch vụ (giao diện web, máy chủ API và Qdrant) được đóng gói chạy cô lập, hỗ trợ cài đặt thư viện học máy và gắn bộ nhớ đệm mô hình chỉ đọc cho bản suy luận đầy đủ. Phép đo HTTP qua Docker trên bản triển khai nhẹ (ngày 19/11/2026, CPU 16 lõi logic, 200 lượt gọi ấm) ghi nhận luồng giải trình đạt $p_{50} = 62{,}92\,\text{ms}$ và $p_{95} = 84{,}23\,\text{ms}$ (HTTP 200). Do bản nhẹ này không cài PyTorch, hai dịch vụ dự đoán chỉ trả mã bảo vệ HTTP 503 và không được đo độ trễ. Kịch bản kiểm thử tích hợp phân tách rõ kiểm thử chuẩn (trả HTTP 200 khi đủ mô hình) với kiểm thử an toàn khi thiếu trọng số (HTTP 503).
+\end{itemize}
+% ==============================================================================
+% Phân mục 07: Kết quả thực nghiệm (Results) – THÀNH VIÊN 1 (+ Thành viên 2 phần DCA/fairness)
+% Mọi con số được \input từ generated/*.tex (sinh bởi scripts/export_latex_tables.py từ
+% results/registry.json). KHÔNG gõ tay số liệu vào file này.
+% ==============================================================================
+\chapter{Kết Quả}
+\label{sec:empirical_results}
+
+\section{RQ1 - So sánh công bằng giữa các mô hình}
+Bảng~\ref{tab:rq1} trình bày kết quả của mười mô hình trên tập kiểm thử strict ($N=\testN$). Bốn quan sát chính:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{Mô hình đơn phương thức mạnh nhất là Bio\_ClinicalBERT fine-tune} (macro AUROC \aucBertFT{} $\pm$ \aucsdBertFT{}), cao hơn mọi mô hình chỉ dùng dữ liệu bảng. Ensemble trung bình xác suất CatBoost + BERT-FT đạt \aucEnsemble{} $\pm$ \aucsdEnsemble{}.
+  \item \textbf{Cross-attention đóng băng (mô hình triển khai)} đạt \aucXattn{} $\pm$ \aucsdXattn{}. Kết quả này cao hơn có ý nghĩa thống kê so với CatBoost ($\Delta=\deltaCatBoost$, $p_{\text{Holm}}=\pCatBoost$), TF-IDF + LR, BERT đóng băng và concat fusion, không khác biệt so với Logistic Regression ($\Delta=\deltaLRTab{}$, $p_{\text{Holm}}=\pLRTab$) hay FT-Transformer chỉ dùng bảng ($\Delta=\deltaFTT{}$, $p_{\text{Holm}}=\pFTT$), và thấp hơn có ý nghĩa so với BERT-FT ($\Delta=\deltaBertFT{}$ \deltaciBertFT, $p_{\text{Holm}}=\pBertFT$) cũng như ensemble ($\Delta=\deltaEnsemble{}$, $p_{\text{Holm}}=\pEnsemble$).
+  \item \textbf{Fine-tune khối BERT cuối trong mô hình dung hợp không cải thiện}: cross-attention fine-tune đạt \aucXattnFT{} $\pm$ \aucsdXattnFT{}, không khác biệt so với mô hình triển khai ($p_{\text{Holm}}=\pXattnFT$). Độ biến thiên giữa các seed thay đổi theo từng mô hình chứ không theo nhóm. Cụ thể, cross-attention đóng băng khá ổn định (SD \aucsdXattn{}), trong khi concat (SD \aucsdConcat{}), cross-attention fine-tune (\aucsdXattnFT{}), FT-Transformer (\aucsdFTT{}) và BERT đóng băng (\aucsdBertFrozen{}) dao động lớn hơn. Vì $\Delta$ tính trên seed đại diện (có NLL validation thấp nhất) và seed đại diện của concat chỉ đạt AUROC 0.892, thấp hơn nhiều so với trung bình \aucConcat{}, nên $\Delta$ của concat (\deltaConcat) lớn hơn mức chênh lệch trung bình qua các seed.
+  \item \textbf{AUROC không phản ánh hết chất lượng phân loại}: macro-F1 của mô hình triển khai (0.691) thấp hơn rõ rệt so với BERT-FT (0.843) và ensemble (0.801). Độ chính xác argmax của mô hình cũng chỉ đạt 79,5\% dù AUROC là 0.958, chủ yếu do các bản ghi của một bệnh nhân viêm phổi gốc bị xếp sai lớp (Mục~\ref{sec:error_analysis}). Ensemble có AUROC cao nhất nhưng đồng thời có ECE cao nhất (0.116), nghĩa là xếp hạng tốt nhưng xác suất kém hiệu chuẩn hơn.
+\end{enumerate}
+Như vậy, trên tập test strict, giả thuyết ``dung hợp chú ý chéo vượt mô hình đơn phương thức tốt nhất'' không được ủng hộ. Tuy nhiên, phân tích độ nhạy post-hoc bằng 5-fold grouped CV (Bảng~\ref{tab:generalization}) cho thấy bức tranh khác: cross-attention đạt \cvXattn{} $\pm$ \cvsdXattn{} và là mô hình \emph{ổn định nhất} qua các fold, trong khi BERT-FT đạt \cvBertFT{} $\pm$ \cvsdBertFT{} (fold kém nhất là \cvminBertFT) và ensemble đạt \cvEnsemble{} $\pm$ \cvsdEnsemble. Ưu thế của BERT-FT trên tập test strict vì vậy không bền khi tập test gồm các bệnh nhân gốc khác. Kết luận RQ1 phụ thuộc vào cách chia dữ liệu và cần được kiểm chứng thêm trên dữ liệu thật.
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\footnotesize
+\caption[RQ1 - So sánh công bằng các mô hình trên tập kiểm thử strict]{RQ1 - So sánh công bằng trên tập kiểm thử strict ($N=302$). AUROC/F1/ECE là trung bình $\pm$ SD qua các seed (xác suất đã hiệu chuẩn nhiệt độ trên tập validation). CI 95\% được ước lượng bằng bootstrap theo bản ghi ($B=2.000$) trên seed có NLL validation thấp nhất. Do nhiều bản ghi chung bệnh nhân Synthea gốc, CI hẹp hơn độ bất định thực. $\Delta$ là hiệu số giữa Cross-attention (đóng băng) và mô hình so sánh, kèm giá trị $p$ hiệu chỉnh Holm.}
+\label{tab:rq1}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccccc@{}}\toprule
+Mô hình & \stk{AUROC TB\\$\pm$ SD ($n$ seed)} & \stk{AUROC seed\\đại diện\\{}[CI 95\%]} & Macro-F1 & ECE & \stk{$\Delta$AUROC\\{}[CI 95\%]} & $p_{\text{Holm}}$ \\ \midrule
+\multicolumn{7}{@{}l}{\textit{Chỉ dữ liệu bảng}} \\
+Logistic Regression & 0.945 (1) & \stk{0.945\\{}[0.927; 0.962]} & 0.669 & 0.078 & \stk{+0.013\\{}[-0.005; 0.033]} & 0.456 \\
+CatBoost & \stk{0.925\\$\pm$ 0.003 (5)} & \stk{0.926\\{}[0.904; 0.945]} & \stk{0.647\\$\pm$ 0.030} & 0.061 & \stk{+0.033\\{}[0.014; 0.053]} & 0.010 \\
+FT-Transformer & \stk{0.929\\$\pm$ 0.019 (5)} & \stk{0.949\\{}[0.931; 0.964]} & \stk{0.732\\$\pm$ 0.090} & 0.092 & \stk{+0.010\\{}[-0.008; 0.027]} & 0.516 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Chỉ văn bản}} \\
+TF-IDF + LR & 0.917 (1) & \stk{0.917\\{}[0.893; 0.941]} & 0.674 & 0.094 & \stk{+0.041\\{}[0.019; 0.065]} & 0.009 \\
+\stkl{Bio\_ClinicalBERT\\(đóng băng)} & \stk{0.899\\$\pm$ 0.027 (5)} & \stk{0.904\\{}[0.879; 0.927]} & \stk{0.592\\$\pm$ 0.115} & 0.116 & \stk{+0.054\\{}[0.029; 0.080]} & 0.009 \\
+\stkl{Bio\_ClinicalBERT\\(fine-tune)} & \stk{0.975\\$\pm$ 0.004 (5)} & \stk{0.978\\{}[0.969; 0.987]} & \stk{0.843\\$\pm$ 0.029} & 0.072 & \stk{-0.020\\{}[-0.033; -0.008]} & 0.012 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Dung hợp}} \\
+Concat fusion & \stk{0.929\\$\pm$ 0.021 (5)} & \stk{0.892\\{}[0.870; 0.913]} & \stk{0.742\\$\pm$ 0.109} & 0.116 & \stk{+0.066\\{}[0.048; 0.086]} & 0.009 \\
+\stkl{\textbf{Cross-attention}\\\textbf{(đóng băng)}} & \stk{0.956\\$\pm$ 0.008 (5)} & \stk{0.958\\{}[0.943; 0.972]} & \stk{0.691\\$\pm$ 0.021} & 0.081 & (tham chiếu) & - \\
+\stkl{Cross-attention\\(fine-tune)} & \stk{0.961\\$\pm$ 0.015 (5)} & \stk{0.958\\{}[0.945; 0.970]} & \stk{0.726\\$\pm$ 0.116} & 0.106 & \stk{+0.000\\{}[-0.010; 0.010]} & 0.930 \\
+\stkl{Ensemble\\CatBoost + BERT-FT} & \stk{0.978\\$\pm$ 0.003 (5)} & \stk{0.982\\{}[0.973; 0.990]} & \stk{0.801\\$\pm$ 0.052} & 0.116 & \stk{-0.024\\{}[-0.035; -0.013]} & 0.009 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/generated/fig_rq1_forest.pdf}
+  \caption[RQ1 - Biểu đồ forest plot so sánh Macro AUROC và khoảng tin cậy 95\% trên tập test strict]{RQ1 - Biểu đồ forest plot so sánh Macro AUROC trên tập kiểm thử strict ($N=\testN$) giữa 10 mô hình (seed đại diện, khoảng tin cậy 95\% bootstrap theo bản ghi với $B=2.000$ và không hiệu chỉnh đa kiểm định).}
+  \label{fig:rq1_forest}
+\end{figure}
+
+Hình~\ref{fig:rq1_forest} minh họa trực quan khoảng tin cậy 95\% bootstrap của từng mô hình trên tập test strict. Khoảng tin cậy của mô hình triển khai (từ 0,943 đến 0,972) chồng lấn rộng với Logistic Regression và FT-Transformer chỉ dùng bảng, chồng lấn một phần với Bio\_ClinicalBERT fine-tune (từ 0,969 đến 0,987) và gần như chạm ensemble (từ 0,973 đến 0,990). Do đó, kết luận ``thấp hơn có ý nghĩa'' đến từ bootstrap ghép cặp của hiệu số (cột $\Delta$, Bảng~\ref{tab:rq1}), không phải từ việc hai khoảng tin cậy tách rời.
+
+
+\section{RQ2 - Tín hiệu văn bản đến từ đâu}
+Bảng~\ref{tab:rq2} và Hình~\ref{fig:rq2} cho thấy hiệu năng của các mô hình chỉ dùng văn bản phụ thuộc gần như hoàn toàn vào các giá trị số nằm trong ghi chú. Khi mọi con số bị thay bằng \texttt{<NUM>}, AUROC của BERT-FT giảm từ \rqtwoBertFTFull{} xuống \rqtwoBertFTNumMasked{} và của TF-IDF + LR giảm từ \rqtwoTfidfFull{} xuống \rqtwoTfidfNumMasked{}. Khi chỉ giữ phần tự sự (lý do khám, bệnh sử và thuốc), BERT-FT còn \rqtwoBertFTNarrative{}, lưu ý rằng biến thể này vẫn giữ tuổi trong câu bệnh sử (ví dụ ``Patient 67yo presents...''). Đáng chú ý, khi bỏ sinh hiệu và xét nghiệm nhưng giữ tuổi ở tiêu đề cùng bệnh sử (``Age: 97'', ``97yo''), BERT-FT vẫn đạt \rqtwoBertFTNoVitals{}, phù hợp với việc phân bố tuổi tách biệt các lớp rất rõ trong đoàn hệ này (Chương~\ref{sec:clinical_cohort}). Chỉ khi \emph{mọi} con số (kể cả tuổi) bị che, TF-IDF + LR mới lùi gần về mức ngẫu nhiên (\rqtwoTfidfNumMasked), còn BERT giảm mạnh xuống \rqtwoBertFTNumMasked{} (fine-tune) và \rqtwoBertFrozenNumMasked{} (đóng băng). Mức này vẫn cao hơn ngẫu nhiên một chút, cho thấy phần chữ còn lại vẫn mang ít nhiều tín hiệu.
+
+Ngược lại, cross-attention giữ AUROC ở mức \rqtwoXattnNumMasked{} (khi che số) và \rqtwoXattnNarrative{} (khi chỉ còn tự sự), gần tương đương dù hơi thấp hơn các mô hình chỉ dùng dữ liệu bảng (LR \aucLRTab, CatBoost \aucCatBoost). Điều này xác nhận mô hình dung hợp dựa vào nhánh bảng khi văn bản không còn thông tin số.
+
+Có một điểm bất thường là BERT đóng băng và cross-attention đạt AUROC \emph{cao hơn} khi bỏ sinh hiệu (\rqtwoBertFrozenNoVitals{} so với \rqtwoBertFrozenFull{}, và \rqtwoXattnNoVitals{} so với \rqtwoXattnFull{}). Với 3 seed và độ lệch chuẩn tới 0.03-0.05, chênh lệch này có thể chỉ phản ánh biến thiên giữa các seed hoặc do token số gây nhiễu cho biểu diễn của BERT đóng băng (giả thuyết này chưa được kiểm chứng). Nhìn chung, trong dữ liệu bán tổng hợp này, ghi chú lâm sàng chủ yếu \emph{mã hóa lại} sinh hiệu và xét nghiệm. Lợi thế của BERT-FT so với mô hình bảng đến từ việc đọc các con số đó trong ngữ cảnh định dạng của ghi chú, chứ không phải từ mô tả triệu chứng.
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\small
+\caption[RQ2 - Bảng phân rã tín hiệu văn bản trên tập kiểm thử strict]{RQ2 - Phân rã tín hiệu văn bản với macro AUROC trên test strict theo biến thể ghi chú (trung bình 3 seed, TF-IDF tất định). Tham chiếu chỉ dùng dữ liệu bảng là LR 0.945 và CatBoost 0.925.}
+\label{tab:rq2}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+Biến thể ghi chú & TF-IDF+LR & \stk{BERT\\đóng băng} & \stk{BERT\\fine-tune} & \stk{Cross-\\attention} \\ \midrule
+Ghi chú gốc & 0.917 & 0.895 $\pm$ 0.029 & 0.974 $\pm$ 0.004 & 0.954 $\pm$ 0.008 \\
+Che mọi con số & 0.541 & 0.655 $\pm$ 0.049 & 0.679 $\pm$ 0.002 & 0.920 $\pm$ 0.025 \\
+Bỏ sinh hiệu/xét nghiệm & 0.885 & 0.923 $\pm$ 0.011 & 0.905 $\pm$ 0.046 & 0.965 $\pm$ 0.012 \\
+Chỉ phần tự sự & 0.826 & 0.777 $\pm$ 0.011 & 0.776 $\pm$ 0.060 & 0.917 $\pm$ 0.022 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/generated/fig_rq2_text_decomposition.pdf}
+  \caption[RQ2 - Đồ thị Macro AUROC theo biến thể ghi chú]{RQ2 - Macro AUROC theo biến thể ghi chú. Đường đứt nét biểu thị Logistic Regression chỉ dùng dữ liệu bảng, đường chấm biểu thị mức đoán ngẫu nhiên.}
+  \label{fig:rq2}
+\end{figure}
+
+\section{RQ3 - Khi nào dung hợp có ích (mô phỏng)}
+Bảng~\ref{tab:rq3} và Hình~\ref{fig:rq3} trình bày kết quả mô phỏng. Đây là thí nghiệm mô phỏng cơ chế do nhóm tự chèn câu triệu chứng đặc hiệu vào ghi chú đã che số, nên kết quả chỉ cho biết điều kiện để kiến trúc khai thác thông tin bổ trợ chứ không phản ánh hiệu năng lâm sàng thực tế.
+
+Khi văn bản chưa có tín hiệu riêng ($\rho=0$) và dữ liệu bảng không nhiễu ($\sigma=0$), cross-attention đạt 0.933 so với 0.939 của mô hình đơn phương thức tốt hơn ($\Delta_{\text{xattn}}=-0.005$). Trong 15 cấu hình thử nghiệm, có 9/15 cấu hình đạt $\Delta_{\text{xattn}}>0.01$, cao nhất là $+0.060$ tại $(\rho,\sigma)=(0.25,1)$ và thấp nhất là $-0.014$ tại $(0,0.5)$. Khi bổ sung concat fusion làm đối chứng, cách diễn giải thay đổi rõ rệt: ở vùng dữ liệu bảng nhiễu mạnh ($\sigma=1$) và văn bản ít tín hiệu riêng ($\rho\le0{,}5$), concat đạt lợi ích gần bằng cross-attention ($\Delta_{\text{concat}}$ từ $+0.058$ đến $+0.060$), tức mức tăng đến từ việc dung hợp nói chung chứ không riêng cơ chế chú ý chéo. Lợi thế riêng của cross-attention chỉ bộc lộ rõ khi văn bản mang tín hiệu độc lập mạnh ($\rho\ge0{,}75$). Ví dụ tại $(\rho,\sigma)=(1,0)$, $\Delta_{\text{xattn}}$ đạt $+0.037$ so với $+0.004$ của concat, và tại $(1,1)$ đạt $+0.039$ trong khi concat giảm xuống $-0.046$. Ngoài ra, tại $\rho=0{,}25$ các câu triệu chứng hầu như chưa phát huy tác dụng (AUROC văn bản đạt 0.633 so với 0.640 khi $\rho=0$, còn cross-attention trùng với $\rho=0$ ở $\sigma=0$ và $\sigma=0{,}5$). Do mỗi ô chỉ lấy trung bình 2 seed và không có khoảng tin cậy, mọi chênh lệch $|\Delta|\le0{,}015$ vẫn nằm trong biên nhiễu.
+
+% AUTO-GENERATED by scripts/export_latex_tables.py from results/registry.json (cột concat bổ sung từ cùng registry).
+\begin{table}[htbp]\centering\small
+\caption[RQ3 - Kết quả mô phỏng bổ trợ có kiểm soát]{RQ3 - Mô phỏng bổ trợ có kiểm soát theo macro AUROC (trung bình 2 seed, không có khoảng tin cậy). Tham số $\rho$ là tỷ lệ ca có câu triệu chứng đặc hiệu trong ghi chú đã che số, $\sigma$ là nhiễu Gauss trên biến số (bội số SD), và $\Delta$ là hiệu số giữa mô hình dung hợp với mô hình đơn phương thức tốt hơn.}
+\label{tab:rq3}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}cccccccc@{}}\toprule
+$\rho$ & $\sigma$ & Bảng & Văn bản & Concat & \stk{Cross-\\attention} & $\Delta_{\text{concat}}$ & $\Delta_{\text{xattn}}$ \\ \midrule
+0.00 & 0.0 & 0.939 & 0.640 & 0.939 & 0.933 & +0.001 & -0.005 \\
+0.00 & 0.5 & 0.902 & 0.640 & 0.898 & 0.888 & -0.004 & -0.014 \\
+0.00 & 1.0 & 0.797 & 0.640 & 0.855 & 0.847 & +0.058 & +0.049 \\
+0.25 & 0.0 & 0.939 & 0.633 & 0.940 & 0.933 & +0.001 & -0.005 \\
+0.25 & 0.5 & 0.902 & 0.633 & 0.899 & 0.888 & -0.004 & -0.014 \\
+0.25 & 1.0 & 0.797 & 0.633 & 0.856 & 0.858 & +0.059 & +0.060 \\
+0.50 & 0.0 & 0.939 & 0.779 & 0.940 & 0.933 & +0.001 & -0.005 \\
+0.50 & 0.5 & 0.902 & 0.779 & 0.899 & 0.905 & -0.003 & +0.003 \\
+0.50 & 1.0 & 0.797 & 0.779 & 0.857 & 0.857 & +0.060 & +0.060 \\
+0.75 & 0.0 & 0.939 & 0.859 & 0.941 & 0.958 & +0.002 & +0.019 \\
+0.75 & 0.5 & 0.902 & 0.859 & 0.901 & 0.931 & -0.002 & +0.029 \\
+0.75 & 1.0 & 0.797 & 0.859 & 0.859 & 0.918 & +0.000 & +0.059 \\
+1.00 & 0.0 & 0.939 & 0.908 & 0.942 & 0.976 & +0.004 & +0.037 \\
+1.00 & 0.5 & 0.902 & 0.908 & 0.902 & 0.962 & -0.006 & +0.054 \\
+1.00 & 1.0 & 0.797 & 0.908 & 0.863 & 0.947 & -0.046 & +0.039 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/generated/fig_rq3_heatmap.pdf}
+  \caption[RQ3 - Bản đồ nhiệt chênh lệch AUROC giữa các phương pháp]{RQ3 - $\Delta$ AUROC giữa cross-attention và mô hình đơn phương thức tốt hơn theo tỷ lệ ca có tín hiệu văn bản ($\rho$) và mức nhiễu dữ liệu bảng ($\sigma$).}
+  \label{fig:rq3}
+\end{figure}
+
+\section{RQ4 - Hiệu chuẩn, lợi ích ròng và độ bền}
+\textbf{Hiệu chuẩn.} Temperature scaling giảm ECE 10 bin của mô hình triển khai từ \eceUncal{} xuống \eceTemp{} (mức giảm nhỏ, khoảng tin cậy gần trùng nhau), đồng thời cải thiện NLL (từ 0.700 xuống 0.653) và Brier (từ 0.326 xuống 0.321). Tuy nhiên, ECE 15 bin equal-mass (từ 0.111 lên 0.121) và ECE theo lớp (từ 0.085 lên 0.099) lại tăng nhẹ (Bảng~\ref{tab:calibration}, Hình~\ref{fig:calibration}). Hai phương pháp vector scaling và isotonic khớp trên tập validation 273 ca đều cho kết quả \emph{kém hơn} trên mọi chỉ số (isotonic có NLL tới 2.315), phù hợp với nguy cơ quá khớp khi tập hiệu chuẩn nhỏ. Nhìn chung, không phương pháp nào đạt mục tiêu ECE $<0.05$ đã đặt ra.
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\small
+\caption[RQ4a - Kết quả hiệu chuẩn xác suất của mô hình triển khai]{RQ4a - Hiệu chuẩn mô hình triển khai (khớp trên tập validation $N=273$, đo trên tập test $N=302$).}
+\label{tab:calibration}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccccc@{}}\toprule
+Phương pháp & \stk{ECE\\(10 bin)} & \stk{CI 95\%\\(ECE 10 bin)} & \stk{ECE (15 bin,\\equal-mass)} & \stk{ECE\\theo lớp} & Brier & NLL \\ \midrule
+Không hiệu chuẩn & 0.079 & [0.050; 0.127] & 0.111 & 0.085 & 0.326 & 0.700 \\
+Temperature scaling & 0.077 & [0.050; 0.124] & 0.121 & 0.099 & 0.321 & 0.653 \\
+Vector scaling & 0.098 & [0.058; 0.148] & 0.136 & 0.089 & 0.360 & 0.935 \\
+Isotonic (one-vs-rest) & 0.094 & [0.063; 0.148] & 0.171 & 0.096 & 0.393 & 2.315 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/generated/fig_calibration.pdf}
+  \caption[Biểu đồ độ tin cậy theo bốn phương pháp hiệu chuẩn]{Biểu đồ độ tin cậy của mô hình triển khai trên tập test theo bốn phương pháp hiệu chuẩn.}
+  \label{fig:calibration}
+\end{figure}
+
+\textbf{Lợi ích ròng (DCA).} Với bài toán suy tim one-vs-rest, mọi mô hình đều có net benefit cao hơn hai chiến lược ``can thiệp tất cả'' và ``không can thiệp'' trên toàn dải ngưỡng $p_t$ từ 0,05 đến 0,30 (Bảng~\ref{tab:dca}, Hình~\ref{fig:dca}), trong khi khoảng tin cậy bootstrap giữa các mô hình chồng lấn nhau. Tỷ lệ suy tim trong tập test là 35,1\%, cao hơn nhiều so với chăm sóc ban đầu, và toàn bộ 106 bản ghi suy tim trong test chỉ đến từ \emph{một} bệnh nhân Synthea gốc. Vì vậy, kết quả DCA ở đây chỉ minh họa phương pháp, giá trị net benefit không ngoại suy được và không đủ để kết luận về lợi ích lâm sàng. Do mô hình triển khai xếp đúng toàn bộ 106 bản ghi suy tim, net benefit của mô hình tiến gần mức trần lý thuyết bằng tỷ lệ hiện mắc (0.344 so với tối đa 0.351 tại $p_t=0{,}20$).
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\small
+\caption[RQ4b - Bảng phân tích đường cong quyết định (DCA) cho suy tim]{RQ4b - Phân tích đường cong quyết định cho suy tim one-vs-rest (tỷ lệ hiện mắc tập test 35,1\%). Số can thiệp giảm ròng/100 BN $=(\text{NB}-\text{NB}_{\text{all}})(1-p_t)/p_t\times100$.}
+\label{tab:dca}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}\toprule
+Mô hình & \stk{NB\\($p_t=0{,}10$)} & \stk{Giảm can thiệp\\/100 BN} & \stk{NB\\($p_t=0{,}20$)} & \stk{Giảm can thiệp\\/100 BN} \\ \midrule
+Can thiệp tất cả & 0.279 & - & 0.189 & - \\
+\textbf{Cross-attention (đóng băng)} & 0.345 & 59.6 & 0.344 & 61.9 \\
+CatBoost & 0.339 & 54.0 & 0.341 & 60.9 \\
+Bio\_ClinicalBERT (fine-tune) & 0.336 & 51.0 & 0.327 & 55.3 \\
+Ensemble CatBoost + BERT-FT & 0.337 & 52.6 & 0.333 & 57.6 \\
+Logistic Regression & 0.329 & 45.4 & 0.315 & 50.7 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/generated/fig_dca.pdf}
+  \caption[Đồ thị đường cong quyết định (DCA) cho suy tim]{Đường cong quyết định cho suy tim (one-vs-rest), vùng tô mờ thể hiện khoảng tin cậy 95\% bootstrap.}
+  \label{fig:dca}
+\end{figure}
+
+\textbf{Thiếu dữ liệu lúc suy luận.} Khi thiếu ngẫu nhiên 10-50\% biến số, cross-attention suy giảm chậm hơn CatBoost và LR bảng (Bảng~\ref{tab:robustness}, Hình~\ref{fig:missing}). Một giải thích hợp lý (chưa kiểm chứng thực nghiệm) là mô hình vẫn đọc được các giá trị tương ứng trong ghi chú. Tuy nhiên, BERT-FT và ensemble hầu như không bị ảnh hưởng (giữ ở mức 0.975-0.977) và vượt cross-attention ở mọi mức thiếu. Khi mất toàn bộ dữ liệu bảng, AUROC của mô hình dung hợp giảm mạnh xuống 0,678 trong khi BERT-FT vẫn giữ nguyên 0,975. Ngược lại, khi mất văn bản, mô hình dung hợp đạt 0,902, thấp hơn CatBoost (0,925) và Logistic Regression bảng (0,945) là hai mô hình không phụ thuộc văn bản, còn ensemble khi đó bằng đúng CatBoost (0,925). Do các mô hình đều huấn luyện trên dữ liệu đầy đủ mà chưa áp dụng modality dropout, bổ sung kỹ thuật này là hướng cải thiện trực tiếp.
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\small
+\caption[RQ4c - Bảng độ bền khi thiếu dữ liệu lúc suy luận]{RQ4c - Độ bền khi thiếu dữ liệu lúc suy luận (macro AUROC, trung bình qua seed). Các mô hình đều được huấn luyện trên dữ liệu đầy đủ.}
+\label{tab:robustness}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccccc@{}}\toprule
+Kịch bản & Cross-attn & CatBoost & LR bảng & BERT-FT & Ensemble \\ \midrule
+Đầy đủ & 0.956 & 0.925 & 0.945 & 0.975 & 0.978 \\
+Thiếu 10\% biến số & 0.936 & 0.897 & 0.914 & 0.975 & 0.976 \\
+Thiếu 30\% biến số & 0.908 & 0.856 & 0.869 & 0.975 & 0.976 \\
+Thiếu 50\% biến số & 0.888 & 0.823 & 0.822 & 0.975 & 0.977 \\
+Mất toàn bộ bảng & 0.678 & 0.500 & 0.500 & 0.975 & 0.975 \\
+Mất văn bản & 0.902 & 0.925 & 0.945 & 0.501 & 0.925 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/generated/fig_missing_modality.pdf}
+  \caption[Đồ thị Macro AUROC khi thiếu dữ liệu lúc suy luận]{Macro AUROC khi thiếu dữ liệu lúc suy luận (trung bình qua seed).}
+  \label{fig:missing}
+\end{figure}
+
+\textbf{Độ bền nội bộ.} Bảng~\ref{tab:generalization} báo cáo 5-fold grouped CV (post-hoc) và temporal split. Trong grouped CV, cross-attention đạt AUROC trung bình cao nhất và độ lệch chuẩn nhỏ nhất. Ngược lại, trên temporal split, cross-attention giảm xuống \tmpXattn{} trong khi CatBoost đạt \tmpCatBoost{} (cao hơn mức 0.926 trên tập strict). Temporal split chỉ chạy cho bốn mô hình (CatBoost, TF-IDF + LR, BERT đóng băng và cross-attention), và tập test temporal lệch lớp mạnh với 164/300 bản ghi là COPD. Hai kết quả trái chiều này cho thấy thứ hạng giữa các mô hình chưa ổn định trên đoàn hệ ít bệnh nhân gốc. Lưu ý đây vẫn là kiểm tra nội bộ trên cùng đoàn hệ bán tổng hợp, \emph{không} phải ngoại kiểm.
+
+% Numbers generated by scripts/export_latex_tables.py from results/registry.json; table layout adjusted by hand for this report.
+\begin{table}[htbp]\centering\small
+\caption[Độ bền nội bộ qua 5-fold grouped CV và temporal split]{Độ bền nội bộ với (a) 5-fold grouped CV post-hoc trên 2.000 ca (trung bình $\pm$ SD qua fold, seed 42) và (b) temporal split theo nhóm nguồn dùng dấu thời gian tổng hợp, chỉ chạy cho 4 mô hình (ký hiệu ``-'' là không chạy). Cột ``Strict'' là AUROC trên tập strict của cùng mô hình và seed dùng cho temporal split. FT-Transformer, concat và cross-attention fine-tune không tham gia (a). Đây không phải ngoại kiểm.}
+\label{tab:generalization}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Mô hình & \stk{(a) Grouped CV\\TB $\pm$ SD} & \stk{(b) Temporal\\{}[CI 95\%]} & \stk{Strict\\(cùng seed)} \\ \midrule
+Logistic Regression & 0.909 $\pm$ 0.021 & - & - \\
+CatBoost & 0.892 $\pm$ 0.036 & 0.936 [0.916; 0.954] & 0.926 \\
+TF-IDF + LR & 0.904 $\pm$ 0.084 & 0.904 [0.876; 0.928] & 0.917 \\
+Bio\_ClinicalBERT (đóng băng) & 0.833 $\pm$ 0.064 & 0.879 [0.845; 0.909] & 0.904 \\
+Bio\_ClinicalBERT (fine-tune) & 0.894 $\pm$ 0.148 & - & - \\
+\textbf{Cross-attention (đóng băng)} & 0.949 $\pm$ 0.016 & 0.879 [0.850; 0.906] & 0.958 \\
+Ensemble CatBoost + BERT-FT & 0.931 $\pm$ 0.066 & - & - \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\section{Phân nhóm và phân tích lỗi}
+\label{sec:error_analysis}
+Bảng~\ref{tab:fairness} trình bày hiệu năng theo từng phân nhóm. Do cách sinh dữ liệu tổng hợp, nhiều phân nhóm thiếu hẳn một số lớp (ví dụ không có ca suy tim nữ hay người đang hút thuốc trong tập test), nên AUROC chỉ tính trên các lớp có mặt và không thể diễn giải như đánh giá công bằng trên bệnh nhân thật. Cụ thể, nhóm từ 65 tuổi trở lên ($N=65$, gồm 5 ca hen, 7 ca COPD, 0 ca suy tim và 53 ca viêm phổi) chủ yếu chứa 53 bản ghi của bệnh nhân viêm phổi gốc duy nhất trong tập test (bản ghi thứ 54 của bệnh nhân này rơi vào nhóm dưới 65 tuổi), khiến AUROC 0.814 thực chất phản ánh hành vi trên đúng một bệnh nhân đó. Nhóm nữ ($N=96$) chỉ gồm 63 ca hen và 33 ca COPD mà không có ca suy tim hay viêm phổi nào, trong khi toàn bộ 54 bản ghi viêm phổi (nguồn gốc của 42/62 lỗi) đều nằm ở nhóm nam. Vì vậy, macro-F1 của nhóm nữ cao hơn nam (0.855 so với 0.621) là hệ quả của khác biệt thành phần lớp chứ không phải bằng chứng mô hình công bằng hơn với nữ giới. Tương tự, nhóm chưa từng hút thuốc không có ca suy tim và nhóm đã bỏ thuốc không có ca viêm phổi.
+
+Ma trận nhầm lẫn trên tập test strict (Hình~\ref{fig:confusion}) cho thấy mô hình triển khai (Cross-attention đóng băng, seed \deploySeed) đạt 240/302 dự đoán đúng (79,5\%) và 62 lỗi (20,5\%):
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{Nhóm Suy tim (106/106 đúng, 0 lỗi):} Toàn bộ 106 bản ghi suy tim đều được phân loại đúng, phản ánh chỉ số $\text{SpO}_2$ thấp bất thường và thực tế cả 106 bản ghi cùng thuộc về một bệnh nhân gốc duy nhất trong tập test.
+  \item \textbf{Nhóm Viêm phổi (12/54 đúng, 42 lỗi, chiếm 42/62 lỗi toàn tập test):} Phần lớn lỗi (67,7\%) tập trung vào bệnh nhân viêm phổi gốc duy nhất ở tập test (khoảng 82 tuổi), với 35 bản ghi bị đoán nhầm là Hen phế quản, 6 bản ghi nhầm là Suy tim và 1 bản ghi nhầm là COPD. Kết quả này phù hợp với giả thuyết \textit{lối tắt tuổi tác} ``viêm phổi $\approx$ 100 tuổi'' học từ tập huấn luyện, nơi nhóm viêm phổi có tuổi trung vị 100 (IQR 97-100, Bảng~\ref{tab:cohort_characteristics}). Tuy nhiên, giả thuyết này mới giải thích vì sao bệnh nhân bị loại khỏi nhãn viêm phổi chứ chưa làm rõ nguyên nhân phần lớn bị xếp nhầm sang hen (nhóm hen ở tập train có tuổi trung vị 25). Cần phân tích đóng góp đặc trưng (như SHAP) để kiểm chứng thêm.
+  \item \textbf{Cặp Hen - COPD (61/71 đúng mỗi lớp, 18 lỗi chéo):} Nhầm lẫn đối xứng giữa Hen phế quản và COPD (9 ca Hen đoán thành COPD và 9 ca COPD đoán thành Hen, cộng thêm 1 ca Hen nhầm sang Viêm phổi và 1 ca COPD nhầm sang Suy tim) là nhóm lỗi duy nhất phân tán trên nhiều bệnh nhân. Hiện tượng này phản ánh sự chồng lấp triệu chứng hô hấp thực tế khi thiếu kết quả phế dung ký ($FEV_1/FVC$).
+\end{itemize}
+Nhóm đã lưu chi tiết 26 ca nhầm lẫn có độ tin cậy cao nhất trong kho kết quả và tài liệu phân tích lỗi của dự án. Hai ca minh họa điển hình đều được mô hình triển khai dự đoán đúng là \texttt{PT-0254} (COPD, xác suất 0.927) và \texttt{PT-0044} (hen). Tuy nhiên, ca \texttt{PT-0044} chỉ đúng sát nút (xác suất hen 0.580 so với COPD 0.407), gần ngưỡng cảnh báo bất định 55\% trên giao diện.
+
+% Generated by scripts/export_latex_tables.py from results/registry.json; row labels translated to Vietnamese by hand.
+\begin{table}[htbp]\centering\small
+\caption[Đánh giá phân nhóm công bằng của mô hình triển khai]{Phân nhóm của mô hình triển khai kèm CI 95\% bootstrap. Kết quả trên dữ liệu tổng hợp chỉ mô tả hành vi hệ thống, không phản ánh công bằng trên bệnh nhân thật.}
+\label{tab:fairness}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}\toprule
+Phân nhóm & $N$ & Macro AUROC [CI 95\%] & Macro-F1 [CI 95\%] \\ \midrule
+Nam & 206 & 0.951 [0.926; 0.971] & 0.621 [0.555; 0.684] \\
+Nữ & 96 & 0.924 [0.850; 0.977] & 0.855 [0.778; 0.921] \\
+Dưới 65 tuổi & 237 & 0.914 [0.893; 0.933] & 0.676 [0.642; 0.703] \\
+Từ 65 tuổi trở lên & 65 & 0.814 [0.685; 0.936] & 0.515 [0.441; 0.591] \\
+Chưa từng hút thuốc & 160 & 0.924 [0.894; 0.950] & 0.639 [0.567; 0.709] \\
+Đã bỏ thuốc & 142 & 0.966 [0.924; 0.996] & 0.857 [0.758; 0.941] \\
+Đang hút thuốc & 0 & \multicolumn{2}{c}{(không có ca nào trong tập test)} \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.45\linewidth]{figures/generated/fig_confusion_matrix.pdf}
+  \caption[Ma trận nhầm lẫn của mô hình triển khai trên tập test strict]{Ma trận nhầm lẫn của mô hình triển khai trên tập test strict.}
+  \label{fig:confusion}
+\end{figure}
+
+\section{RQ5 - Truy xuất và neo bằng chứng}
+\label{sec:rq5_results}
+\textbf{Truy xuất phác đồ (thăm dò).} Trên \ragQueries{} truy vấn từ khóa tiếng Việt do hai thành viên trong nhóm gán nhãn kép ($\kappa = \ragKappa$) đối chiếu với \ragChunks{} đoạn phác đồ (Bảng~\ref{tab:rag_eval}), \texttt{bm25\_only} đạt kết quả tốt nhất với Recall@1 $=\ragBmRecallOne$, Recall@3 $=\ragBmRecallThree$ và MRR $=\ragBmMRR$. Cấu hình mặc định \texttt{hybrid\_rrf} chỉ đạt Recall@1 $=\ragRecallOne$, Recall@3 $=\ragRecallThree$, Recall@5 $=\ragRecallFive$ và MRR $=\ragMRR$ (thấp hơn BM25 đơn), còn \texttt{dense\_only} thấp nhất với Recall@3 $=\ragDenseRecallThree$ và MRR $=\ragDenseMRR$. Như vậy, câu trả lời thăm dò cho RQ5 về truy xuất là BM25 đáp ứng tốt bài toán tìm phác đồ, trong khi nhánh vector hiện tại kéo hiệu năng đi xuống. Như đã nêu tại Chương~\ref{sec:multi_agent_rag}, đánh giá này còn mang tính thăm dò do tập chuẩn được hiệu chỉnh thủ công ở 7 truy vấn mà quy trình chưa được ghi chép lại và chưa phân tích độ nhạy theo nhãn gốc của từng người chấm.
+
+\textbf{Neo bằng chứng tự động.} Nhóm chạy luồng giải trình trên \ragCases{} ghi chú đầu tiên của tập test strict ($N=\testN$). Do chỉ truyền văn bản ghi chú mà không kèm xác suất từ mô hình dự đoán, hệ thống chọn cặp giả thuyết bằng luật từ khóa dự phòng (Chương~\ref{sec:multi_agent_rag}) thay vì qua nhánh xác suất đã hiệu chuẩn. Mỗi ca sinh 4 nhận định ứng viên, thu được \ragGrounded/\ragClaims{} nhận định neo thành công (1 nhận định bị loại do không khớp chuỗi hoặc trùng lặp khoảng tọa độ, chi tiết nguyên nhân không lưu riêng trong báo cáo đánh giá). Toàn bộ các đoạn đã neo đều thỏa bất biến $T[\text{start}:\text{end}] \equiv \text{text}$ (tỷ lệ \ragSpanMatch). Ngoài ra, mỗi ca được chèn thêm một câu bịa không có trong bệnh án (ví dụ kết quả phế dung ký) và tất cả \ragProbes{} đầu dò đều bị từ chối. Vì bộ neo dùng đối sánh chuỗi con, kết quả từ chối này gần như tất yếu theo thiết kế: phép kiểm tra xác nhận thuật toán cài đặt đúng, chứ không đo ảo giác ngữ nghĩa, phủ định hay giá trị lâm sàng.
+
+\textbf{Chấm ngữ nghĩa thủ công.} Một thành viên trong nhóm tự chấm \ragManualChecked{} đoạn đầu tiên do hệ thống trích xuất (4 đoạn đầu của 5 ca đầu tiên, không lấy mẫu ngẫu nhiên) theo ba tiêu chí: nguyên vẹn ranh giới câu, giữ đúng phủ định hay nghĩa gốc và phù hợp bối cảnh hô hấp - tim mạch. Kết quả đạt \ragManualVerified/\ragManualChecked{} (\ragManualPrecision). Cần lưu ý 16/20 đoạn là bốn câu mẫu lặp lại giữa các ca (lý do khám, bệnh sử, khối sinh hiệu và thuốc), nên tỷ lệ đạt chủ yếu phản ánh chất lượng của các câu mẫu này. Ba đoạn bị loại đều rơi vào ca \texttt{PT-AUDIT-003} (ghi chú dạng MTSamples), gồm hai đoạn bị tách câu sai tại từ viết tắt \texttt{Mrs.} và một đoạn mô tả bệnh lý tiêu hóa (thiếu máu thiếu sắt, đi ngoài ra máu) không liên quan tới bệnh cảnh hô hấp - tim mạch. Hệ thống hiện vận hành theo chế độ mẫu tất định chứ chưa dùng LLM sinh lập luận tự do, nên đây chỉ là kiểm tra nội bộ quy mô nhỏ và không thể thay thế thẩm định của bác sĩ lâm sàng.
+
+
+% ==============================================================================
+% Phân mục 08: Thảo luận, Thẩm định PROBAST+AI, Kiểm toán PHI & Y đức (Discussion, Ethics)
+% Tác giả phụ trách: Thành viên 2 (Data Engineer & Privacy) - Backlog 10 Nhiệm vụ 2.1
+% ==============================================================================
+\chapter{Thảo Luận, Thẩm Định PROBAST+AI và Tuyên Bố Y Đức}
+\label{sec:discussion_ethics}
+
+\section{Diễn giải kết quả chính}
+\textbf{Cross-attention không vượt trội nhất quán trên tập test.} Dưới điều kiện so sánh công bằng, cross-attention đóng băng (\aucXattn) cao hơn CatBoost có ý nghĩa thống kê, không khác biệt có ý nghĩa so với Logistic Regression và FT-Transformer, nhưng thấp hơn có ý nghĩa so với Bio\_ClinicalBERT fine-tune (\aucBertFT) và ensemble trung bình xác suất (\aucEnsemble). Việc fine-tune khối BERT cuối trong mô hình dung hợp không giúp cải thiện kết quả. Kết quả này phản ánh đúng kế hoạch phân tích đã công bố, qua đó cho thấy lợi ích của dung hợp cần được đối chứng cả với các mô hình đơn giản \cite{kline2022multimodal}. Tuy nhiên, trong phân tích grouped CV post-hoc, cross-attention lại đạt AUROC trung bình cao nhất và độ lệch chuẩn nhỏ nhất trong các mô hình được báo cáo (\cvXattn{} $\pm$ \cvsdXattn{} so với \cvBertFT{} $\pm$ \cvsdBertFT{} của BERT-FT), còn temporal split cho kết quả ngược lại. Lưu ý rằng FT-Transformer, concat và cross-attention fine-tune chưa được đưa vào grouped CV nên chưa thể đối chiếu trực tiếp. Trên đoàn hệ chỉ có 478 bệnh nhân gốc, thứ hạng mô hình phụ thuộc mạnh vào cách chia dữ liệu. Vì vậy, kết luận hợp lý là \emph{chưa có bằng chứng} cross-attention vượt trội nhất quán, dù grouped CV gợi ý độ ổn định nội bộ tốt hơn BERT-FT.
+
+\textbf{Lợi thế của mô hình văn bản gắn nhiều với các con số.} Trong benchmark này, kết quả RQ2 cho thấy khi che toàn bộ giá trị số, hiệu năng của BERT-FT giảm mạnh, trong khi mô hình dung hợp vẫn duy trì tín hiệu từ nhánh bảng. Do ghi chú chèn lại sinh hiệu, hai phương thức không độc lập thông tin mà tạo thành dạng học lối tắt \cite{geirhos2020shortcut}, nên kết quả cần được đặt trong bối cảnh dữ liệu bán tổng hợp. Thí nghiệm mô phỏng RQ3 chỉ ra rằng khi dữ liệu bảng bị nhiễu mạnh ($\sigma=1$), cả concat và cross-attention đều có lợi, còn khi nhiễu nhẹ thì gần như không cải thiện. Tuy vậy, ưu thế riêng của chú ý chéo so với concat chỉ rõ rệt khi văn bản mang tín hiệu độc lập mạnh ($\rho\ge0{,}75$, với $\Delta_{\text{xattn}}$ tới +0.054 còn $\Delta_{\text{concat}} \le$ +0.004). Với 2 seed mỗi ô và không có khoảng tin cậy, kết quả này chỉ gợi ý điều kiện cơ chế chứ không phải bằng chứng hiệu quả lâm sàng.
+
+\textbf{Đặc điểm dữ liệu chi phối kết quả.} Toàn bộ 2.000 bản ghi chỉ xuất phát từ 478 bệnh nhân Synthea gốc. Trong tập test, suy tim và viêm phổi mỗi lớp chỉ có một bệnh nhân gốc, đồng thời phân bố tuổi tách biệt các lớp rất rõ (Chương~\ref{sec:clinical_cohort}). Phân tích lỗi cho thấy 42/62 lỗi của mô hình triển khai tập trung vào đúng bệnh nhân viêm phổi duy nhất trong tập test, người có tuổi khác hẳn nhóm viêm phổi ở tập huấn luyện. Vì vậy, các giá trị hiệu năng tuyệt đối trong báo cáo không phản ánh độ khó hay mức khả thi lâm sàng thực tế, mà chủ yếu có giá trị ở \emph{so sánh tương đối} giữa các mô hình trong cùng điều kiện và ở các phân tích cơ chế (RQ2-RQ3).
+
+\textbf{Bài học về kiểm soát rò rỉ dữ liệu.} Trong quá trình xây dựng dữ liệu, một phiên bản trung gian tái tạo từ nguồn cũ đã vô tình đưa tên chẩn đoán và ghi chú MTSamples dùng lại vào cả tập train và tập test. Các mô hình chạy trên bản dữ liệu đó đạt macro AUROC khoảng 0.97 nhưng thực chất là kết quả của rò rỉ nhãn \cite{kapoor2023leakage}. Quy trình kiểm toán nội dung ghi chú (tìm tên chẩn đoán chưa che và ghi chú nguồn dùng lại) kết hợp tệp kê khai mã băm SHA-256 đã phát hiện và chặn kịp thời lỗi này. Nhóm khuyến nghị tích hợp bước kiểm tra này vào mọi pipeline EHR đa phương thức.
+
+\textbf{Bài học từ triển khai lớp giải trình (RQ5).} Kết quả với \texttt{all-mpnet-base-v2} gợi ý bộ mã hóa tiền huấn luyện chủ yếu trên tiếng Anh kém hiệu quả hơn BM25 khi truy xuất phác đồ tiếng Việt, dù cần đối chứng thêm với mô hình đa ngữ và lưu ý truy vấn từ khóa vốn có lợi cho BM25. Hợp nhất RRF trọng số bằng nhau vì thế làm giảm hiệu năng so với BM25 đơn. Bên cạnh đó, kiểm định thủ công 20 đoạn trích đã chỉ ra lỗi tách câu tại từ viết tắt (\texttt{Mrs.}) và nhiễu khi ghép ghi chú MTSamples. Việc đo lường và báo cáo trung thực các khiếm khuyết này giúp định hướng cải tiến kỹ thuật thay vì chỉ dựa vào các chỉ số khớp ký tự dễ gây lạc quan.
+
+\textbf{Ý nghĩa đối với ứng dụng.} Nguyên mẫu M-CDSS đóng vai trò như một \emph{hạ tầng nghiên cứu} minh bạch: xác suất được hiệu chuẩn kèm cảnh báo bất định, trích dẫn được neo vào tọa độ ký tự kiểm chứng được, các mô hình baseline được phục vụ song song để đối chiếu và toàn bộ số liệu đọc từ một nguồn duy nhất. Trước khi áp dụng trên bệnh nhân thật, hệ thống cần ba điều kiện tiên quyết: (i) dữ liệu bệnh viện thật có ghi chú độc lập với sinh hiệu (ví dụ MIMIC-IV \cite{johnson2023mimiciv}), (ii) huấn luyện với modality dropout để chịu được thiếu dữ liệu, và (iii) hoàn tất ngoại kiểm cùng khảo sát đánh giá của bác sĩ theo giao thức đã soạn.
+
+\section{Giới hạn}
+Nghiên cứu hiện tại còn sáu giới hạn chính:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+  \item Dữ liệu mang tính bán tổng hợp với số bệnh nhân gốc rất nhỏ ở một số lớp, đồng thời nhãn bệnh chưa được bác sĩ lâm sàng xác nhận.
+  \item Đánh giá chính chỉ thực hiện trên một tập test strict duy nhất, khoảng tin cậy bootstrap theo bản ghi đánh giá thấp độ bất định, và kiểm định chéo grouped CV chỉ là phân tích post-hoc.
+  \item Phần lớn ghi chú dùng mẫu câu tiếng Anh trong khi kho phác đồ RAG viết bằng tiếng Việt. Bộ đánh giá dùng truy vấn từ khóa ngắn tiếng Việt khác với mẫu truy vấn theo cặp chẩn đoán lúc vận hành, truy xuất xuyên ngôn ngữ chưa được kiểm thử, cấu hình mặc định (RRF) kém BM25 đơn và mô hình phân loại cũng chưa đánh giá trên ghi chú tiếng Việt.
+  \item Độ lệch hiệu chuẩn ECE của mọi phương pháp đều chưa đạt mục tiêu $<0.05$.
+  \item Lớp giải trình mới dùng khuôn mẫu tất định, chưa tích hợp LLM. Đánh giá neo bằng chứng chưa chạy qua nhánh xác suất của mô hình dự đoán, còn bước chấm ngữ nghĩa thủ công chỉ do một thành viên trong nhóm thực hiện trên \ragManualChecked{} đoạn không lấy mẫu ngẫu nhiên (đạt \ragManualVerified/\ragManualChecked{}, tức \ragManualPrecision) và chưa có bác sĩ lâm sàng thẩm định độc lập.
+  \item Nhóm chưa thực hiện khảo sát chuyên gia bác sĩ và chưa tiến hành ngoại kiểm trên dữ liệu bệnh viện bên ngoài.
+\end{enumerate}
+
+\section{Đối Chiếu Tiêu Chuẩn Nguy Cơ Sai Lệch Quốc Tế PROBAST+AI}
+Trong tổng quan hệ thống của Hunik và cộng sự \cite{hunik2024diagnostic}, không nghiên cứu nào trong 15 nghiên cứu được đánh giá có nguy cơ sai lệch thấp. Chúng tôi tự đánh giá M-CDSS theo khung PROBAST+AI \cite{probastai2024bmj} và báo cáo đầy đủ cả những miền có nguy cơ cao.
+
+Thay vì tự xếp loại ``Nguy cơ thấp'' mang tính hình thức, nhóm phân định rạch ròi giữa \textit{tính nghiêm ngặt trong phân tích nội bộ} và \textit{giới hạn cố hữu của dữ liệu bán tổng hợp}. Bảng~\ref{tab:probast_summary} tổng hợp kết quả tự đánh giá (do nhóm thực hiện, chưa có đánh giá độc lập từ bên ngoài) trên cả hai khía cạnh: Nguy cơ sai lệch và Mối lo ngại về tính áp dụng thực tế.
+
+\begin{table}[htbp]
+\centering
+\caption[Tóm tắt kết quả tự đánh giá 4 miền tiêu chuẩn PROBAST+AI]{Tóm tắt kết quả tự đánh giá nguy cơ sai lệch và tính áp dụng thực tiễn theo 4 miền tiêu chuẩn PROBAST+AI \cite{probastai2024bmj}.}
+\label{tab:probast_summary}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Miền đánh giá} & \textbf{\stk{Nguy cơ\\sai lệch}} & \textbf{\stk{Tính\\áp dụng}} & \textbf{Bằng chứng thực thi kỹ thuật và giới hạn trong M-CDSS} \\
+\midrule
+1. Đối tượng & \textbf{Cao} & \textbf{Cao} & Đoàn hệ 2.000 hồ sơ kết hợp bán tổng hợp từ Synthea EHR \cite{walonoski2018synthea} và MTSamples \cite{mtsamples2012}. Dù phân chia kiểm soát 0\% rò rỉ bệnh nhân, dữ liệu chưa đại diện cho biến thiên dịch tễ và bệnh nhân thực tế tại các bệnh viện Việt Nam. \\[0.4em]
+2. Biến dự báo & \textbf{Chưa rõ} & \textbf{Chưa rõ} & Hệ thống khóa chuỗi thời gian $t < t_{\text{diag}}$ qua bộ khóa thời gian và loại các xét nghiệm tiêu chuẩn vàng ($FEV_1/FVC$, Siêu âm $EF$, Cấy đờm vi sinh). \textit{Cảnh báo:} Khối sinh hiệu chèn vào ghi chú theo mẫu cố định tạo ra dư thừa phương thức và nguy cơ học lối tắt (RQ2). \\[0.4em]
+3. Kết cục & \textbf{Cao} & \textbf{Cao} & Nhãn chẩn đoán quy đổi từ mã mô phỏng Synthea, còn các đoạn trích tự sự MTSamples được ghép vào mà không có liên kết bệnh học trực tiếp từ cùng một bệnh nhân thực tế. \\[0.4em]
+4. Phân tích & \textbf{Chưa rõ} & - & Điểm mạnh: chia tập theo nhóm nguồn kèm kiểm toán nội dung ghi chú (Chương~\ref{sec:clinical_cohort}), kế hoạch phân tích đăng ký trước đóng dấu mã băm, đánh giá 5 seed, hiệu chuẩn temperature scaling trên validation, CI bootstrap ghép cặp theo bản ghi ($B=2.000$) hiệu chỉnh Holm và công bố cả kết quả bất lợi (Bảng~\ref{tab:rq1}). Điểm yếu: chỉ có một tập test ($N=302$) lệch nhân khẩu học so với tập huấn luyện, CI theo bản ghi đánh giá thấp độ bất định do trùng bệnh nhân Synthea gốc, ECE chưa đạt $<0.05$, temporal split dùng dấu thời gian tổng hợp, và một bản dữ liệu trung gian (18/11/2026) từng tái đưa rò rỉ nhãn vào nên phải thu hồi. \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textbf{Đánh giá tổng thể:} Nguy cơ sai lệch cao, lo ngại cao về tính áp dụng (miền 1 và miền 3 ở mức cao do bản chất dữ liệu bán tổng hợp, miền 4 ở mức chưa rõ).} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Báo cáo thẩm định chi tiết 20 câu hỏi tín hiệu PROBAST+AI được trình bày đầy đủ tại Phụ lục~\ref{sec:appendix_probast_ai}.
+
+\section{Kiểm Toán Bảo Mật PHI Trước và Sau Cải Tiến}
+Tham chiếu quy chuẩn HIPAA Safe Harbor \cite{hhs2012hipaa}, GDPR Điều 9 và Nghị định 13/2023/NĐ-CP, nhóm đã rà soát và nâng cấp bộ khử định danh trước khi đưa vào sử dụng (hệ thống chưa trải qua đánh giá tuân thủ pháp lý chính thức).
+
+Bảng~\ref{tab:phi_audit_comparison} tổng hợp tỷ lệ PHI giả lập còn sót trên toàn bộ 2.000 hồ sơ trước và sau khi nâng cấp bộ khử định danh. Số liệu trước cải tiến là ước lượng làm tròn từ báo cáo kiểm toán PHI của nhóm, còn số liệu sau cải tiến là kết quả đếm trực tiếp trên 2.000 hồ sơ.
+
+\begin{table}[htbp]
+\centering
+\caption[Đánh giá tỷ lệ rò rỉ thông tin định danh PHI trước và sau cải tiến]{Đánh giá thực nghiệm tỷ lệ rò rỉ PHI trước và sau cải tiến bộ khử định danh trên 2.000 hồ sơ.}
+\label{tab:phi_audit_comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{Loại thực thể PHI} & \textbf{Biểu thức / cơ chế nhận diện cải tiến} & \textbf{\stk{Còn sót\\trước}} & \textbf{\stk{Còn sót\\sau}} \\
+\midrule
+Mã thẻ BHYT Việt Nam & \texttt{\textbackslash b[A-Z]\{2\}\allowbreak\textbackslash d\{1,2\}\allowbreak\textbackslash d\{10,13\}\allowbreak\textbackslash b} và nhãn \texttt{BHYT/\allowbreak Insurance} & $\approx$84\% & \textbf{\stk{0.0\%\\(0/2.000)}} \\
+Tên Bác sĩ kèm Học hàm/Học vị VN & \texttt{(?:GS|\allowbreak PGS|\allowbreak TS|\allowbreak ThS|\allowbreak BS|\allowbreak BSCK|\allowbreak CKI\{1,2\})\allowbreak\textbackslash.?...} & $\approx$72\% & \textbf{\stk{0.0\%\\(0/2.000)}} \\
+Tên Bệnh viện viết HOA toàn bộ & \texttt{\textbackslash bBỆNH VIỆN\allowbreak(?:\textbackslash s+\allowbreak[A-ZĐÀ-Ỹ0-9]+)+\allowbreak\textbackslash b} & $\approx$100\% & \textbf{\stk{0.0\%\\(0/2.000)}} \\
+Số điện thoại / CCCD / Ngày tháng & Safe-Harbor regex cho số 9-12 chữ số, prefix +84/09x & \stk{0.0\%\\(0/2.000)} & \textbf{\stk{0.0\%\\(0/2.000)}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Riêng các chuỗi sinh hiệu viết tắt (\texttt{BP}, \texttt{HR}, \texttt{SpO2}, \texttt{WBC}, \texttt{CRP}) đều được bảo toàn ở cả hai phiên bản. Cả 5 kiểm thử đơn vị tự động (chạy lại ngày 28/11/2026) đều vượt qua. Tuy nhiên, các kiểm thử này chỉ chạy với bộ biểu thức chính quy mà chưa bật mô hình NER. Do đó, kết quả hiện tại chỉ chứng minh hệ thống xử lý được những mẫu PHI giả lập mà nhóm cài sẵn, chưa đủ để khẳng định khả năng khử định danh trên bệnh án tiếng Việt thật vốn đa dạng hơn nhiều.
+
+\section{Ma Trận Giấy Phép Bản Quyền Hệ Thống}
+Nhóm áp dụng cấu trúc giấy phép phần mềm đa tầng nhằm tuân thủ quyền sở hữu trí tuệ của từng tài sản mã nguồn, mô hình và dữ liệu:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Mã nguồn hệ thống M-CDSS:} Phát hành theo giấy phép nguồn mở MIT License, cho phép cộng đồng học thuật tự do nghiên cứu, mở rộng và kiểm chứng độc lập.
+    \item \textbf{Trọng số mô hình nền tảng Bio\_ClinicalBERT:} Được cung cấp bởi Alsentzer và cộng sự \cite{alsentzer2019publicly} dưới giấy phép MIT License (với dữ liệu huấn luyện gốc MIMIC-III tuân theo PhysioNet Credentialed Health Data Use Agreement).
+    \item \textbf{Bộ tạo lập dữ liệu Synthea EHR:} Được phát triển bởi MITRE Corporation theo giấy phép Apache 2.0 \cite{walonoski2018synthea}.
+    \item \textbf{Kho ghi chú lâm sàng MTSamples:} Sử dụng cho mục đích tham chiếu học thuật phi thương mại \cite{mtsamples2012}.
+    \item \textbf{Thư viện và mô hình phụ trợ:} Bộ mã hóa \texttt{sentence-transformers/all-mpnet-base-v2}, Qdrant và CatBoost dùng giấy phép Apache 2.0, còn Next.js và FastAPI dùng giấy phép MIT.
+    \item \textbf{Phác đồ hướng dẫn điều trị lâm sàng:} Các tài liệu của GINA 2024 \cite{gina2024asthma}, GOLD 2024 \cite{gold2024copd}, ESC 2023 \cite{mcdonagh2023esc} và Bộ Y tế Việt Nam thuộc bản quyền của các tổ chức chủ quản. Hệ thống chỉ trích dẫn ngắn và diễn giải có dẫn nguồn phục vụ nghiên cứu phi thương mại, không tái phân phối toàn văn ấn phẩm.
+    \item \textbf{Hồ sơ tái lập khoa học:} Kế hoạch phân tích đăng ký trước đã đóng băng bằng mã băm SHA-256, tệp kê khai dữ liệu phiên bản 1.1.0 kèm mã băm nội dung và kho kết quả hợp nhất đều được công bố công khai trong kho mã nguồn mở của dự án để kiểm chứng độc lập.
+\end{enumerate}
+
+\section{Lộ Trình Ngoại Kiểm và Khảo Sát Chuyên Gia}
+Chúng tôi đề xuất hai hướng mở rộng thực tế cho các bước tiếp theo:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+    \item \textbf{Lộ trình Ngoại kiểm trên MIMIC-IV:} Để kiểm chứng khả năng tổng quát hóa trên bệnh nhân thật, nhóm dự kiến xin quyền truy cập MIMIC-IV \cite{johnson2023mimiciv} (cần chứng chỉ đạo đức CITI và ký DUA của PhysioNet) với các mã ICD ứng viên gồm hen \texttt{J45}, COPD \texttt{J44}, suy tim \texttt{I50} và viêm phổi \texttt{J12}-\texttt{J18}. Các mã này \emph{chưa} tương đương trực tiếp với định nghĩa nhãn hiện tại vì nhóm mã \texttt{J12}-\texttt{J18} phân loại theo tác nhân mà không tách viêm phổi cộng đồng khỏi viêm phổi bệnh viện, đồng thời MIMIC-IV còn chứa các lượt nhập viện trước tháng 10/2015 dùng mã ICD-9. Vì vậy, trước khi trích xuất dữ liệu, nhóm cần chốt rõ tiêu chí chọn ca (như chẩn đoán chính hoặc chẩn đoán lúc nhập khoa cấp cứu, loại trừ viêm phổi khởi phát sau 48 giờ nằm viện), quy tắc xử lý ca đa mã bệnh và bảng ánh xạ ICD-9/ICD-10 sang bốn nhãn. Bước đầu tiên sẽ là ngoại kiểm mô hình hiện tại mà không huấn luyện lại. Chúng tôi dự đoán hiệu năng sẽ giảm vì ghi chú MIMIC không chèn sẵn khối sinh hiệu ở đầu, đồng thời cần khóa thời gian chặt chẽ để tránh rò rỉ thông tin sau chẩn đoán từ tóm tắt ra viện.
+    \item \textbf{Giao thức Khảo sát Chuyên gia Bác sĩ:} Nhóm đã hoàn thiện giao thức đánh giá định tính về tính khả dụng và độ tin cậy của giao diện M-CDSS. Tuy nhiên, khảo sát chưa thể triển khai do chưa mời đủ tối thiểu 2 bác sĩ lâm sàng độc lập để tính hệ số đồng thuận giữa người đánh giá (Krippendorff's $\alpha$ hoặc Fleiss' $\kappa$).
+\end{itemize}
+
+\begin{clinicalbox}{TUYÊN BỐ RANH GIỚI LÂM SÀNG VÀ ĐẠO ĐỨC Y SINH}
+Hệ thống M-CDSS là một nguyên mẫu nghiên cứu khoa học phục vụ thử nghiệm phương pháp luận AI y tế. Hệ thống được xây dựng nhằm hỗ trợ bác sĩ tham khảo góc nhìn chẩn đoán đa chiều kèm chứng cứ y văn minh bạch. Hệ thống không nhằm mục đích và chưa được phép sử dụng trong lâm sàng, không thay thế quyền ra y lệnh của bác sĩ điều trị, và chưa trải qua phân loại chính thức theo quy định về thiết bị y tế. Muốn đưa vào thực tế lâm sàng, hệ thống cần trải qua nghiên cứu tiến cứu được Hội đồng Đạo đức trong Nghiên cứu Y sinh học phê duyệt và đáp ứng quy định quản lý thiết bị y tế hiện hành: Nghị định 98/2021/NĐ-CP đã sửa đổi, bổ sung (gồm Nghị định 07/2023/NĐ-CP và Nghị định 04/2025/NĐ-CP theo văn bản hợp nhất 05/VBHN-BYT) cùng Thông tư 24/2026/TT-BYT về xác định mức độ rủi ro và biện pháp quản lý thiết bị y tế. Thủ tục cụ thể (công bố tiêu chuẩn áp dụng hay đăng ký số lưu hành) phụ thuộc vào việc phần mềm có được xác định là thiết bị y tế và phân loại rủi ro ở mức nào, những bước hiện nhóm chưa thực hiện.
+\end{clinicalbox}
+
+
+% ==============================================================================
+% CHƯƠNG 8: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% ==============================================================================
+\chapter{Kết Luận và Hướng Phát Triển}
+\label{sec:conclusion}
+
+\section{Tổng kết đóng góp}
+Chúng tôi đã xây dựng và đánh giá nguyên mẫu hệ thống hỗ trợ chẩn đoán đa phương thức theo kế hoạch phân tích đăng ký trước trên đoàn hệ bán tổng hợp gồm 2.000 bản ghi (từ \allSourcePatients{} bệnh nhân gốc), đối chứng 10 mô hình qua 5 seed kèm hiệu chuẩn nhiệt độ trên tập validation, khoảng tin cậy bootstrap ghép cặp ($B=2.000$) và hiệu chỉnh Holm. Toàn bộ mã nguồn, kế hoạch phân tích, tệp kê khai dữ liệu và kho kết quả đều được công bố công khai trong kho lưu trữ mở để phục vụ tái lập. Các kết quả dưới đây chỉ phản ánh benchmark và cấu hình đánh giá đã mô tả:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.25em]
+  \item \textbf{Chưa có bằng chứng dung hợp chú ý chéo vượt trội trên dữ liệu bán tổng hợp:} Trên tập kiểm thử strict ($N=\testN$), Bio\_ClinicalBERT fine-tune (\aucBertFT) và ensemble CatBoost + BERT-FT (\aucEnsemble) đạt AUROC cao hơn có ý nghĩa so với mô hình dung hợp (\aucXattn). Ngược lại, trong 5-fold grouped CV post-hoc, mô hình dung hợp lại ổn định nhất (\cvXattn{} $\pm$ \cvsdXattn), cho thấy thứ hạng mô hình nhạy cảm mạnh với cách chia tập khi số bệnh nhân gốc còn ít.
+  \item \textbf{Dư thừa phương thức và điều kiện bổ trợ:} Ở RQ2, AUROC của BERT-FT giảm từ \rqtwoBertFTFull{} xuống \rqtwoBertFTNumMasked{} khi che số, gợi ý mô hình khai thác mạnh các số liệu chép lại vào ghi chú. Ở RQ3, mô phỏng cho thấy cross-attention có thể mang lại lợi ích khi xuất hiện tín hiệu văn bản độc lập trong lúc dữ liệu bảng bị nhiễu, và ưu thế riêng so với concat chỉ rõ khi tín hiệu văn bản mạnh. Kết quả này chỉ minh họa cơ chế chứ không phải bằng chứng hiệu quả lâm sàng.
+  \item \textbf{Hiệu chuẩn, lợi ích ròng và độ bền còn hạn chế:} Temperature scaling giảm ECE từ \eceUncal{} xuống \eceTemp{} và cải thiện NLL, nhưng vẫn chưa đạt mục tiêu ECE $<0{,}05$. Phân tích DCA cho suy tim chỉ mang tính minh họa phương pháp vì toàn bộ ca suy tim ở tập test đều thuộc một bệnh nhân gốc. Khi mất toàn bộ dữ liệu bảng, mô hình dung hợp sụt mạnh xuống 0,678 do chưa được huấn luyện với modality dropout.
+  \item \textbf{Kiểm toán rò rỉ và nguyên mẫu phần mềm tái lập được:} Quy trình kiểm toán nội dung ghi chú và mã băm đã chặn kịp một bản dữ liệu trung gian rò rỉ nhãn. Trên nguyên mẫu phần mềm (Next.js + FastAPI + Qdrant), đánh giá truy xuất thăm dò cho thấy BM25 đơn đạt kết quả tốt nhất (Recall@1 = \ragBmRecallOne, MRR = \ragBmMRR), cao hơn cấu hình mặc định RRF với \texttt{all-mpnet-base-v2} (Recall@5 = \ragRecallFive, MRR = \ragMRR). Bộ kiểm chứng neo được \ragGrounded/\ragClaims{} nhận định vào đúng tọa độ ký tự, từ chối toàn bộ \ragProbes{} câu ngoài ghi chú và đạt \ragManualVerified/\ragManualChecked{} (\ragManualPrecision) đoạn trong kiểm định thủ công nhỏ, dù các kiểm tra này chưa xác nhận tính đúng đắn lâm sàng. Độ trễ trung vị đo nội bộ trên CPU (ghi chú 340 ký tự) là $p_{50} = \latPfiftyMultimodal\,\text{ms}$ cho suy luận dung hợp và $p_{50} = \latPfiftyExplain\,\text{ms}$ cho giải trình.
+\end{enumerate}
+
+\section{Hướng phát triển tiếp theo}
+Để đưa M-CDSS từ nguyên mẫu nghiên cứu tiến gần hơn tới ứng dụng thực tế, chúng tôi định hướng tập trung vào ba nhóm công việc sau:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.2em]
+  \item \textbf{Huấn luyện và ngoại kiểm trên dữ liệu bệnh viện thật:} Đánh giá lại toàn bộ quy trình trên bệnh án thật như MIMIC-IV \cite{johnson2023mimiciv} và dữ liệu bệnh án điện tử tiếng Việt, nơi ghi chú lâm sàng phản ánh bệnh sử độc lập với sinh hiệu và số lượng bệnh nhân gốc đủ lớn.
+  \item \textbf{Tăng độ bền khi thiếu phương thức và cải thiện hiệu chuẩn:} Tích hợp kỹ thuật modality dropout khi huấn luyện để khắc phục sụt giảm hiệu năng lúc mất dữ liệu bảng, đồng thời thử nghiệm các phương pháp hiệu chuẩn tiên tiến nhằm đưa ECE xuống dưới ngưỡng $0{,}05$.
+  \item \textbf{Nâng cấp lớp giải trình đa ngữ và khảo sát chuyên gia:} Trước mắt, nhóm đề xuất đặt BM25 (hoặc RRF ưu tiên trọng số cho BM25) làm cấu hình mặc định, rồi thay thế bộ mã hóa thiên tiếng Anh \texttt{all-mpnet-base-v2} bằng mô hình nhúng đa ngữ hoặc y sinh tiếng Việt và đánh giá trực tiếp trên truy vấn theo cặp chẩn đoán (có cân nhắc đưa thêm nội dung ghi chú). Với lớp neo bằng chứng, cần đánh giá trực tiếp qua nhánh xác suất mô hình với mẫu chọn ngẫu nhiên, cải tiến bộ tách câu tránh lỗi từ viết tắt (\texttt{Mrs.}) và thử nghiệm LLM có ràng buộc kiểm chứng vị trí ký tự. Cuối cùng, nhóm sẽ triển khai khảo sát độc lập với tối thiểu 2 bác sĩ lâm sàng theo giao thức đã soạn.
+\end{itemize}
+
+\section*{Lời cảm ơn}
+Nhóm xin chân thành cảm ơn giảng viên hướng dẫn học phần Các vấn đề hiện đại đã góp ý và đồng hành trong suốt quá trình thực hiện đề tài. Hệ thống hiện là nguyên mẫu nghiên cứu và không dùng cho quyết định lâm sàng.
+
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO
+% ==============================================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài Liệu Tham Khảo}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+% ==============================================================================
+% PHỤ LỤC
+% ==============================================================================
+\cleardoublepage
+\appendix
+% ==============================================================================
+% Phụ lục A: Bảng kiểm Báo cáo Minh bạch Nghiên cứu Dự đoán AI (TRIPOD+AI Checklist)
+% Tham chiếu: Collins et al., The BMJ / Nature Medicine 2024 (27 tiêu chuẩn)
+% Tác giả phụ trách: Thành viên 2 (Biomedical Data Engineer & Privacy) - Backlog 10 Nhiệm vụ 2.2
+% ==============================================================================
+\chapter{Phụ Lục: Đối Chiếu Các Mục Chính Của TRIPOD+AI}
+\label{sec:appendix_tripod_ai}
+
+Bảng~\ref{tab:tripod_ai_checklist} đối chiếu các mục chính (không phải toàn bộ 27 mục) của hướng dẫn báo cáo quốc tế TRIPOD+AI (\textit{Transparent Reporting of a multivariable prediction model of an individual's prognosis or diagnosis using Artificial Intelligence}) \cite{collins2024tripod} kèm vị trí trình bày trong báo cáo. Đây là bảng tự đối chiếu của nhóm, chưa được chuyên gia bên ngoài kiểm tra độc lập.
+
+\begin{table}[htbp]
+\centering
+\caption[Đối chiếu các mục chính TRIPOD+AI trong M-CDSS]{Đối chiếu các mục chính TRIPOD+AI trong nghiên cứu M-CDSS (tự đối chiếu).}
+\label{tab:tripod_ai_checklist}
+\tiny
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Mục} & \textbf{Chủ đề} & \textbf{Tiêu chuẩn báo cáo TRIPOD+AI} & \textbf{Vị trí bài báo} & \textbf{Ghi chú thực thi lâm sàng và kỹ thuật trong M-CDSS} \\
+\midrule
+1 & Tiêu đề & Nêu rõ mục tiêu phát triển/kiểm định mô hình dự đoán, bệnh lý mục tiêu và việc sử dụng AI. & Tiêu đề bài báo (Trang 1) & Nêu rõ mô hình hỗ trợ chẩn đoán đa phương thức kết hợp Attention, Hiệu chuẩn và RAG. \\
+2 & Tóm tắt & Tóm tắt có cấu trúc: Đặt vấn đề, Mục tiêu, Phương pháp, Kết quả, Kết luận. & Tóm Tắt & Tóm tắt một đoạn, báo cáo AUROC và ECE trên tập test. \\
+3a & Bối cảnh & Mô tả bối cảnh lâm sàng, phương pháp hiện tại và lý do cần phát triển mô hình AI. & Chương 1 (1.2) & Trích dẫn tổng quan của Hunik và cộng sự \cite{hunik2024diagnostic} về việc chưa có nghiên cứu nào đạt nguy cơ sai lệch thấp. \\
+3b & Mục tiêu & Xác định rõ câu hỏi nghiên cứu, mô hình nhằm phát triển hay kiểm định. & Chương 1 (1.3) & Đặt 5 câu hỏi nghiên cứu RQ1-RQ5 giải quyết sự bổ trợ đa phương thức và tính tin cậy. \\
+4a & Nguồn dữ liệu & Mô tả nguồn dữ liệu (EHR, đăng ký thử nghiệm, thời gian thu thập, thiết kế hồi cứu/tiến cứu). & Chương 2 (2.1) & Bán tổng hợp từ Synthea EHR \cite{walonoski2018synthea} và ghi chú lâm sàng MTSamples \cite{mtsamples2012}. \\
+4b & Đối tượng & Tiêu chí thu nhận, loại trừ người bệnh, bối cảnh chăm sóc ban đầu. & Chương 2 (2.1) & Lấy các lần khám Synthea thuộc 4 nhóm bệnh với tuổi chặn từ 18 đến 100 và cân bằng 500 ca mỗi bệnh. Dữ liệu bán tổng hợp nên không đại diện bối cảnh chăm sóc thực. \\
+5a & Kết cục & Định nghĩa rõ ràng kết cục chẩn đoán, tiêu chuẩn vàng đối chiếu. & Chương 2 (2.1, 2.4) & Phân loại 4 nhóm bệnh (Hen, COPD, Suy tim, Viêm phổi) theo mã điều kiện Synthea, không có tiêu chuẩn vàng lâm sàng. \\
+5b & Thời điểm kết cục & Thời điểm xác lập kết cục và làm mù với biến dự báo. & Chương 2 (2.4) & Chỉ giữ thông tin trước mốc $t_{\text{diag}}$ và không áp dụng quy trình làm mù do nhãn tạo tự động từ bộ sinh dữ liệu. \\
+6a & Biến dự báo & Định nghĩa và đơn vị đo của mọi biến số đầu vào, thời điểm thu thập. & Chương 2 (2.1), Bảng 1 & Gồm 13 biến bảng (nhân khẩu, 6 sinh hiệu, 2 xét nghiệm pha cấp, 3 tiền sử) và văn bản tự do. \\
+6b & Làm mù biến dự báo & Đảm bảo người thu thập biến dự báo không biết kết cục. & Chương 2 (2.4) & Không áp dụng làm mù (dữ liệu sinh tổng hợp), chỉ dùng biến trước $t_{\text{diag}}$ và loại tiêu chuẩn vàng. \\
+7 & Cỡ mẫu & Cơ sở lựa chọn cỡ mẫu, tỷ lệ biến cố trên mỗi biến số. & Chương 2 (2.1) & Gồm $N=2.000$ bản ghi (train 1.425, lớp nhỏ nhất 340 ca) từ 478 bệnh nhân gốc, không tính cỡ mẫu tiên nghiệm. \\
+8 & Dữ liệu khuyết & Tỷ lệ khuyết thiếu của từng biến và phương pháp xử lý dữ liệu khuyết. & Chương 2 (2.6), Bảng 1 & Báo cáo tỷ lệ khuyết WBC 20,5\% và CRP 22,4\%, dùng MICE chỉ khớp trên Train kèm chỉ báo khuyết. \\
+9a & Tiền xử lý \& Kỹ thuật AI & Mô tả kiến trúc mô hình, chuẩn hóa dữ liệu, chọn lọc đặc trưng. & Chương 3 (3.2-3.3) & Dùng FT-Transformer, Bio\_ClinicalBERT và dung hợp chú ý chéo có cổng. \\
+9b & Tối ưu siêu tham số & Không gian tìm kiếm, hàm mất mát, tiêu chí dừng, phần cứng. & Chương 3 (3.4) & Tối ưu bằng AdamW, hàm Cross-Entropy và dừng sớm theo NLL trên Val trên nền tảng PyTorch. \\
+10a & Chiến lược kiểm định & Phân tách tập dữ liệu: ngẫu nhiên, theo cụm hay theo thời gian. & Chương 2 (2.5) & Chia nhóm phân tầng theo bệnh nhân và nguồn ghi chú (Train 1.425, Val 273, Test 302) với 0\% rò rỉ. \\
+10b & Hiệu chuẩn xác suất & Phương pháp đánh giá và hiệu chỉnh độ tin cậy xác suất dự đoán. & Chương 3 (3.4), 6.4 & Temperature Scaling tối ưu trên Validation ($T \approx 1{,}21$) giúp ECE 10 bin giảm từ \eceUncal{} xuống \eceTemp{} và NLL từ 0,700 xuống 0,653 (chưa đạt $<0{,}05$), kèm biểu đồ độ tin cậy. \\
+11a & Đo lường hiệu năng & Các chỉ số phân biệt, hiệu chuẩn và tiện ích lâm sàng. & Chương 3 (3.6), 6 & Dùng Macro-AUROC, Macro-AUPRC, F1-macro, ECE, Brier Score và Net Benefit (DCA). \\
+11b & Khoảng tin cậy & Báo cáo độ bất định qua bootstrap hoặc cross-validation. & Chương 6 & Khoảng tin cậy 95\% bootstrap ghép cặp theo bản ghi (2.000 lần lặp) cho AUROC, ECE và phân nhóm kèm hiệu chỉnh Holm. Lưu ý CI theo bản ghi đánh giá thấp độ bất định. \\
+12 & Phân tích nhóm con & Đánh giá công bằng trên các nhóm nhân khẩu học. & Chương 6 (6.5) & Khảo sát 6 phân nhóm có dữ liệu theo giới, tuổi và hút thuốc (nhóm đang hút thuốc không có ca). Kết quả chỉ mô tả hành vi trên dữ liệu tổng hợp. \\
+13 & Dòng người tham gia & Sơ đồ dòng đối tượng: tiếp nhận, loại trừ, phân chia. & Hình~\ref{fig:tripod_flow} & Sơ đồ chuẩn TRIPOD thể hiện rõ các bước lọc, gộp và phân chia nhóm. \\
+14 & Đặc điểm ban đầu & Bảng mô tả đối tượng nghiên cứu theo từng tập dữ liệu và nhóm bệnh. & Bảng~\ref{tab:cohort_characteristics} & Báo cáo trung vị [IQR], tỷ lệ phần trăm và tỷ lệ khuyết thiếu. \\
+15 & Đặc tả mô hình cuối & Cung cấp cấu trúc, số lượng tham số, trọng số mô hình. & Chương 3 & Lưu trữ trọng số mô hình cuối kèm thẻ mô tả chi tiết, phần số lượng tham số chưa được báo cáo. \\
+16 & Kết quả thực nghiệm & Trình bày đầy đủ kết quả theo từng câu hỏi nghiên cứu, có đối chứng baseline. & Chương 6 & Đối chứng 10 mô hình: Logistic Regression, CatBoost, FT-Transformer, TF-IDF+LR, Bio\_ClinicalBERT (đóng băng/fine-tune), Concat, Cross-attention (đóng băng/fine-tune) và Ensemble. \\
+17 & Độ bền \& Dư thừa & Thử nghiệm thiếu phương thức và rò rỉ thông tin. & Chương 6 (6.2, 6.4) & Thực hiện phân rã tín hiệu văn bản (RQ2) và kiểm định suy thoái khi thiếu văn bản hoặc dữ liệu bảng. \\
+18 & Ngoại kiểm độc lập & Ngoại kiểm địa lý / thời gian trên quần thể bệnh nhân bên ngoài. & \textbf{Chưa thực hiện} & Chưa ngoại kiểm trên bệnh viện thực tế tại Việt Nam và được nhóm báo cáo là giới hạn cốt lõi. \\
+19 & Giải trình y văn & Khả năng giải thích quyết định dựa trên bằng chứng lâm sàng. & Chương 5, 6.6 & Truy xuất phác đồ mang tính thăm dò cho thấy \texttt{bm25\_only} đạt kết quả tốt nhất (Recall@1 = \ragBmRecallOne, MRR = \ragBmMRR), cao hơn cấu hình mặc định \texttt{hybrid\_rrf} với \texttt{all-mpnet-base-v2} (Recall@5 = \ragRecallFive, MRR = \ragMRR). Bộ neo chứng cứ ký tự đạt \ragGrounded/\ragClaims{} nhận định, từ chối \ragProbes{} đầu dò và đạt \ragManualVerified/\ragManualChecked{} (\ragManualPrecision) khi chấm thủ công. \\
+20 & Thảo luận \& Hạn chế & Thảo luận trung thực các rủi ro, so sánh với y văn, ranh giới đạo đức. & Chương 7 & Thừa nhận dữ liệu bán tổng hợp, hiện tượng học lối tắt và nguy cơ dư thừa phương thức. \\
+21 & Khả năng tiếp cận & Khả năng tái lập nghiên cứu: mã nguồn, dữ liệu, tệp kê khai. & Chương 5 (5.3), 7 (7.5) & Công bố đầy đủ mã nguồn, tệp kê khai dữ liệu và kho kết quả hợp nhất trên kho lưu trữ dự án. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ==============================================================================
+% Phụ lục B: Thẩm định Toàn diện 20 Tiêu chí PROBAST+AI
+% Tham chiếu: Collins et al. / Moons et al., The BMJ 2024 & Annals of Internal Medicine 2025
+% Tác giả phụ trách: Thành viên 2 (Biomedical Data Engineer & Privacy) - Backlog 10 Nhiệm vụ 2.2
+% ==============================================================================
+\chapter{Phụ Lục: Báo Cáo Thẩm Định Chi Tiết 20 Câu Hỏi Tín Hiệu PROBAST+AI}
+\label{sec:appendix_probast_ai}
+
+Công cụ PROBAST+AI \cite{probastai2024bmj} được thiết kế chuyên biệt để đánh giá nguy cơ sai lệch và mối lo ngại về tính áp dụng của các mô hình học máy trong y tế.
+
+Bảng~\ref{tab:probast_20_questions} trình bày kết quả tự đánh giá của nhóm (chưa có chuyên gia bên ngoài đánh giá độc lập) trên toàn bộ 20 câu hỏi tín hiệu thuộc 4 miền phương pháp luận, tổng hợp cùng các phân tích thống kê chuyên sâu ở Giai đoạn 3.
+
+\begin{table}[htbp]
+\centering
+\caption[Đánh giá chi tiết 20 câu hỏi tín hiệu chuẩn PROBAST+AI]{Đánh giá chi tiết 20 câu hỏi tín hiệu theo chuẩn PROBAST+AI cho hệ thống M-CDSS.}
+\label{tab:probast_20_questions}
+\tiny
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.5cm}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{STT} & \textbf{Câu hỏi tín hiệu} & \textbf{Đánh giá} & \textbf{Bằng chứng kỹ thuật và biện luận khoa học trong M-CDSS} \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textbf{MIỀN 1: NGƯỜI THAM GIA - Nguy cơ sai lệch: CAO | Lo ngại tính áp dụng: CAO}} \\
+1.1 & Nguồn dữ liệu có phù hợp và đại diện cho bối cảnh lâm sàng dự kiến áp dụng không? & Chưa rõ & Dữ liệu bán tổng hợp từ Synthea EHR kết hợp MTSamples, chưa phản ánh đầy đủ mô hình bệnh tật và văn phong bệnh án thực tế tại Việt Nam. \\
+1.2 & Tiêu chí thu nhận và loại trừ người tham gia có phù hợp không? & Chưa rõ & Nhóm chọn lần khám Synthea có mã điều kiện thuộc 4 bệnh và tái sử dụng bệnh nhân khi thiếu mẫu, nên chưa phản ánh tiêu chí thu nhận lâm sàng. \\
+1.3 & Nguy cơ sai lệch lựa chọn mẫu có được kiểm soát không? & Không & Đoàn hệ cân bằng nhân tạo 4 nhóm (500 ca/nhóm) với 2.000 bản ghi từ chỉ 478 bệnh nhân gốc (viêm phổi chỉ có 8 người), do đó tỷ lệ lớp không phản ánh quần thể thực. \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textbf{MIỀN 2: BIẾN DỰ BÁO - Nguy cơ sai lệch: CHƯA RÕ | Lo ngại tính áp dụng: CHƯA RÕ}} \\
+2.1 & Các biến dự báo có được định nghĩa và thu thập tương đồng cho mọi người tham gia không? & Có & Hợp đồng dữ liệu cố định chuẩn hóa 13 biến số bảng và văn bản tự do theo cùng một quy cách. \\
+2.2 & Quá trình đánh giá biến dự báo có được thực hiện độc lập với kết cục không? & Chưa rõ & Dữ liệu do bộ sinh tổng hợp tạo theo từng bệnh lý và ghi chú chèn lại sinh hiệu, gây dư thừa phương thức (RQ2). \\
+2.3 & Biến dự báo có sẵn sàng tại thời điểm mô hình dự kiến được áp dụng không? & Có & Toàn bộ 13 biến bảng gồm sinh hiệu, xét nghiệm cơ bản và tiền sử đều là thông tin thường có lúc tiếp nhận, riêng WBC và CRP có thể khuyết (khoảng 20-22\% trong đoàn hệ). \\
+2.4 & Có loại bỏ các biến số vi phạm chuỗi thời gian hoặc lộ nhãn trực tiếp không? & Có & Bộ khóa thời gian giữ biến trước mốc $t_{\text{diag}}$, danh sách loại trừ cấm các xét nghiệm tiêu chuẩn vàng ($FEV_1/FVC$, Siêu âm $EF$, Cấy đờm vi sinh) và che mọi từ khóa chẩn đoán. \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textbf{MIỀN 3: KẾT CỤC CHẨN ĐOÁN - Nguy cơ sai lệch: CAO | Lo ngại tính áp dụng: CAO}} \\
+3.1 & Kết cục chẩn đoán có được định nghĩa theo tiêu chuẩn quốc tế công nhận không? & Không & Nhãn lấy trực tiếp từ mã điều kiện của lần khám trong Synthea mà không qua đối chiếu lâm sàng theo GINA, GOLD, ESC hay Bộ Y tế. \\
+3.2 & Các biến dự báo có được loại khỏi định nghĩa kết cục không? & Chưa rõ & Nhãn không dùng biến dự báo, nhưng biến dự báo được bộ sinh tạo có điều kiện theo bệnh nên mối quan hệ giữa chúng mang tính nhân tạo. \\
+3.3 & Kết cục có được xác định tương đồng cho mọi người tham gia không? & Có & Toàn bộ bản ghi được gán nhãn theo cùng quy tắc ánh xạ mã điều kiện Synthea sang 4 lớp. \\
+3.4 & Người xác định kết cục có được làm mù đối với các biến dự báo tiềm năng không? & Không áp dụng & Không có người gán nhãn lâm sàng vì nhãn do bộ sinh dữ liệu Synthea tạo ra. \\
+3.5 & Khoảng thời gian giữa biến dự báo và kết cục có hợp lý và nhất quán không? & Chưa rõ & Biến dự báo và nhãn cùng thuộc một lần khám tổng hợp, với dấu thời gian do bộ sinh tạo ra. \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{\textwidth}@{}}{\textbf{MIỀN 4: PHÂN TÍCH SỐ LIỆU - Nguy cơ sai lệch: CHƯA RÕ | Lo ngại tính áp dụng: -}} \\
+4.1 & Cỡ mẫu và số lượng ca biến cố có đủ lớn không? & Chưa rõ & Tập huấn luyện gồm 1.425 ca (340-369 ca mỗi lớp) với 13 biến bảng. Tỷ lệ biến cố đủ cho mô hình hồi quy nhưng chưa đủ áp dụng trực tiếp cho mạng học sâu nhiều tham số, còn tập test 302 bản ghi chỉ lấy từ 62 bệnh nhân gốc nên CI bootstrap theo bản ghi \emph{đánh giá thấp} độ bất định (Bảng~\ref{tab:rq1}). \\
+4.2 & Các biến số liên tục có được xử lý thích hợp mà không bị phân nhóm tùy tiện không? & Có & Nhóm giữ nguyên giá trị liên tục của sinh hiệu và xét nghiệm, rồi chuẩn hóa theo trung bình và độ lệch chuẩn của tập huấn luyện. \\
+4.3 & Tất cả đối tượng tham gia ban đầu có được giữ lại trong phân tích không? & Có & Không xóa dòng chứa dữ liệu thiếu nên 100\% đối tượng ban đầu được giữ lại. \\
+4.4 & Dữ liệu khuyết thiếu có được xử lý minh bạch và đúng phương pháp không? & Có & Nhóm áp dụng thuật toán MICE chỉ khớp trên Train rồi biến đổi sang Val/Test, kèm theo 2 biến chỉ báo khuyết thiếu cho WBC và CRP. \\
+4.5 & Có tránh việc chọn lọc biến dựa trên phân tích đơn biến không? & Có & Nhóm không chọn biến bằng phân tích đơn biến mà cố định 13 biến từ thiết kế dữ liệu, kết hợp điều chuẩn bằng weight decay và dropout. \\
+4.6 & Cấu trúc phân cụm bệnh nhân có được kiểm soát khi chia tập dữ liệu không? & Có & Nhóm chia tập phân tầng theo nhóm bệnh nhân và nguồn ghi chú, đồng thời kiểm toán đạt 0\% rò rỉ giữa Train, Val và Test. \\
+4.7 & Các chỉ số đo lường hiệu năng có phản ánh đầy đủ năng lực phân biệt và độ tin cậy không? & Có & Báo cáo đầy đủ AUROC, AUPRC, Macro-F1, ECE và Brier Score, kèm CI 95\% bootstrap (2.000 lần lặp) cho AUROC và ECE cùng hiệu chỉnh Holm cho so sánh cặp. \\
+4.8 & Nguy cơ quá khớp và độ tin cậy xác suất có được hiệu chuẩn không? & Một phần & Nhóm dừng sớm và chọn seed trên tập validation, báo cáo độ biến thiên qua seed và kiểm tra độ bền nội bộ ở Bảng~\ref{tab:generalization}. Temperature scaling khớp trên validation đưa ECE của mô hình triển khai về \eceTemp, chưa đạt mục tiêu $<0.05$ (Bảng~\ref{tab:calibration}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Kết luận tổng thể:} Theo nguyên tắc của PROBAST+AI, nếu bất kỳ miền nào có nguy cơ sai lệch cao thì đánh giá tổng thể được xếp vào mức Nguy cơ sai lệch cao, lo ngại cao về tính áp dụng. Kết luận của báo cáo vì vậy chỉ áp dụng trong phạm vi đoàn hệ bán tổng hợp đã nghiên cứu, trong đó miền Phân tích ở mức \emph{Chưa rõ} (do chỉ có một tập test và ECE chưa đạt mục tiêu). Ngoại kiểm trên dữ liệu bệnh viện thực là điều kiện bắt buộc trước mọi tuyên bố ứng dụng lâm sàng.
+
+
+\end{document}

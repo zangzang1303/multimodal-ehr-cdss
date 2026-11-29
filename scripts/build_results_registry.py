@@ -436,7 +436,7 @@ def plot_rq2(rq2):
     ax.set_xticks(x, [e["label"] for e in v])
     ax.set_ylim(0.4, 1.0)
     ax.set_ylabel("Macro AUROC (test)")
-    ax.legend(fontsize=7, ncol=3, loc="lower left")
+    ax.legend(fontsize=7, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.02))
     _save(fig, "fig_rq2_text_decomposition")
 
 
@@ -480,10 +480,11 @@ def plot_missing_modality(table):
     for k, (m, lab) in enumerate(models):
         ax.bar(x + (k - 1.5) * 0.2, [table[s].get(m, {}).get("mean") or 0 for s in scen], 0.2, label=lab)
     ax.axhline(0.5, color="grey", ls=":")
-    ax.set_xticks(x, [SCEN_LABEL[s] for s in scen], fontsize=8)
+    wrapped = [SCEN_LABEL[s].replace(" biến số", "\nbiến số").replace(" bảng", "\nbảng").replace(" văn bản", "\nvăn bản") for s in scen]
+    ax.set_xticks(x, wrapped, fontsize=8)
     ax.set_ylim(0.3, 1.0)
     ax.set_ylabel("Macro AUROC (test)")
-    ax.legend(fontsize=7, ncol=4)
+    ax.legend(fontsize=7, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.02))
     _save(fig, "fig_missing_modality")
 
 
@@ -499,15 +500,16 @@ def plot_dca(curves, names):
     ax.set_xlabel("Ngưỡng xác suất p_t (suy tim, one-vs-rest)")
     ax.set_ylabel("Net benefit")
     ax.set_ylim(-0.05, 0.4)
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.02, 0.5))
     _save(fig, "fig_dca")
 
 
 def plot_confusion(cm):
     fig, ax = plt.subplots(figsize=(4, 3.6))
     ax.imshow(cm, cmap="Blues")
+    thresh = np.max(cm) / 2.0
     for (i, j), v in np.ndenumerate(cm):
-        ax.text(j, i, str(v), ha="center", va="center")
+        ax.text(j, i, str(v), ha="center", va="center", color="white" if v > thresh else "black")
     ax.set_xticks(range(4), [c[:5] for c in CLASSES])
     ax.set_yticks(range(4), [c[:5] for c in CLASSES])
     ax.set_xlabel("Dự đoán")

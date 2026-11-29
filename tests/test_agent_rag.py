@@ -152,6 +152,36 @@ def test_hybrid_retriever_uses_qdrant_and_requires_source_metadata():
     assert all(item["chunk_id"] != "NO_SOURCE" for item in results)
 
 
+def test_hybrid_retriever_disables_dense_without_matching_encoder(monkeypatch):
+    """Hashed query vectors are not in the sentence-transformer space: without the matching
+    encoder the dense branch is skipped (BM25-only) unless hashed mode is opted into."""
+    from types import SimpleNamespace
+
+    class FakeQdrant:
+        def __init__(self):
+            self.queries = []
+
+        def query_points(self, **kwargs):
+            self.queries.append(kwargs)
+            return SimpleNamespace(points=[])
+
+    monkeypatch.delenv("MCDSS_DENSE_MODEL", raising=False)
+    monkeypatch.delenv("MCDSS_ALLOW_HASHED_DENSE", raising=False)
+    client = FakeQdrant()
+    retriever = HybridGuidelineRetriever(qdrant_client=client)
+    results = retriever.retrieve("COPD khó thở hút thuốc", top_k=3)
+    assert results
+    assert client.queries == []
+    assert retriever.last_retrieval_metadata["mode"] == "bm25_only_no_dense_encoder"
+    assert retriever.last_retrieval_metadata["dense_encoder"] is None
+
+    monkeypatch.setenv("MCDSS_ALLOW_HASHED_DENSE", "1")
+    hashed = HybridGuidelineRetriever(qdrant_client=client)
+    hashed.retrieve("COPD", top_k=3)
+    assert len(client.queries) == 1
+    assert hashed.last_retrieval_metadata["dense_encoder"] == "hashed_experimental_not_semantic"
+
+
 def test_agent_explain_endpoint_pt0044():
     """Verify POST /api/v1/agent/explain endpoint for Case PT-0044."""
     payload = {

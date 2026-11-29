@@ -66,7 +66,7 @@ Khi một bệnh nhân có nhiều đợt khám hoặc nhiều bản ghi tiến 
 \begin{equation}
     \mathcal{P}_{\text{train}} \cap \mathcal{P}_{\text{val}} = \emptyset, \quad \mathcal{P}_{\text{train}} \cap \mathcal{P}_{\text{test}} = \emptyset, \quad \mathcal{P}_{\text{val}} \cap \mathcal{P}_{\text{test}} = \emptyset
 \end{equation}
-Toàn bộ quá trình phân chia đã được kiểm toán tự động qua tập lệnh \texttt{scripts/audit\_data\_leakage.py} (báo cáo lưu tại \texttt{data/rebuilt\_strict\_split_audit.json}), xác nhận $0$ trường hợp rò rỉ bệnh nhân giữa các tập dữ liệu.
+Toàn bộ quá trình phân chia đã được kiểm toán tự động qua tập lệnh \texttt{scripts/audit\_data\_leakage.py} (báo cáo lưu tại \texttt{data/rebuilt\_strict\_split\_audit.json}), xác nhận $0$ trường hợp rò rỉ bệnh nhân giữa các tập dữ liệu.
 
 \subsection{Nội Suy Đa Biến MICE Kèm Biến Chỉ Báo Khuyết Thiếu (MICE Imputation with Indicators)}
 Trong thực hành lâm sàng ngoại trú ban đầu, dữ liệu cận lâm sàng thường xuyên bị thiếu khuyết có chủ đích (\textit{Missing Not At Random --- MNAR}): bác sĩ chỉ chỉ định xét nghiệm công thức máu WBC hoặc định lượng CRP khi bệnh nhân có biểu hiện sốt, ho đờm đục hoặc nghi ngờ nhiễm khuẩn cấp tính. Do đó, việc xóa bỏ dòng chứa dữ liệu khuyết (\textit{Complete Case Analysis}) sẽ làm mất đi 30\%--40\% đối tượng nghiên cứu và gây méo mó nghiêm trọng phân bố bệnh nhân.

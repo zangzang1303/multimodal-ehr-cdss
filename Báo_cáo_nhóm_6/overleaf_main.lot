@@ -1,0 +1,27 @@
+\babel@toc {vietnamese}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Đặc điểm tập dữ liệu theo split và theo nhóm chẩn đoán}}{6}{table.caption.7}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Thời gian phản hồi của các thành phần giải pháp trên CPU (ms)}}{17}{table.caption.11}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Kết quả truy xuất phác đồ trên 60 truy vấn (thăm dò)}}{21}{table.caption.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces RQ1 - So sánh công bằng các mô hình trên tập kiểm thử strict}}{26}{table.caption.15}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces RQ2 - Bảng phân rã tín hiệu văn bản trên tập kiểm thử strict}}{28}{table.caption.17}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces RQ3 - Kết quả mô phỏng bổ trợ có kiểm soát}}{29}{table.caption.19}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces RQ4a - Kết quả hiệu chuẩn xác suất của mô hình triển khai}}{30}{table.caption.21}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces RQ4b - Bảng phân tích đường cong quyết định (DCA) cho suy tim}}{31}{table.caption.23}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces RQ4c - Bảng độ bền khi thiếu dữ liệu lúc suy luận}}{32}{table.caption.25}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Độ bền nội bộ qua 5-fold grouped CV và temporal split}}{33}{table.caption.27}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Đánh giá phân nhóm công bằng của mô hình triển khai}}{34}{table.caption.28}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Tóm tắt kết quả tự đánh giá 4 miền tiêu chuẩn PROBAST+AI}}{39}{table.caption.30}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Đánh giá tỷ lệ rò rỉ thông tin định danh PHI trước và sau cải tiến}}{40}{table.caption.31}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Đối chiếu các mục chính TRIPOD+AI trong M-CDSS}}{49}{table.caption.34}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Đánh giá chi tiết 20 câu hỏi tín hiệu chuẩn PROBAST+AI}}{51}{table.caption.35}%

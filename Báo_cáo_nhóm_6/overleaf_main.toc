@@ -1,0 +1,53 @@
+\babel@toc {vietnamese}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{Tóm Tắt}{1}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Mở Đầu}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Bối cảnh lâm sàng và thách thức chẩn đoán phân biệt}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Khoảng trống trong y văn AI y tế và động lực nghiên cứu}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Mục tiêu, câu hỏi nghiên cứu và đóng góp chính}{2}{section.1.3}%
+\contentsline {paragraph}{Đóng góp của nghiên cứu.}{3}{paragraph*.5}%
+\contentsline {section}{\numberline {1.4}Bố cục báo cáo}{4}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Tập Dữ Liệu Bệnh Án và Quy Trình Quản Trị Dữ Liệu}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Thiết Kế Tập Dữ Liệu và Bản Chất Tạo Dữ Liệu Bán Tổng Hợp}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Đặc Điểm Lâm Sàng Ban Đầu của Tập Dữ Liệu}{6}{section.2.2}%
+\contentsline {paragraph}{Bất thường của dữ liệu tổng hợp.}{6}{paragraph*.8}%
+\contentsline {section}{\numberline {2.3}Quy Trình Khử Định Danh Bảo Vệ Quyền Riêng Tư}{8}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Cơ Chế Khóa Chuỗi Thời Gian và Loại Trừ Tiêu Chuẩn Vàng}{9}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Phân Chia Tập Dữ Liệu Nghiêm Ngặt Theo Bệnh Nhân}{10}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Nội Suy Đa Biến MICE Kèm Biến Chỉ Báo Khuyết Thiếu}{10}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Phương Pháp}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Câu hỏi nghiên cứu}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Bộ mã hóa từng phương thức}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Đầu dung hợp}{12}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Huấn luyện và hiệu chuẩn}{12}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Thiết kế thực nghiệm}{13}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Phân tích thống kê}{13}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Kiến Trúc Giải Pháp Tổng Thể và Đảm Bảo An Toàn Suy Luận}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Phân Tách Hai Tầng Giải Pháp Chuyên Biệt}{16}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Kiểm Định Biên Sinh Lý Học và Đảm Bảo Tiên Đề Xác Suất}{16}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Tính Khả Thi Vận Hành Thời Gian Thực Trên Phần Cứng Phổ Thông}{17}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Giải Pháp Truy Xuất Phác Đồ, Neo Bằng Chứng và Giao Diện Lâm Sàng}{18}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Quy Trình Giải Trình Lâm Sàng Bốn Bước}{18}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Thuật toán Neo Bằng Chứng Theo Vị Trí Ký Tự}{21}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Giao Diện Bác Sĩ Lâm Sàng, Đồ Thị DCA Tương Tác và Đóng Gói Docker Compose}{23}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Kết Quả}{25}{chapter.6}%
+\contentsline {section}{\numberline {6.1}RQ1 - So sánh công bằng giữa các mô hình}{25}{section.6.1}%
+\contentsline {section}{\numberline {6.2}RQ2 - Tín hiệu văn bản đến từ đâu}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}RQ3 - Khi nào dung hợp có ích (mô phỏng)}{28}{section.6.3}%
+\contentsline {section}{\numberline {6.4}RQ4 - Hiệu chuẩn, lợi ích ròng và độ bền}{30}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Phân nhóm và phân tích lỗi}{33}{section.6.5}%
+\contentsline {section}{\numberline {6.6}RQ5 - Truy xuất và neo bằng chứng}{35}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Thảo Luận, Thẩm Định PROBAST+AI và Tuyên Bố Y Đức}{36}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Diễn giải kết quả chính}{36}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Giới hạn}{37}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Đối Chiếu Tiêu Chuẩn Nguy Cơ Sai Lệch Quốc Tế PROBAST+AI}{38}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Kiểm Toán Bảo Mật PHI Trước và Sau Cải Tiến}{38}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Ma Trận Giấy Phép Bản Quyền Hệ Thống}{40}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Lộ Trình Ngoại Kiểm và Khảo Sát Chuyên Gia}{41}{section.7.6}%
+\contentsline {chapter}{\numberline {8}Kết Luận và Hướng Phát Triển}{43}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Tổng kết đóng góp}{43}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Hướng phát triển tiếp theo}{44}{section.8.2}%
+\contentsline {chapter}{Tài Liệu Tham Khảo}{45}{section*.32}%
+\contentsline {chapter}{\numberline {A}Phụ Lục: Đối Chiếu Các Mục Chính Của TRIPOD+AI}{48}{chapter.A}%
+\contentsline {chapter}{\numberline {B}Phụ Lục: Báo Cáo Thẩm Định Chi Tiết 20 Câu Hỏi Tín Hiệu PROBAST+AI}{50}{chapter.B}%
+\contentsline {paragraph}{Kết luận tổng thể:}{50}{paragraph*.36}%
