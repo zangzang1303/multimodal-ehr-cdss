@@ -5,16 +5,40 @@ Multimodal Clinical Decision Support System (M-CDSS) - Phase 1
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import logging
 import os
+import threading
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.routes import router as api_router
 
+logger = logging.getLogger(__name__)
+
+
+def _warm_up() -> None:
+    """Pre-load the multimodal checkpoint and the guideline retriever (encoder + Qdrant ingest)
+    so the first clinician request does not pay ~20 s of cold imports. Failures are logged only:
+    lightweight images without torch still serve the other routes."""
+    try:
+        from src.api.multimodal_service import load_multimodal_artifacts
+
+        load_multimodal_artifacts()
+    except Exception as exc:
+        logger.info("Multimodal warm-up skipped: %s", exc)
+    try:
+        from src.api.routes.agent_chat import get_retriever
+
+        get_retriever()
+    except Exception as exc:
+        logger.warning("Retriever warm-up failed: %s", exc)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup logic: load resources, models, etc.
+    # Startup: warm models in the background so /health answers immediately.
+    if os.getenv("MCDSS_WARMUP", "1") != "0":
+        threading.Thread(target=_warm_up, name="mcdss-warmup", daemon=True).start()
     yield
     # Shutdown logic: cleanup
 

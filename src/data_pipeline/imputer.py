@@ -103,6 +103,11 @@ class ClinicalImputer:
 
         return num_cols, cat_cols
 
+    @staticmethod
+    def _normalize_categorical_missing(df: pd.DataFrame) -> pd.DataFrame:
+        """SimpleImputer only recognizes np.nan; map None/pd.NA in object columns to it."""
+        return df.astype(object).where(df.notna(), np.nan)
+
     def fit(self, X: pd.DataFrame, y: Any = None) -> "ClinicalImputer":
 
         if not isinstance(X, pd.DataFrame):
@@ -117,7 +122,7 @@ class ClinicalImputer:
             self.num_imputer.fit(num_df)
 
         if self.fitted_categorical_cols:
-            cat_df = X[self.fitted_categorical_cols]
+            cat_df = self._normalize_categorical_missing(X[self.fitted_categorical_cols])
 
             self.cat_imputer.fit(cat_df)
 
@@ -165,7 +170,9 @@ class ClinicalImputer:
         if self.fitted_categorical_cols:
             cols_to_impute = [c for c in self.fitted_categorical_cols if c in out_df.columns]
             if cols_to_impute:
-                cat_imputed = self.cat_imputer.transform(out_df[cols_to_impute])
+                cat_imputed = self.cat_imputer.transform(
+                    self._normalize_categorical_missing(out_df[cols_to_impute])
+                )
                 out_df[cols_to_impute] = cat_imputed
 
         remaining_nans = out_df[required].isna().sum().sum() if required else 0

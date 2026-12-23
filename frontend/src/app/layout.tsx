@@ -11,7 +11,7 @@ const geist = localFont({
 export const metadata: Metadata = {
   title: "Multimodal EHR CDSS | Clinical Decision Support System",
   description:
-    "Multimodal Clinical Decision Support System - Phase 1: Baselines & Research Benchmark.",
+    "Multimodal Clinical Decision Support System - calibrated multimodal differential diagnosis with guideline-grounded evidence (research prototype).",
   keywords: [
     "Clinical Decision Support",
     "EHR",

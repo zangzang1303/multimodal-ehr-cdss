@@ -427,7 +427,12 @@ def test_multimodal_checkpoint_contract_and_unavailable_assets(client, monkeypat
         "temperature": 1.3,
         "training_metadata": {"trained_at": "2026-11-05", "calibrated_test_metrics": {"ece": 0.12}},
     }
-    monkeypatch.setattr(inference, "predict_checkpoint", lambda *_: (checkpoint, [0.4, 0.3, 0.2, 0.1]))
+    streams = {"tabular": [0.1, 0.7, 0.1, 0.1], "text": [0.6, 0.2, 0.1, 0.1]}
+    monkeypatch.setattr(
+        inference,
+        "predict_checkpoint_with_streams",
+        lambda *_: (checkpoint, [0.4, 0.3, 0.2, 0.1], streams),
+    )
     response = client.post("/api/v1/predict/multimodal", json=payload)
     assert response.status_code == 200
     data = response.json()
@@ -435,11 +440,17 @@ def test_multimodal_checkpoint_contract_and_unavailable_assets(client, monkeypat
     assert data["calibrated"] is True
     assert sum(item["probability"] for item in data["top_k_predictions"]) == pytest.approx(1)
     assert data["ece_score"] == 0.12
+    modality = data["modality_streams"]
+    assert modality["tabular_stream"]["predicted_disease"] == "COPD"
+    assert modality["tabular_stream"]["confidence"] == pytest.approx(0.7)
+    assert modality["text_stream"]["predicted_disease"] == "ASTHMA"
+    assert modality["multimodal_fusion"]["predicted_disease"] == "ASTHMA"
+    assert modality["multimodal_fusion"]["confidence"] == pytest.approx(0.4)
 
     payload["clinical_notes"] = " "
     assert client.post("/api/v1/predict/multimodal", json=payload).status_code == 422
     payload["clinical_notes"] = "Patient reports intermittent wheezing and cough."
-    monkeypatch.setattr(inference, "predict_checkpoint", lambda *_: (_ for _ in ()).throw(FileNotFoundError("missing weights")))
+    monkeypatch.setattr(inference, "predict_checkpoint_with_streams", lambda *_: (_ for _ in ()).throw(FileNotFoundError("missing weights")))
     assert client.post("/api/v1/predict/multimodal", json=payload).status_code == 503
 
 

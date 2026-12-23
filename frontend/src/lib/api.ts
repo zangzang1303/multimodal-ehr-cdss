@@ -233,7 +233,17 @@ export const FALLBACK_BENCHMARK_RESULTS: BenchmarkResultsResponse = {
   }
 };
 
-export async function getBaselineBenchmarks(): Promise<BenchmarkResultsResponse> {
+/**
+ * allowFallback=false: throw instead of returning the hard-coded FALLBACK_* numbers,
+ * which come from a superseded pipeline and must not be shown as current results.
+ */
+export interface FetchOptions {
+  allowFallback?: boolean;
+}
+
+export async function getBaselineBenchmarks(
+  { allowFallback = true }: FetchOptions = {}
+): Promise<BenchmarkResultsResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/baselines`, {
       method: 'GET',
@@ -243,11 +253,13 @@ export async function getBaselineBenchmarks(): Promise<BenchmarkResultsResponse>
       cache: 'no-store',
     });
     if (!response.ok) {
+      if (!allowFallback) throw new Error(`Baseline benchmark unavailable (${response.status})`);
       return FALLBACK_BENCHMARK_RESULTS;
     }
     const data = await response.json();
     return data;
-  } catch {
+  } catch (err) {
+    if (!allowFallback) throw err;
     return FALLBACK_BENCHMARK_RESULTS;
   }
 }
@@ -439,7 +451,9 @@ export const FALLBACK_ABLATION_RESULTS: AblationStudyResponse = {
   },
 };
 
-export async function getAblationBenchmarks(): Promise<AblationStudyResponse> {
+export async function getAblationBenchmarks(
+  { allowFallback = true }: FetchOptions = {}
+): Promise<AblationStudyResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/ablation`, {
       method: "GET",
@@ -449,10 +463,12 @@ export async function getAblationBenchmarks(): Promise<AblationStudyResponse> {
       cache: "no-store",
     });
     if (!response.ok) {
+      if (!allowFallback) throw new Error(`Ablation results unavailable (${response.status})`);
       return FALLBACK_ABLATION_RESULTS;
     }
     return response.json();
-  } catch {
+  } catch (err) {
+    if (!allowFallback) throw err;
     return FALLBACK_ABLATION_RESULTS;
   }
 }
@@ -496,6 +512,10 @@ export interface AgentExplainRequest {
 export interface AgentExplainResponse {
   status?: string;
   reasoning_mode?: string;
+  /** hybrid_rrf | bm25_only | bm25_fallback_on_error */
+  retrieval_mode?: string | null;
+  /** Dense encoder behind Qdrant vectors, e.g. all-mpnet-base-v2 or hashed_fallback */
+  embedding_mode?: string | null;
   patient_id: string;
   display_note: string;
   primary_diagnosis: string;

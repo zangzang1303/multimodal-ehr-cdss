@@ -37,6 +37,15 @@ def predict_checkpoint(tabular_features: dict, deidentified_note: str):
 
     return _predict_checkpoint(tabular_features, deidentified_note)
 
+
+def predict_checkpoint_with_streams(tabular_features: dict, deidentified_note: str):
+    """Lazy wrapper: fused probabilities plus masked-modality stream estimates."""
+    from src.api.multimodal_service import (
+        predict_checkpoint_with_streams as _predict_checkpoint_with_streams,
+    )
+
+    return _predict_checkpoint_with_streams(tabular_features, deidentified_note)
+
 router = APIRouter(prefix="/predict")
 
 # Initialize ClinicalDeidentifier for pre-inference PHI protection
@@ -224,13 +233,25 @@ def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockRespon
         raise HTTPException(status_code=422, detail="Clinical notes require at least 10 characters")
     clean_note = deidentifier.deidentify_text(request.clinical_notes)
     try:
-        checkpoint, probabilities = predict_checkpoint(
+        checkpoint, probabilities, stream_probabilities = predict_checkpoint_with_streams(
             request.tabular_features.model_dump(), clean_note
         )
     except (ImportError, FileNotFoundError, OSError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     classes = list(checkpoint["classes"])
+
+    def _stream(name: str, probs: list[float]) -> ModalityStreamResult:
+        best = max(range(len(classes)), key=lambda i: probs[i])
+        return ModalityStreamResult(
+            stream_name=name, predicted_disease=classes[best], confidence=float(probs[best])
+        )
+
+    streams = {
+        "tabular_stream": _stream("Bảng số (che văn bản)", stream_probabilities["tabular"]),
+        "text_stream": _stream("Ghi chú (che bảng số)", stream_probabilities["text"]),
+        "multimodal_fusion": _stream("Cross-Attention Fusion", probabilities),
+    }
     ordered = sorted(zip(classes, probabilities), key=lambda pair: pair[1], reverse=True)
     top_k = [
         TopKPrediction(
@@ -255,6 +276,7 @@ def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockRespon
         temperature=float(checkpoint["temperature"]),
         ece_score=metrics.get("ece"),
         top_k_predictions=top_k,
+        modality_streams=streams,
         timestamp=datetime.now(timezone.utc).isoformat(),
     )
 
