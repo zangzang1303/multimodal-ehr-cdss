@@ -4,7 +4,7 @@ import os
 import json
 import logging
 from dataclasses import dataclass, asdict
-from typing import List, Dict, Any, Optional
+from typing import Callable, List, Dict, Any, Optional
 import yaml
 
 from qdrant_client import QdrantClient
@@ -111,8 +111,11 @@ class ClinicalKnowledgeIngestor:
         collection_name: Optional[str] = None,
         embedding_model_name: Optional[str] = None,
         qdrant_url: Optional[str] = None,
+        embedding_fn: Optional[Callable[[str], List[float]]] = None,
     ):
         self.config = self._load_config(config_path or self.DEFAULT_CONFIG_PATH)
+        # When provided, ingest uses exactly the encoder the retriever queries with.
+        self.embedding_fn = embedding_fn
 
         self.collection_name = collection_name or self.config.get("collection_name", "clinical_guidelines")
         self.model_name = embedding_model_name or self.config.get(
@@ -210,6 +213,11 @@ class ClinicalKnowledgeIngestor:
     def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
         from src.agent.retriever import _hashed_dense_fallback
 
+        if self.embedding_fn is not None:
+            batch = getattr(self.embedding_fn, "batch", None)
+            if batch is not None:
+                return [list(v) for v in batch(texts)]
+            return [list(self.embedding_fn(t)) for t in texts]
         if os.getenv("MCDSS_USE_ST_ENCODER") == "1":
             try:
                 embeddings = self.encoder.encode(

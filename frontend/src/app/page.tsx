@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
-  ArrowRight,
   BarChart3,
   HeartPulse,
   Moon,
@@ -15,8 +13,11 @@ import {
 import { getHealth, HealthResponse } from "@/lib/api";
 import PatientDataForm from "@/components/PatientDataForm";
 import { ModelCardFooter, ResearchDisclaimerBanner } from "@/components/ResearchBannerAndFooter";
+import { AblationDialog, BaselinesDialog } from "@/components/ResearchDialogs";
 
 export default function Home() {
+  const [openDialog, setOpenDialog] = useState<"baselines" | "ablation" | null>(null);
+  const closeDialog = useCallback(() => setOpenDialog(null), []);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +81,7 @@ export default function Home() {
               <span className="font-heading text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
                 M-CDSS{" "}
                 <span className="text-xs px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/30">
-                  Phase 1
+                  Research Prototype
                 </span>
               </span>
               <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
@@ -91,6 +92,24 @@ export default function Home() {
 
           {/* Header Action: Ultra-Compact Backend Status Pill & Dark/Light Mode Toggle */}
           <div className="flex items-center space-x-2 sm:space-x-3">
+            {/* Research results open as dialogs so the clinical workflow stays uncluttered */}
+            <button
+              type="button"
+              onClick={() => setOpenDialog("baselines")}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition-all"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-sky-500" />
+              <span className="hidden sm:inline">Baselines</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenDialog("ablation")}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition-all"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+              <span className="hidden sm:inline">Đánh giá mô hình</span>
+            </button>
+
             {/* Ultra-compact Backend Status Pill */}
             <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/90 text-xs shadow-sm">
               {loading ? (
@@ -147,23 +166,9 @@ export default function Home() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full flex flex-col justify-center">
-        {/* Hero Section */}
-        <div className="text-center mx-auto mb-6">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-2">
-            Multimodal Clinical Decision Support System
-          </h1>
-          <p className="text-base sm:text-lg text-sky-600 dark:text-sky-400 font-medium mb-2">
-            Phase 1: Baselines & Research Benchmark
-          </p>
-          <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
-            Khung ứng dụng lâm sàng giai đoạn 1 hỗ trợ kết nối dữ liệu bệnh án điện tử đa phương thức
-            và đánh giá các mô hình nền tảng đối chứng.
-          </p>
-          <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2 italic max-w-xl mx-auto">
-            * Hệ thống nguyên mẫu phục vụ nghiên cứu học thuật hỗ trợ quyết định (CDSS), không thay thế đánh giá chuyên môn của bác sĩ.
-          </p>
-        </div>
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col">
+        {/* Tiêu đề trang chỉ dành cho trình đọc màn hình; không hiển thị */}
+        <h1 className="sr-only">Multimodal Clinical Decision Support System</h1>
 
         {/* Offline Warning Banner if Backend Is Offline */}
         {error && (
@@ -187,45 +192,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Quick Link to Benchmark Baselines Dashboard */}
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-sky-500/10 via-emerald-500/5 to-transparent border border-sky-500/20 dark:border-sky-500/30 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center flex-shrink-0 text-sky-600 dark:text-sky-400">
-              <BarChart3 className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                Dashboard Đối So Sánh 3 Baselines
-                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 font-medium">
-                  Hold-out Test (N=300)
-                </span>
-              </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
-                Đối chiếu hiệu năng giữa XGBoost, FT-Transformer và Bio_ClinicalBERT kèm phân tích điểm mù lâm sàng &amp; ECE.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 flex-shrink-0 self-stretch sm:self-auto">
-            <Link
-              href="/baselines"
-              className="px-3.5 py-2 rounded-xl border border-sky-300 dark:border-sky-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-sky-700 dark:text-sky-300 text-xs font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-all"
-            >
-              <BarChart3 className="w-3.5 h-3.5 text-sky-500" />
-              <span>Xem 3 Baselines</span>
-            </Link>
-            <Link
-              href="/evaluation"
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-semibold shadow-sm flex items-center justify-center gap-1.5 transition-all"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Ablation Study (Phase 2)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Doctor Clinical Intake & 3-Baselines Prediction Form */}
+        {/* Clinical intake, diagnosis and evidence workflow */}
         <div>
           <PatientDataForm />
         </div>
@@ -233,6 +200,9 @@ export default function Home() {
 
       {/* Footer */}
       <ModelCardFooter />
+
+      <BaselinesDialog isOpen={openDialog === "baselines"} onClose={closeDialog} />
+      <AblationDialog isOpen={openDialog === "ablation"} onClose={closeDialog} />
     </div>
   );
 }

@@ -80,8 +80,8 @@ class ClinicalDeidentifier:
         # Structured EHR exports often carry PHI in labelled header fields. These
         # rules are language-aware and do not depend on an English NER model.
         self.structured_name_pattern = re.compile(
-            r"(?i)((?:Patient Name|Tên bệnh nhân|Bệnh nhân|Họ và tên|Doctor Name|Tên bác sĩ|Bác sĩ khám|Attending Physician)\s*:\s*)"
-            r"[^\r\n|]+"
+            r"(?i)((?:Patient Name|Tên bệnh nhân|Bệnh nhân|Họ và tên|Doctor Name|Tên bác sĩ|Bác sĩ khám|Attending Physician|\bName)\s*:\s*)"
+            r"[^\r\n|]*[^\r\n|\s]"
         )
         self.structured_facility_pattern = re.compile(
             r"(?im)^(\s*(?:Facility|Hospital|Cơ sở|Bệnh viện)\s*:\s*)[^\r\n|]+"

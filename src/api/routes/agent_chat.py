@@ -7,12 +7,14 @@ Evidence Grounding (string-match verification only) with CPG Retrieval.
 """
 
 import re
+import threading
 import time
+from functools import lru_cache
 from typing import Any, Dict, List
 from fastapi import APIRouter, HTTPException
 
 from src.agent.evidence_grounder import EvidenceGrounder
-from src.agent.retriever import HybridGuidelineRetriever
+from src.agent.retriever import HybridGuidelineRetriever, build_default_retriever
 from src.api.schemas import (
     AgentExplainRequest,
     AgentExplainResponse,
@@ -25,7 +27,6 @@ from src.data_pipeline.deidentifier import ClinicalDeidentifier
 router = APIRouter(prefix="/agent")
 
 grounder = EvidenceGrounder(fuzzy_threshold=0.88)
-retriever = HybridGuidelineRetriever()
 deidentifier = ClinicalDeidentifier(spacy_model=None, use_ner=False)
 
 KNOWN_CLINICAL_DIAGNOSES = {
@@ -36,6 +37,20 @@ KNOWN_CLINICAL_DIAGNOSES = {
     "PNEUMONIA",
     "COMMUNITY_ACQUIRED_PNEUMONIA",
 }
+
+
+_retriever_lock = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def _build_retriever() -> HybridGuidelineRetriever:
+    return build_default_retriever()
+
+
+def get_retriever() -> HybridGuidelineRetriever:
+    """Built on first use (or by the startup warm-up thread), never twice concurrently."""
+    with _retriever_lock:
+        return _build_retriever()
 
 
 @router.options("/explain")
@@ -116,6 +131,7 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
 
     # Retrieve matching guidelines via Hybrid Retriever
     guideline_query = f"tiêu chuẩn chẩn đoán phân biệt {top1} và {top2} triệu chứng khó thở ho đờm"
+    retriever = get_retriever()
     retrieved_raw = retriever.retrieve(query=guideline_query, top_k=3)
     guideline_refs = [
         GuidelineReference(
@@ -249,6 +265,8 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
     return AgentExplainResponse(
         status=status_value,
         reasoning_mode="deterministic_template",
+        retrieval_mode=retriever.last_retrieval_metadata.get("mode"),
+        embedding_mode=retriever.embedding_mode,
         patient_id=patient_id,
         display_note=clean_notes,
         primary_diagnosis=top1,

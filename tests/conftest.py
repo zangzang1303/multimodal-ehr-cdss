@@ -2,8 +2,14 @@
 Pytest Fixtures for Multimodal EHR CDSS Test Suite
 """
 
-import pytest
-from fastapi.testclient import TestClient
+import os
+
+# Keep the suite fast and offline: no background model warm-up, hashed guideline vectors.
+os.environ.setdefault("MCDSS_WARMUP", "0")
+os.environ.setdefault("MCDSS_DENSE_MODEL", "none")
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 
 from src.api.main import app
 
