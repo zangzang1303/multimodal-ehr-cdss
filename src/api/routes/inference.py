@@ -37,10 +37,21 @@ def predict_checkpoint(tabular_features: dict, deidentified_note: str):
 
     return _predict_checkpoint(tabular_features, deidentified_note)
 
+
+def predict_checkpoint_with_streams(tabular_features: dict, deidentified_note: str):
+    """Lazy wrapper: fused probabilities plus masked-modality stream estimates."""
+    from src.api.multimodal_service import (
+        predict_checkpoint_with_streams as _predict_checkpoint_with_streams,
+    )
+
+    return _predict_checkpoint_with_streams(tabular_features, deidentified_note)
+
 router = APIRouter(prefix="/predict")
 
 # Initialize ClinicalDeidentifier for pre-inference PHI protection
 deidentifier = ClinicalDeidentifier(spacy_model=None, use_ner=False)
+
+REGISTRY_PATH = Path(__file__).resolve().parents[3] / "results" / "registry.json"
 
 
 @lru_cache(maxsize=1)
@@ -129,7 +140,7 @@ async def options_baseline():
 
 
 @router.post("/baseline", response_model=PatientInferenceResponse)
-async def predict_baseline(request: PatientInferenceRequest) -> PatientInferenceResponse:
+def predict_baseline(request: PatientInferenceRequest) -> PatientInferenceResponse:
     """
     Requires fitted Member 1 baseline artifacts (.cbm / .pt).
     By default returns HTTP 503 baseline_models_unavailable so no heuristic numbers
@@ -146,7 +157,7 @@ async def predict_baseline(request: PatientInferenceRequest) -> PatientInference
             raise HTTPException(status_code=503, detail=f"baseline_models_unavailable: {exc}") from exc
         return PatientInferenceResponse(
             patient_id=request.patient_id or "PT-001",
-            prediction_source="fitted_baseline_artifacts_seed42",
+            prediction_source="fitted_baseline_artifacts",
             baseline_results={name: BaselineModelResult(predicted_class=r["predicted_class"],
                                                         confidence=round(r["confidence"], 4))
                               for name, r in results.items()},
@@ -217,20 +228,66 @@ DISEASE_DISPLAY_NAMES = {
 }
 
 
+def _checkpoint_ece(checkpoint: dict) -> float | None:
+    """Test-set ECE of the served checkpoint: stored in it, or measured in the results registry."""
+    stored = checkpoint.get("training_metadata", {}).get("calibrated_test_metrics", {}).get("ece")
+    if stored is not None:
+        return stored
+    try:
+        measured = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))["rq4_calibration"]
+        same_model = measured["seed"] == checkpoint.get("seed") and math.isclose(
+            measured["temperature"], float(checkpoint["temperature"]), abs_tol=1e-3
+        )
+        return measured["methods"]["temperature"]["ece_10_equal_width"] if same_model else None
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+
+
 @router.post("/multimodal", response_model=MultimodalMockResponse)
 def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockResponse:
     """Run the fitted research checkpoint; return 503 when local assets are missing."""
-    if not request.clinical_notes or len(request.clinical_notes.strip()) < 10:
+    notes = request.clinical_notes or ""
+    if request.missing_modality == "text":
+        notes = ""  # masked below; whatever the client typed must not influence the result
+    elif len(notes.strip()) < 10:
         raise HTTPException(status_code=422, detail="Clinical notes require at least 10 characters")
-    clean_note = deidentifier.deidentify_text(request.clinical_notes)
+    clean_note = deidentifier.deidentify_text(notes)
     try:
-        checkpoint, probabilities = predict_checkpoint(
+        checkpoint, probabilities, stream_probabilities = predict_checkpoint_with_streams(
             request.tabular_features.model_dump(), clean_note
         )
-    except (ImportError, FileNotFoundError, OSError) as exc:
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                f"Máy chủ chưa cài thư viện mô hình ({exc}). Với Docker, đặt MCDSS_INSTALL_ML=1 "
+                "trong tệp .env rồi chạy: docker compose up --build -d"
+            ),
+        ) from exc
+    except (FileNotFoundError, OSError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     classes = list(checkpoint["classes"])
+    if request.missing_modality == "text":
+        probabilities = stream_probabilities["tabular"]
+    elif request.missing_modality == "tabular":
+        probabilities = stream_probabilities["text"]
+
+    def _stream(name: str, probs: list[float]) -> ModalityStreamResult:
+        best = max(range(len(classes)), key=lambda i: probs[i])
+        return ModalityStreamResult(
+            stream_name=name, predicted_disease=classes[best], confidence=float(probs[best])
+        )
+
+    streams = {
+        "tabular_stream": _stream("Bảng số (che văn bản)", stream_probabilities["tabular"]),
+        "text_stream": _stream("Ghi chú (che bảng số)", stream_probabilities["text"]),
+        "multimodal_fusion": _stream("Cross-Attention Fusion", probabilities),
+    }
+    if request.missing_modality is not None:
+        # Only the remaining modality was used, so a comparison with the masked one is meaningless.
+        streams.pop(f"{request.missing_modality}_stream")
+        streams.pop("multimodal_fusion")
     ordered = sorted(zip(classes, probabilities), key=lambda pair: pair[1], reverse=True)
     top_k = [
         TopKPrediction(
@@ -243,7 +300,6 @@ def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockRespon
         for disease, probability in ordered
     ]
     top_disease, confidence = ordered[0]
-    metrics = checkpoint.get("training_metadata", {}).get("calibrated_test_metrics", {})
     return MultimodalMockResponse(
         patient_id=request.patient_id,
         prediction_source="checkpoint",
@@ -253,8 +309,9 @@ def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockRespon
         confidence=confidence,
         calibrated=True,
         temperature=float(checkpoint["temperature"]),
-        ece_score=metrics.get("ece"),
+        ece_score=_checkpoint_ece(checkpoint),
         top_k_predictions=top_k,
+        modality_streams=streams,
         timestamp=datetime.now(timezone.utc).isoformat(),
     )
 

@@ -1,16 +1,17 @@
 \babel@toc {vietnamese}{}\relax 
 \babel@toc {vietnamese}{}\relax 
-\contentsline {chapter}{Tóm Tắt}{1}{chapter*.1}%
+\contentsline {chapter}{Bảng Phân Công Nhiệm Vụ}{1}{chapter*.2}%
+\contentsline {chapter}{Tóm Tắt}{2}{chapter*.3}%
 \contentsline {chapter}{\numberline {1}Mở Đầu}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Bối cảnh lâm sàng và thách thức chẩn đoán phân biệt}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Khoảng trống trong y văn AI y tế và động lực nghiên cứu}{1}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Mục tiêu, câu hỏi nghiên cứu và đóng góp chính}{2}{section.1.3}%
-\contentsline {paragraph}{Đóng góp chính.}{3}{paragraph*.5}%
+\contentsline {paragraph}{Đóng góp chính.}{3}{paragraph*.7}%
 \contentsline {section}{\numberline {1.4}Bố cục báo cáo}{3}{section.1.4}%
 \contentsline {chapter}{\numberline {2}Tập Dữ Liệu Bệnh Án và Quy Trình Quản Trị Dữ Liệu}{5}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Thiết Kế Tập Dữ Liệu và Bản Chất Tạo Dữ Liệu Bán Tổng Hợp}{5}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Đặc Điểm Lâm Sàng Ban Đầu của Tập Dữ Liệu}{6}{section.2.2}%
-\contentsline {paragraph}{Bất thường của dữ liệu tổng hợp.}{7}{paragraph*.8}%
+\contentsline {paragraph}{Bất thường của dữ liệu tổng hợp.}{7}{paragraph*.10}%
 \contentsline {section}{\numberline {2.3}Quy Trình Khử Định Danh Bảo Vệ Quyền Riêng Tư}{7}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Cơ Chế Khóa Chuỗi Thời Gian và Loại Trừ Tiêu Chuẩn Vàng}{8}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Phân Chia Tập Dữ Liệu Nghiêm Ngặt Theo Bệnh Nhân}{9}{section.2.5}%
@@ -47,7 +48,7 @@
 \contentsline {chapter}{\numberline {8}Kết Luận và Hướng Phát Triển}{43}{chapter.8}%
 \contentsline {section}{\numberline {8.1}Tổng kết đóng góp}{43}{section.8.1}%
 \contentsline {section}{\numberline {8.2}Hướng phát triển tiếp theo}{44}{section.8.2}%
-\contentsline {chapter}{Tài Liệu Tham Khảo}{45}{section*.32}%
+\contentsline {chapter}{Tài Liệu Tham Khảo}{45}{section*.34}%
 \contentsline {chapter}{\numberline {A}Phụ Lục: Đối Chiếu Các Mục Chính Của TRIPOD+AI}{48}{chapter.A}%
 \contentsline {chapter}{\numberline {B}Phụ Lục: Báo Cáo Thẩm Định Chi Tiết 20 Câu Hỏi Tín Hiệu PROBAST+AI}{50}{chapter.B}%
-\contentsline {paragraph}{Kết luận tổng thể:}{50}{paragraph*.36}%
+\contentsline {paragraph}{Kết luận tổng thể:}{50}{paragraph*.38}%

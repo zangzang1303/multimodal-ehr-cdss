@@ -7,12 +7,15 @@ Evidence Grounding (string-match verification only) with CPG Retrieval.
 """
 
 import re
+import threading
 import time
+from functools import lru_cache
 from typing import Any, Dict, List
 from fastapi import APIRouter, HTTPException
 
 from src.agent.evidence_grounder import EvidenceGrounder
-from src.agent.retriever import HybridGuidelineRetriever
+from src.agent.retriever import HybridGuidelineRetriever, build_default_retriever
+from src.agent.triage_rules import build_guideline_query, detect_red_flags
 from src.api.schemas import (
     AgentExplainRequest,
     AgentExplainResponse,
@@ -25,7 +28,6 @@ from src.data_pipeline.deidentifier import ClinicalDeidentifier
 router = APIRouter(prefix="/agent")
 
 grounder = EvidenceGrounder(fuzzy_threshold=0.88)
-retriever = HybridGuidelineRetriever()
 deidentifier = ClinicalDeidentifier(spacy_model=None, use_ner=False)
 
 KNOWN_CLINICAL_DIAGNOSES = {
@@ -36,6 +38,24 @@ KNOWN_CLINICAL_DIAGNOSES = {
     "PNEUMONIA",
     "COMMUNITY_ACQUIRED_PNEUMONIA",
 }
+
+# Sentence ends: newline, or a full stop that is neither inside a number nor after a title.
+SENTENCE_BOUNDARY = re.compile(
+    r"\r?\n|(?<!\d)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bBS)(?<!\bThS)(?<!\bTS)\.(?!\d)"
+)
+
+_retriever_lock = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def _build_retriever() -> HybridGuidelineRetriever:
+    return build_default_retriever()
+
+
+def get_retriever() -> HybridGuidelineRetriever:
+    """Built on first use (or by the startup warm-up thread), never twice concurrently."""
+    with _retriever_lock:
+        return _build_retriever()
 
 
 @router.options("/explain")
@@ -115,7 +135,8 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
     }
 
     # Retrieve matching guidelines via Hybrid Retriever
-    guideline_query = f"tiêu chuẩn chẩn đoán phân biệt {top1} và {top2} triệu chứng khó thở ho đờm"
+    guideline_query = build_guideline_query(top1, top2)
+    retriever = get_retriever()
     retrieved_raw = retriever.retrieve(query=guideline_query, top_k=3)
     guideline_refs = [
         GuidelineReference(
@@ -137,7 +158,6 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
 
     # Formulate uniform clinical reasoning & dynamic evidence extraction (no hardcoded patient IDs)
     claims_to_ground: List[Dict[str, Any]] = []
-    red_flags: List[str] = []
 
     def _is_admin_boilerplate(line: str) -> bool:
         stripped = line.strip()
@@ -159,6 +179,7 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
             "THẺ BHYT",
             "ĐIỆN THOẠI LIÊN HỆ",
             "NƠI CƯ TRÚ",
+            "RESIDENTIAL ADDRESS:",
             "GIỚI TÍNH:",
             "HỌ VÀ TÊN",
         )
@@ -170,13 +191,13 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
 
     candidate_sentences = [
         s.strip()
-        for s in re.split(r"(?:\r?\n|(?<!\d)\.(?!\d))", clean_notes)
+        for s in SENTENCE_BOUNDARY.split(clean_notes)
         if not _is_admin_boilerplate(s)
     ]
     if not candidate_sentences:
         candidate_sentences = [
             s.strip()
-            for s in re.split(r"(?:\r?\n|(?<!\d)\.(?!\d))", clean_notes)
+            for s in SENTENCE_BOUNDARY.split(clean_notes)
             if len(s.strip()) > 10
         ]
 
@@ -195,11 +216,7 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
         "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng",
     ]
 
-    # Check for clinical red-flags
-    if "spO2: 9" not in raw_notes and ("spo2 < 88" in notes_lower or "tím tái" in notes_lower):
-        red_flags.append("Cảnh báo suy hô hấp cấp nguy kịch: Độ bão hòa oxy giảm nghiêm trọng.")
-    if "huyết áp" in notes_lower and ("< 90" in notes_lower or "tụt huyết áp" in notes_lower):
-        red_flags.append("Cảnh báo huyết động: Nguy cơ sốc hoặc tụt huyết áp cấp.")
+    red_flags = detect_red_flags(clean_notes)
 
     # Execute Evidence Grounding and Anti-Hallucination verification
     grounded_raw, rejected_count = grounder.ground_evidence_claims(
@@ -249,6 +266,8 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
     return AgentExplainResponse(
         status=status_value,
         reasoning_mode="deterministic_template",
+        retrieval_mode=retriever.last_retrieval_metadata.get("mode"),
+        embedding_mode=retriever.embedding_mode,
         patient_id=patient_id,
         display_note=clean_notes,
         primary_diagnosis=top1,

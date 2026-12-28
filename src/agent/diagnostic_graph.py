@@ -22,6 +22,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from src.agent.evidence_grounder import EvidenceGrounder
 from src.agent.retriever import HybridGuidelineRetriever
+from src.agent.triage_rules import build_guideline_query, detect_red_flags
 from src.data_pipeline.deidentifier import ClinicalDeidentifier
 
 
@@ -132,22 +133,8 @@ class DiagnosticStateGraph:
 
         state.primary_diagnosis = top1
         state.differential_diagnosis = top2
-        state.guideline_query = (
-            f"tiêu chuẩn chẩn đoán phân biệt {top1} và {top2} triệu chứng khó thở ho đờm"
-        )
-
-        if "spO2: 9" not in state.raw_clinical_notes and (
-            "spo2 < 88" in notes_lower or "tím tái" in notes_lower
-        ):
-            state.red_flags.append(
-                "Cảnh báo suy hô hấp cấp nguy kịch: Độ bão hòa oxy giảm nghiêm trọng."
-            )
-        if "huyết áp" in notes_lower and (
-            "< 90" in notes_lower or "tụt huyết áp" in notes_lower
-        ):
-            state.red_flags.append(
-                "Cảnh báo huyết động: Nguy cơ sốc hoặc tụt huyết áp cấp."
-            )
+        state.guideline_query = build_guideline_query(top1, top2)
+        state.red_flags.extend(detect_red_flags(state.clean_notes))
 
         state.executed_nodes.append("triage_and_query_node")
         return state

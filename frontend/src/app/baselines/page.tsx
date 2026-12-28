@@ -31,15 +31,13 @@ import {
 } from "recharts";
 import {
   BenchmarkResultsResponse,
-  FALLBACK_BENCHMARK_RESULTS,
   getBaselineBenchmarks,
 } from "@/lib/api";
 import { ModelCardFooter, ResearchDisclaimerBanner } from "@/components/ResearchBannerAndFooter";
 
 export default function BaselinesBenchmarkPage() {
-  const [data, setData] = useState<BenchmarkResultsResponse>(
-    FALLBACK_BENCHMARK_RESULTS
-  );
+  const [data, setData] = useState<BenchmarkResultsResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [isDark, setIsDark] = useState<boolean>(true);
   const [mounted, setMounted] = useState<boolean>(false);
@@ -67,8 +65,10 @@ export default function BaselinesBenchmarkPage() {
     try {
       const benchmarkData = await getBaselineBenchmarks();
       setData(benchmarkData);
-    } catch {
-      setData(FALLBACK_BENCHMARK_RESULTS);
+      setError(null);
+    } catch (err: unknown) {
+      setData(null);
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setLastRefreshed(new Date());
       setLoading(false);
@@ -79,20 +79,42 @@ export default function BaselinesBenchmarkPage() {
     loadBenchmarkData();
   }, []);
 
-  const rawResults = data.results || (data as unknown as Record<string, unknown>);
-  const b1 = (rawResults.baseline_1_classical_tabular ||
-    FALLBACK_BENCHMARK_RESULTS.results.baseline_1_classical_tabular) as typeof FALLBACK_BENCHMARK_RESULTS.results.baseline_1_classical_tabular;
-  const b2 = (rawResults.baseline_2_tabular_deep ||
-    FALLBACK_BENCHMARK_RESULTS.results.baseline_2_tabular_deep) as typeof FALLBACK_BENCHMARK_RESULTS.results.baseline_2_tabular_deep;
-  const b3 = (rawResults.baseline_3_text_only ||
-    FALLBACK_BENCHMARK_RESULTS.results.baseline_3_text_only) as typeof FALLBACK_BENCHMARK_RESULTS.results.baseline_3_text_only;
+  if (!data) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center text-sm">
+        {loading ? (
+          <p className="text-slate-500">Đang tải số liệu...</p>
+        ) : (
+          <>
+            <p className="text-amber-700 dark:text-amber-300">
+              Không tải được số liệu từ backend{error ? ` (${error})` : ""}.
+            </p>
+            <button
+              type="button"
+              onClick={loadBenchmarkData}
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+            >
+              Thử lại
+            </button>
+          </>
+        )}
+        <Link href="/" className="text-xs text-sky-600 dark:text-sky-400">
+          Về trang chính
+        </Link>
+      </div>
+    );
+  }
+
+  const b1 = data.results.baseline_1_classical_tabular;
+  const b2 = data.results.baseline_2_tabular_deep;
+  const b3 = data.results.baseline_3_text_only;
 
   const rawBaselineRows = [
     {
       id: "baseline_1",
       key: "baseline_1_classical_tabular",
       name: "Baseline 1: Classical Tabular",
-      architecture: b1.model_type || "XGBoost",
+      architecture: b1.model_type || "CatBoost",
       modality: b1.data_modality || "Structured Tabular Only",
       inputDesc: "13 đặc trưng bảng số hóa (9 sinh hiệu & xét nghiệm + 4 phân loại)",
       auroc: b1.macro_auroc,
@@ -268,7 +290,7 @@ export default function BaselinesBenchmarkPage() {
               Đối So Sánh Hiệu Năng 3 Baselines Đơn Phương Thức
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Thực nghiệm đối chứng đánh giá khả năng chẩn đoán phân biệt 4 bệnh hô hấp & tim mạch trên tập Hold-out Test độc lập ({data.benchmark_metadata?.test_samples ?? 0} bệnh nhân).
+              Thực nghiệm đối chứng đánh giá khả năng chẩn đoán phân biệt 4 bệnh hô hấp & tim mạch trên tập Hold-out Test độc lập ({data.benchmark_metadata.test_samples} bản ghi).
             </p>
           </div>
 
@@ -304,7 +326,7 @@ export default function BaselinesBenchmarkPage() {
 
               <div className="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed space-y-2">
                 <p>
-                  <strong>1. Điểm mù dữ liệu đơn lẻ (Unimodal Blindspot):</strong> Mô hình dữ liệu bảng (XGBoost, FT-Transformer) tuy có AUROC cao nhờ chỉ số xét nghiệm cấp tính nhưng <em>hạn chế trong việc nắm bắt</em> bệnh sử hút thuốc kéo dài, thói quen sinh hoạt và diễn tiến khó thở kịch phát mô tả trong bệnh án. Ngược lại, mô hình ClinicalBERT đọc hiểu ghi chú nhưng thiếu độ nhạy lượng hóa của SpO2 và chỉ số viêm (WBC, CRP).
+                  <strong>1. Điểm mù dữ liệu đơn lẻ (Unimodal Blindspot):</strong> Mô hình dữ liệu bảng (CatBoost, FT-Transformer) tuy có AUROC cao nhờ chỉ số xét nghiệm cấp tính nhưng <em>hạn chế trong việc nắm bắt</em> bệnh sử hút thuốc kéo dài, thói quen sinh hoạt và diễn tiến khó thở kịch phát mô tả trong bệnh án. Ngược lại, mô hình ClinicalBERT đọc hiểu ghi chú nhưng thiếu độ nhạy lượng hóa của SpO2 và chỉ số viêm (WBC, CRP).
                 </p>
                 <p>
                   <strong>2. Hiệu chuẩn trên tập kiểm thử tổng hợp:</strong> ECE của ba mô hình dao động từ <strong>{(minEce * 100).toFixed(2)}% đến {(maxEce * 100).toFixed(2)}%</strong>. Kết quả này chỉ phản ánh tập hold-out tổng hợp hiện tại; cần kiểm định và hiệu chuẩn lại trên dữ liệu bệnh viện độc lập trước khi triển khai lâm sàng.
@@ -336,7 +358,7 @@ export default function BaselinesBenchmarkPage() {
                 Bảng Đối So Sánh Trực Diện 3 Baselines (Head-to-Head Benchmark Table)
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Đánh giá trên tập Hold-out Test {data.benchmark_metadata?.test_samples ?? 0} bệnh nhân không rò rỉ (Stratified Patient Group Split).
+                Đánh giá trên tập Hold-out Test {data.benchmark_metadata.test_samples} bản ghi, chia tách theo bệnh nhân (Stratified Patient Group Split).
               </p>
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
@@ -459,7 +481,7 @@ export default function BaselinesBenchmarkPage() {
                 Hiệu Năng Phân Biệt Lâm Sàng (AUROC, AUPRC & Macro-F1)
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Các số liệu được tải trực tiếp từ kết quả benchmark thực trên tập hold-out.
+                Trung bình nhiều seed trên tập kiểm thử, cùng nguồn số liệu với báo cáo.
               </p>
             </div>
 
@@ -481,7 +503,7 @@ export default function BaselinesBenchmarkPage() {
                       tickLine={false}
                     />
                     <YAxis
-                      domain={[65, 88]}
+                      domain={[50, 100]}
                       stroke={isDark ? "#94a3b8" : "#64748b"}
                       fontSize={11}
                       tickFormatter={(val) => `${val}%`}

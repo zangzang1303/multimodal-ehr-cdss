@@ -1,0 +1,1568 @@
+% Biên dịch: chạy pdflatex giai_thich_he_thong_MCDSS.tex ba lần. Ảnh nằm trong figures/.
+% Dòng %SRC ghi file gốc của khối mã ngay bên dưới nó.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[english,vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2cm,right=2cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb,textcomp}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\definecolor{chinh}{HTML}{1F3A5F}
+\definecolor{nen}{HTML}{F2F6FB}
+\definecolor{vien}{HTML}{9DB4D0}
+\definecolor{canhbao}{HTML}{FDF4E7}
+\definecolor{viencb}{HTML}{DDA85A}
+\definecolor{mauchu}{HTML}{0B5CAD}
+\definecolor{mauchuoi}{HTML}{9A3412}
+\definecolor{maughichu}{HTML}{4B7A47}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setlist{leftmargin=1.35em,itemsep=0.12em,topsep=0.15em,parsep=0pt}
+\captionsetup{font=small,labelfont={bf,color=chinh},skip=4pt}
+\captionsetup[longtable]{skip=4pt}
+\titleformat{\section}{\Large\bfseries\color{chinh}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{chinh}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.2em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\LTpre}{0.4em}\setlength{\LTpost}{0.5em}
+\emergencystretch=2em
+\clubpenalty=10000\widowpenalty=10000
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newsavebox{\hopbox}
+\newenvironment{hop}[1]{\par\smallskip\begin{lrbox}{\hopbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\setlength{\parskip}{0.3em}\textbf{\color{chinh}#1}\par}{\end{minipage}\end{lrbox}\fcolorbox{vien}{nen}{\usebox{\hopbox}}\par\smallskip}
+\newenvironment{luuy}[1]{\par\smallskip\begin{lrbox}{\hopbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\setlength{\parskip}{0.3em}\textbf{#1}\par}{\end{minipage}\end{lrbox}\fcolorbox{viencb}{canhbao}{\usebox{\hopbox}}\par\smallskip}
+\setlength{\fboxsep}{6pt}
+
+% Tên file, hàm, biến trong câu văn
+\makeatletter
+\newcommand{\cochuma}{\ttfamily\fontsize{\dimexpr0.92\dimexpr\f@size pt\relax\relax}{\f@baselineskip}\selectfont}
+\makeatother
+\DeclareUrlCommand\m{\def\UrlFont{\cochuma}\def\UrlBreaks{\do\/\do\_\do\.\do\-}}
+\newcommand{\tep}[1]{\par\addvspace{0.55em}{\small\bfseries\color{chinh}#1}\par\nobreak}
+\newcommand{\cancho}[1]{\par\ifdim\pagegoal=\maxdimen\else\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi\fi}
+\DeclareRobustCommand{\so}[1]{\tikz[baseline=(n.base)]\node[circle,fill=viencb,text=white,font=\scriptsize\bfseries,inner sep=0.6pt,minimum size=3.9mm](n){#1};}
+
+% Khối mã
+\lstdefinelanguage{tsx}{morekeywords={const,let,async,await,function,return,if,else,for,of,in,new,throw,try,catch,finally,import,export,default,from,interface,type,null,true,false,undefined},sensitive=true,morecomment=[l]{//\ },morecomment=[s]{/*}{*/},morestring=[b]",morestring=[b]`}
+\lstdefinelanguage{yaml}{morecomment=[l]{\#},morestring=[b]"}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true,breaklines=true,breakatwhitespace=true,breakindent=1.5em,keywordstyle=\color{mauchu}\bfseries,stringstyle=\color{mauchuoi},commentstyle=\color{maughichu},backgroundcolor=\color{nen},frame=single,rulecolor=\color{vien},framesep=4pt,xleftmargin=5pt,xrightmargin=5pt,aboveskip=0.75em,belowskip=0.65em}
+\lstnewenvironment{khoima}[1][]{\endgraf\nobreak\vskip0.5em\relax\nobreak\noindent\minipage{\linewidth}\lstset{aboveskip=0pt,belowskip=0pt,#1}}{\endminipage\endgraf\addvspace{0.7em}}
+% Nét vẽ cây thư mục
+\newcommand{\caydoc}{\makebox[0.5em][l]{\hspace*{0.25em}\rule[-0.32\baselineskip]{0.5pt}{\baselineskip}}}
+\newcommand{\cayngang}{\rule[0.55ex]{0.5em}{0.5pt}}
+\newcommand{\caynhanh}{\makebox[0.5em][l]{\hspace*{0.25em}\rule[-0.32\baselineskip]{0.5pt}{\baselineskip}\rule[0.55ex]{\dimexpr0.25em-0.5pt\relax}{0.5pt}}}
+\newcommand{\caycuoi}{\makebox[0.5em][l]{\hspace*{0.25em}\rule[0.55ex]{0.5pt}{\dimexpr0.68\baselineskip-0.55ex\relax}\rule[0.55ex]{\dimexpr0.25em-0.5pt\relax}{0.5pt}}}
+\lstdefinestyle{cay}{columns=fixed,basewidth=0.5em,language=}
+% Để gõ được chữ tiếng Việt có dấu trong khối mã
+\lstset{literate={├}{{\caynhanh}}1 {└}{{\caycuoi}}1 {│}{{\caydoc}}1 {─}{{\cayngang}}1 
+  {à}{{\`{a}}}1 {á}{{\'{a}}}1 {ả}{{\h{a}}}1 {ã}{{\~{a}}}1 {ạ}{{\d{a}}}1 {ă}{{\abreve}}1 {ằ}{{\`{\abreve}}}1 {ắ}{{\'{\abreve}}}1 {ẳ}{{\h{\abreve}}}1 
+  {ẵ}{{\~{\abreve}}}1 {ặ}{{\d{\abreve}}}1 {â}{{\acircumflex}}1 {ầ}{{\`{\acircumflex}}}1 {ấ}{{\'{\acircumflex}}}1 {ẩ}{{\h{\acircumflex}}}1 
+  {ẫ}{{\~{\acircumflex}}}1 {ậ}{{\d{\acircumflex}}}1 {è}{{\`{e}}}1 {é}{{\'{e}}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~{e}}}1 {ẹ}{{\d{e}}}1 {ê}{{\ecircumflex}}1 
+  {ề}{{\`{\ecircumflex}}}1 {ế}{{\'{\ecircumflex}}}1 {ể}{{\h{\ecircumflex}}}1 {ễ}{{\~{\ecircumflex}}}1 {ệ}{{\d{\ecircumflex}}}1 {ì}{{\`{i}}}1 
+  {í}{{\'{i}}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~{i}}}1 {ị}{{\d{i}}}1 {ò}{{\`{o}}}1 {ó}{{\'{o}}}1 {ỏ}{{\h{o}}}1 {õ}{{\~{o}}}1 {ọ}{{\d{o}}}1 {ô}{{\ocircumflex}}1 
+  {ồ}{{\`{\ocircumflex}}}1 {ố}{{\'{\ocircumflex}}}1 {ổ}{{\h{\ocircumflex}}}1 {ỗ}{{\~{\ocircumflex}}}1 {ộ}{{\d{\ocircumflex}}}1 {ơ}{{\ohorn}}1 
+  {ờ}{{\`{\ohorn}}}1 {ớ}{{\'{\ohorn}}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~{\ohorn}}}1 {ợ}{{\d{\ohorn}}}1 {ù}{{\`{u}}}1 {ú}{{\'{u}}}1 {ủ}{{\h{u}}}1 
+  {ũ}{{\~{u}}}1 {ụ}{{\d{u}}}1 {ư}{{\uhorn}}1 {ừ}{{\`{\uhorn}}}1 {ứ}{{\'{\uhorn}}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~{\uhorn}}}1 {ự}{{\d{\uhorn}}}1 
+  {ỳ}{{\`{y}}}1 {ý}{{\'{y}}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~{y}}}1 {ỵ}{{\d{y}}}1 {À}{{\`{A}}}1 {Á}{{\'{A}}}1 {Ả}{{\h{A}}}1 {Ã}{{\~{A}}}1 {Ạ}{{\d{A}}}1 
+  {Ă}{{\Abreve}}1 {Ằ}{{\`{\Abreve}}}1 {Ắ}{{\'{\Abreve}}}1 {Ẳ}{{\h{\Abreve}}}1 {Ẵ}{{\~{\Abreve}}}1 {Ặ}{{\d{\Abreve}}}1 {Â}{{\Acircumflex}}1 
+  {Ầ}{{\`{\Acircumflex}}}1 {Ấ}{{\'{\Acircumflex}}}1 {Ẩ}{{\h{\Acircumflex}}}1 {Ẫ}{{\~{\Acircumflex}}}1 {Ậ}{{\d{\Acircumflex}}}1 {È}{{\`{E}}}1 
+  {É}{{\'{E}}}1 {Ẻ}{{\h{E}}}1 {Ẽ}{{\~{E}}}1 {Ẹ}{{\d{E}}}1 {Ê}{{\Ecircumflex}}1 {Ề}{{\`{\Ecircumflex}}}1 {Ế}{{\'{\Ecircumflex}}}1 
+  {Ể}{{\h{\Ecircumflex}}}1 {Ễ}{{\~{\Ecircumflex}}}1 {Ệ}{{\d{\Ecircumflex}}}1 {Ì}{{\`{I}}}1 {Í}{{\'{I}}}1 {Ỉ}{{\h{I}}}1 {Ĩ}{{\~{I}}}1 {Ị}{{\d{I}}}1 
+  {Ò}{{\`{O}}}1 {Ó}{{\'{O}}}1 {Ỏ}{{\h{O}}}1 {Õ}{{\~{O}}}1 {Ọ}{{\d{O}}}1 {Ô}{{\Ocircumflex}}1 {Ồ}{{\`{\Ocircumflex}}}1 {Ố}{{\'{\Ocircumflex}}}1 
+  {Ổ}{{\h{\Ocircumflex}}}1 {Ỗ}{{\~{\Ocircumflex}}}1 {Ộ}{{\d{\Ocircumflex}}}1 {Ơ}{{\Ohorn}}1 {Ờ}{{\`{\Ohorn}}}1 {Ớ}{{\'{\Ohorn}}}1 {Ở}{{\h{\Ohorn}}}1 
+  {Ỡ}{{\~{\Ohorn}}}1 {Ợ}{{\d{\Ohorn}}}1 {Ù}{{\`{U}}}1 {Ú}{{\'{U}}}1 {Ủ}{{\h{U}}}1 {Ũ}{{\~{U}}}1 {Ụ}{{\d{U}}}1 {Ư}{{\Uhorn}}1 {Ừ}{{\`{\Uhorn}}}1 
+  {Ứ}{{\'{\Uhorn}}}1 {Ử}{{\h{\Uhorn}}}1 {Ữ}{{\~{\Uhorn}}}1 {Ự}{{\d{\Uhorn}}}1 {Ỳ}{{\`{Y}}}1 {Ý}{{\'{Y}}}1 {Ỷ}{{\h{Y}}}1 {Ỹ}{{\~{Y}}}1 {Ỵ}{{\d{Y}}}1 
+  {đ}{{\dj}}1 {Đ}{{\DJ}}1 {-}{-}1 
+}
+\begin{document}
+\selectlanguage{vietnamese}
+
+{\LARGE\bfseries\color{chinh} Giải thích hệ thống M-CDSS\par}
+{\large Phần việc của thành viên 3 (chi tiết) và bản đồ mã nguồn của cả nhóm\par}
+{\small Tài liệu ôn tập - Nhóm 6 - Cập nhật 24/12/2026\par}
+\vspace{0.3em}\hrule\vspace{0.5em}
+
+Tài liệu này đi thẳng vào mã nguồn: file nào làm gì, dữ liệu chạy qua đâu, và nếu viết lại thì bắt đầu từ đâu. Nội dung theo bản mã đang có trên máy (đã gộp nhánh main). Mình đã bật thử API và giao diện nên số trong ví dụ là số thật. Kiến thức về dữ liệu và mô hình nằm ở tài liệu tổng hợp trước.
+
+\begin{tabularx}{\linewidth}{@{}L{5.2cm}Y@{}}
+\textbf{Muốn hiểu nhanh} & Mục \ref{sec:chung} và \ref{sec:luong} (trang \pageref{sec:chung}) \\
+\textbf{Muốn nắm backend} & Mục \ref{sec:api}, \ref{sec:backend} và \ref{sec:rag} (trang \pageref{sec:api}) \\
+\textbf{Muốn nắm frontend} & Mục \ref{sec:fe} (trang \pageref{sec:fe}) \\
+\textbf{Muốn tự code lại} & Mục \ref{sec:mini} (trang \pageref{sec:mini}), có bản mini gần 200 dòng chạy được \\
+\textbf{Chuẩn bị trả lời câu hỏi} & Mục \ref{sec:yeu} (trang \pageref{sec:yeu}), gồm điểm mạnh và chỗ còn yếu \\
+\textbf{Xem phần của người khác} & Mục \ref{sec:khac} (trang \pageref{sec:khac}) \\
+\end{tabularx}
+
+\textit{Quy ước:} TV1, TV2, TV3 là thành viên 1, 2, 3. Mã trong khung lấy từ dự án, đã bỏ chú thích gốc, chỗ lược bớt có dấu ba chấm, còn chú thích tiếng Việt là mình thêm cho dễ đọc.
+
+% =====================================================================
+\section{Bức tranh chung}\label{sec:chung}
+
+\subsection{Hệ thống gồm những gì}
+
+Khi chạy đầy đủ, hệ thống có ba tiến trình: giao diện web, API và Qdrant (nơi lưu vector của phác đồ). Giao diện không gọi thẳng mô hình hay Qdrant, mọi thứ đều đi qua API. Nếu chạy lẻ không dùng Docker thì API tự mở một Qdrant ngay trong bộ nhớ, nên chỉ cần bật hai tiến trình đầu.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ khoi/.style={draw=vien,fill=nen,rounded corners=3pt,align=center,inner sep=4pt,minimum height=0.98cm,minimum width=4.7cm},
+ tv/.style={khoi,draw=chinh,line width=0.9pt,fill=chinh!15},
+ mui/.style={<->,draw=chinh!75,line width=0.6pt}]
+\node[tv,minimum width=2.7cm,minimum height=2cm] (web) at (0,0) {\textbf{Giao diện web}\\Next.js\\cổng 3000};
+\node[tv,minimum width=2.7cm,minimum height=2cm] (api) at (4.6,0) {\textbf{API}\\FastAPI\\cổng 8000};
+\node[khoi] (deid) at (9.9,2.44) {\textbf{Khử định danh} (TV2)};
+\node[khoi] (mo) at (9.9,1.22) {\textbf{Mô hình dung hợp} (TV1)\\checkpoint + Bio\_ClinicalBERT};
+\node[tv] (rag) at (9.9,0) {\textbf{Truy xuất phác đồ}\\BM25 + vector, gộp bằng RRF};
+\node[tv] (gr) at (9.9,-1.22) {\textbf{Định vị bằng chứng}\\tìm lại câu trong ghi chú};
+\node[khoi] (fi) at (9.9,-2.44) {\textbf{File kết quả} (TV1)\\registry.json và các file JSON};
+\node[khoi,minimum width=2.1cm] (qd) at (14.2,0) {\textbf{Qdrant}\\cổng 6333};
+\draw[mui] (web) -- node[above,font=\footnotesize]{HTTP} node[below,font=\footnotesize]{JSON} (api);
+\foreach \x in {deid,mo,rag,gr,fi} \draw[mui,->] (api.east) -- (\x.west);
+\draw[mui] (rag) -- (qd);
+\end{tikzpicture}
+\caption{Các khối chính. Ô viền đậm là phần của thành viên 3.}
+\end{figure}
+
+\subsection{Công nghệ và lý do dùng}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{5.6cm}Y@{}}\toprule
+\textbf{Công nghệ} & \textbf{Dùng để làm gì trong dự án} \\ \midrule
+FastAPI, Uvicorn & Viết API. Hàm nào có \m{@router.post} ở trên là một đường dẫn \\
+Pydantic v2 & Mô tả dữ liệu vào, ra bằng class. Sai khuôn thì tự trả lỗi 422 \\
+Qdrant & Lưu vector của 64 đoạn phác đồ, tìm đoạn gần nghĩa với câu hỏi \\
+sentence-transformers & Đổi chữ thành vector 768 số bằng \m{all-mpnet-base-v2} \\
+PyTorch, transformers & Chạy checkpoint của TV1 và Bio\_ClinicalBERT \\
+Next.js 14, React 18, TypeScript & Làm giao diện. Mỗi file \m{page.tsx} trong \m{app/} là một trang \\
+Tailwind, Lucide, Recharts & Tô kiểu bằng class, bộ biểu tượng, vẽ biểu đồ \\
+Docker Compose, GitHub Actions & Bật cả ba tiến trình bằng một lệnh, tự kiểm tra mã khi push \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Sản phẩm của thành viên 3}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YL{5.3cm}@{}}\toprule
+\textbf{Nhóm} & \textbf{File chính} & \textbf{Ai cùng làm} \\ \midrule
+API và dữ liệu vào ra & \m{src/api/main.py}, \m{schemas.py}, bốn file trong \m{src/api/routes/} & TV1 nối mô hình thật, TV2 thêm phần nạp trước \\
+Truy xuất và giải trình & \m{src/agent/retriever.py}, \m{evidence_grounder.py}, \m{diagnostic_graph.py}, 50 đoạn phác đồ mở rộng & \m{knowledge_ingest.py} và 14 đoạn đầu do TV2 viết, TV3 sửa thêm \\
+Giao diện & 12 file mã trong \m{frontend/src/} & Hai file hộp thoại do TV2 thêm \\
+Đóng gói & Hai \m{Dockerfile}, \m{docker-compose.yml}, \m{ci.yml} & TV1 thêm tuỳ chọn cài PyTorch \\
+Đo đạc, kiểm thử & \m{eval_rag.py}, \m{benchmark_latency.py}, \m{smoke_test.sh}, 60 câu truy vấn, các file test API và RAG & Các file test khác do TV1, TV2 viết \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{luuy}{Ranh giới không tuyệt đối}
+Bảng trên lấy theo người tạo file trong lịch sử commit. Bảng phân công có chỗ khác, ví dụ backlog 5 giao phần định vị bằng chứng và \m{/agent/explain} cho TV2 nhưng commit đầu tiên là của TV3. Bản demo ngày 23/12/2026 do TV2 đưa lên, thêm việc nạp trước mô hình, encoder ngữ nghĩa, ba luồng phương thức, hộp thoại và tự gọi giải trình. Khi bị hỏi ai làm gì thì nên nói đúng như vậy.
+\end{luuy}
+
+% =====================================================================
+\section{Một lần bấm nút chạy qua những đâu}\label{sec:luong}
+
+Đây là phần nên đọc kĩ nhất. Nắm được luồng này thì mở file nào ra cũng biết nó nằm ở đâu trong hệ thống.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,
+ dau/.style={draw=chinh,fill=chinh!15,rounded corners=2pt,align=center,inner sep=4pt,minimum height=0.85cm,font=\footnotesize\bfseries},
+ di/.style={->,draw=chinh,line width=0.6pt},ve/.style={->,dashed,draw=chinh!75,line width=0.6pt},
+ nho/.style={draw=vien,fill=nen,rounded corners=2pt,inner sep=3pt},
+chu/.style={fill=white,inner sep=1.2pt,above=2pt}]
+\foreach \x/\t in {1.3/PatientDataForm,5.1/DiagnosticCard,9.1/API (FastAPI),12.6/Mô hình,15.5/{Truy xuất,\\ định vị}}{\node[dau] at (\x,0) {\t}; \draw[draw=vien,dashed] (\x,-0.45) -- (\x,-8.2);}
+\draw[di] (1.3,-1.05) -- node[chu]{1. POST /predict/multimodal (và /predict/baseline song song)} (9.1,-1.05);
+\node[nho] at (9.1,-1.5) {2. kiểm tra, khử định danh};
+\draw[di] (9.1,-2.3) -- node[chu]{3. bảng số, ghi chú} (12.6,-2.3);
+\draw[ve] (12.6,-3.0) -- node[chu]{4. xác suất, 3 luồng} (9.1,-3.0);
+\draw[ve] (9.1,-3.7) -- node[chu]{5. kết quả dạng JSON} (1.3,-3.7);
+\draw[di] (1.3,-4.4) -- node[chu]{6. truyền prop result} (5.1,-4.4);
+\draw[di] (5.1,-5.1) -- node[chu]{7. POST /agent/explain} (9.1,-5.1);
+\draw[di] (9.1,-5.8) -- node[chu]{8. câu truy vấn, 4 câu cần định vị} (15.5,-5.8);
+\draw[ve] (15.5,-6.5) -- node[chu]{9. 3 đoạn phác đồ, vị trí từng câu} (9.1,-6.5);
+\draw[ve] (9.1,-7.2) -- node[chu]{10. ghi chú sạch, bằng chứng} (5.1,-7.2);
+\node[nho] at (5.1,-7.75) {11. tô sáng ghi chú, mở phác đồ};
+\end{tikzpicture}
+\caption{Thứ tự các lời gọi sau khi bấm ``Chạy mô hình''. Mũi tên nét đứt là kết quả trả về.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{1.25cm}L{5.6cm}Y@{}}\toprule
+\textbf{Bước} & \textbf{Hàm và file} & \textbf{Việc làm} \\ \midrule
+1 & \m{handleSubmit}, \m{PatientDataForm.tsx} & Kiểm tra huyết áp, gom 13 chỉ số và ghi chú, gọi hai API cùng lúc \\
+2 & \m{TabularFeatures}, \m{schemas.py} \newline \m{predict_multimodal}, \m{inference.py} & Dữ liệu sai khoảng thì trả 422. Ghi chú được thay tên, ngày, bệnh viện bằng nhãn \m{[REDACTED_...]} \\
+3 - 4 & \m{predict_checkpoint_with_streams}, \m{multimodal_service.py} & Chuẩn hoá bảng số, mã hoá ghi chú bằng BERT, chạy mô hình, chia nhiệt độ \\
+5 & \m{predict_multimodal} & Sắp xếp 4 xác suất từ cao xuống thấp rồi đóng gói JSON \\
+6 & \m{setMultimodalResponse} & State đổi nên React vẽ \m{DiagnosticCard} và trang tự cuộn xuống \\
+7 & \m{runExplain}, \m{DiagnosticCard.tsx} & Vừa có kết quả mới là tự gọi API giải trình, gửi ghi chú và hai bệnh đứng đầu \\
+8 - 9 & \m{explain_clinical_case}, \m{agent_chat.py} & Lấy 3 đoạn phác đồ, chọn 4 câu đầu của ghi chú, tìm vị trí từng câu \\
+10 - 11 & \m{EvidenceViewer.tsx}, \m{GuidelineDrawer.tsx} & Tô sáng câu trong ghi chú, mở ngăn phác đồ khi bấm \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{hop}{Ví dụ thật với ca mẫu PT-0044 (nút ``Nạp Ca 1'')}
+\begin{itemize}
+\item \textbf{Đầu vào:} nữ 18 tuổi, SpO2 97.3, CRP 24.28, ghi chú 614 ký tự có cả tên và bệnh viện.
+\item \textbf{Dự đoán:} hen 55.4\%, COPD 43.4\%, suy tim 0.7\%, viêm phổi 0.6\%. Ba luồng đều ra hen: chỉ bảng số 49.8\%, chỉ ghi chú 52.7\%, cả hai 55.4\%.
+\item \textbf{Giải trình:} ba đoạn phác đồ của GINA, GOLD, ESC và bốn câu được định vị. Câu đầu tiên nằm ở ký tự 236 đến 323 của ghi chú đã khử định danh.
+\item \textbf{Baseline:} trên máy này trả lỗi 503 vì chưa xuất file mô hình baseline. Kết quả chính vẫn hiện bình thường.
+\end{itemize}
+\end{hop}
+
+\subsection{Các luồng còn lại}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm}Y@{}}\toprule
+\textbf{Khi nào} & \textbf{Chạy qua đâu} \\ \midrule
+Bật server & \m{lifespan} mở một luồng phụ: nạp checkpoint và BERT, nạp encoder, ghi 64 đoạn phác đồ vào Qdrant \\
+Mở trang chính & \m{page.tsx} gọi \m{/health} để bật đèn trạng thái. Chân trang gọi \m{/predict/status} để hiện thông tin checkpoint \\
+Chọn ``Bỏ Văn bản'' hoặc ``Bỏ Bảng số'' & Form thay ghi chú bằng một câu giữ chỗ, hoặc thay bảng số bằng một bộ số cố định, rồi gửi như bình thường \\
+Mở hộp thoại, trang số liệu & Gọi \m{/benchmarks/...} hoặc \m{/evaluation/...}. Backend chỉ đọc file kết quả có sẵn rồi trả về \\
+API báo lỗi & Hàm trong \m{api.ts} ném lỗi, form xoá kết quả cũ và hiện khung đỏ kèm mã lỗi \\
+Qdrant hỏng & Vẫn có phác đồ nhờ BM25, nhãn trên giao diện chuyển sang màu vàng \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{API nhận gì, trả gì}\label{sec:api}
+
+\begin{table}[H]\centering\small
+\caption{Các đường dẫn. Trừ \texttt{/health}, tất cả đều có \texttt{/api/v1} ở đầu.}
+\begin{tabularx}{\linewidth}{@{}L{5.1cm}YL{3.6cm}@{}}\toprule
+\textbf{Đường dẫn} & \textbf{Vào và ra} & \textbf{File} \\ \midrule
+GET \m{/health} & Trạng thái, phiên bản, giờ hiện tại & \m{main.py} \\
+GET \m{/predict/status} & Tên và mã SHA của checkpoint, nhiệt độ, seed & \m{inference.py} \\
+POST \m{/predict/multimodal} & 13 chỉ số và ghi chú. Trả 4 xác suất và 3 luồng & \m{inference.py} \\
+POST \m{/predict/baseline} & Như trên. Trả nhãn của 3 mô hình đơn & \m{inference.py} \\
+POST \m{/predict/mock} & Như trên. Trả số giả để làm giao diện & \m{inference.py} \\
+POST \m{/agent/explain} & Ghi chú, bệnh 1, bệnh 2. Trả bằng chứng và phác đồ & \m{agent_chat.py} \\
+GET \m{/benchmarks/baselines} & Bảng so sánh 3 baseline & \m{benchmarks.py} \\
+GET \m{/benchmarks/ablation} & Bảng so sánh 4 cấu hình dung hợp & \m{benchmarks.py} \\
+GET \m{/evaluation/benchmark} & Bảng ablation và các điểm của đường DCA & \m{evaluation_routes.py} \\
+GET \m{/evaluation/registry} & Toàn bộ \m{results/registry.json} & \m{evaluation_routes.py} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Mã lỗi.} 422 là người dùng gửi sai: chỉ số ngoài khoảng, huyết áp tâm thu không lớn hơn tâm trương, ghi chú dưới 10 ký tự (dự đoán) hoặc dưới 5 ký tự (giải trình). 503 là máy chủ thiếu đồ: không có checkpoint, chưa cài PyTorch, chưa xuất baseline. 404 là thiếu file registry. Nguyên tắc chung của nhóm là \textbf{thiếu mô hình thì báo lỗi, không trả số bịa}.
+
+\tep{Dữ liệu thật của ca PT-0044 (rút gọn)}
+\begin{khoima}[language=tsx]
+// Gửi: POST /api/v1/predict/multimodal
+{"patient_id": "PT-0044",
+ "tabular_features": {"age": 18, "spo2": 97.3, "crp": 24.28, "gender": "F", ...},
+ "clinical_notes": "CLINICAL ENCOUNTER NOTE ..."}
+
+// Nhận
+{"prediction_source": "checkpoint", "predicted_disease": "ASTHMA", "confidence": 0.554,
+ "temperature": 1.2117,
+ "top_k_predictions": [{"disease": "ASTHMA", "probability": 0.554, "percentage": 55.4}, ...],
+ "modality_streams": {"tabular_stream": {"predicted_disease": "ASTHMA", "confidence": 0.498}, ...}}
+
+// Nhận từ POST /api/v1/agent/explain
+{"retrieval_mode": "hybrid_rrf", "display_note": "... Patient [REDACTED_NAME] presents ...",
+ "grounded_spans": [{"start_char": 236, "end_char": 323, "text": "Patient [REDACTED_NAME] ...",
+                     "category": "supporting", "label": "Chứng cứ 1"}, ...],
+ "guideline_references": [{"chunk_id": "GINA_2024_DIFF_02",
+                           "section_locator": "Chapter 5, Trang 118-121", ...}, ...]}
+\end{khoima}
+
+\textbf{Hợp đồng dữ liệu.} Cùng một cấu trúc được khai báo ở hai nơi: class Pydantic trong \m{schemas.py} và interface TypeScript trong \m{frontend/src/lib/api.ts}. Hai bên không tự đồng bộ, nên thêm hay đổi tên một trường thì phải sửa cả hai file.
+
+% =====================================================================
+\cancho{9cm}
+\section{Backend: từng file và từng hàm}\label{sec:backend}
+
+\subsection{\texttt{main.py}: điểm khởi động}
+
+File này tạo đối tượng \m{app}, cho phép giao diện gọi sang (CORS), gắn các đường dẫn và nạp trước mô hình.
+
+%SRC src/api/main.py
+\begin{khoima}[language=Python]
+@asynccontextmanager
+async def lifespan(app: FastAPI):          # chạy một lần lúc bật server
+    if os.getenv("MCDSS_WARMUP", "1") != "0":
+        threading.Thread(target=_warm_up, name="mcdss-warmup", daemon=True).start()
+    yield                                  # từ đây server bắt đầu nhận yêu cầu
+
+app = FastAPI(title="Multimodal EHR CDSS API", ..., lifespan=lifespan)
+...                                        # lập danh sách origins
+app.add_middleware(CORSMiddleware, allow_origins=origins, ...)
+app.include_router(api_router, prefix="/api/v1")
+\end{khoima}
+
+\begin{itemize}
+\item \textbf{Nạp trước (warm-up).} \m{_warm_up} gọi \m{load_multimodal_artifacts()} rồi \m{get_retriever()}. Nếu bỏ bước này thì lần bấm đầu tiên phải chờ: trên máy này khoảng 2.5 giây cho dự đoán và 13 giây cho giải trình. Việc nạp chạy ở luồng phụ nên \m{/health} trả lời được ngay. Nạp lỗi chỉ ghi log, vì bản Docker nhẹ không có PyTorch vẫn phải chạy được các phần khác.
+\item \textbf{CORS.} Trình duyệt không cho trang ở cổng 3000 đọc dữ liệu từ cổng 8000 nếu server không đồng ý. Danh sách cho phép gồm localhost, các địa chỉ vercel.app và những gì khai báo thêm trong biến \m{CORS_ORIGINS}.
+\item \textbf{Gom đường dẫn.} \m{routes/__init__.py} gộp bốn router con thành một \m{api_router}, nên thêm nhóm API mới chỉ cần thêm một dòng ở đó.
+\end{itemize}
+
+\subsection{\texttt{schemas.py}: khuôn dữ liệu}
+
+Mỗi class là một khuôn. FastAPI đọc JSON gửi lên, đối chiếu với khuôn, sai thì trả 422 ngay mà không chạy vào hàm.
+
+%SRC src/api/schemas.py
+\begin{khoima}[language=Python]
+class TabularFeatures(BaseModel):
+    age: int = Field(..., ge=18, le=110, ...)             # ge: từ, le: đến
+    systolic_bp: float = Field(..., ge=60.0, le=240.0, ...)
+    gender: Literal["M", "F", "OTHER"] = Field(...)       # chỉ nhận một trong ba giá trị
+    ...
+    @model_validator(mode="after")                        # kiểm tra sau khi đủ các trường
+    def validate_blood_pressure(self) -> "TabularFeatures":
+        if self.systolic_bp <= self.diastolic_bp:
+            raise ValueError(...)
+        return self
+\end{khoima}
+
+Dấu ba chấm đứng đầu trong \m{Field(...)} là cú pháp của Pydantic, nghĩa là trường này bắt buộc phải có.
+
+\begin{table}[H]\centering\small
+\caption{13 chỉ số đầu vào và khoảng hợp lệ}
+\begin{tabularx}{\linewidth}{@{}llllL{3.7cm}Y@{}}\toprule
+\textbf{Trường} & \textbf{Khoảng} & \textbf{Trường} & \textbf{Khoảng} & \textbf{Trường} & \textbf{Giá trị} \\ \midrule
+\m{age} & 18 - 110 & \m{spo2} & 60 - 100 & \m{gender} & M, F, OTHER \\
+\m{systolic_bp} & 60 - 240 & \m{temperature} & 35 - 42 & \m{smoking_status} & NEVER, FORMER, \newline CURRENT \\
+\m{diastolic_bp} & 40 - 140 & \m{wbc_count} & 1 - 50 & \m{history_hypertension} & 0, 1 \\
+\m{heart_rate} & 30 - 220 & \m{crp} & 0 - 300 & \m{history_diabetes} & 0, 1 \\
+\m{respiratory_rate} & 8 - 50 & & & & \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{5.6cm}Y@{}}\toprule
+\textbf{Class khác nên nhớ} & \textbf{Dùng cho} \\ \midrule
+\m{PatientInferenceRequest} & Đầu vào dự đoán: mã bệnh nhân, bảng số, ghi chú \\
+\m{MultimodalMockResponse} & Kết quả dự đoán. Tên còn chữ Mock vì ban đầu làm cho API giả. Trường \m{prediction_source} cho biết số thật (\m{checkpoint}) hay giả (\m{mock}) \\
+\m{AgentExplainRequest}, \newline \m{AgentExplainResponse} & Đầu vào và đầu ra của phần giải trình \\
+\m{EvidenceSpan} & Một đoạn tô sáng: vị trí đầu, vị trí cuối, chữ, loại, nhãn \\
+\m{GuidelineReference} & Một đoạn phác đồ kèm nguồn, phiên bản, vị trí trong tài liệu gốc \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{\texttt{inference.py}: API dự đoán}
+
+%SRC src/api/routes/inference.py
+\begin{khoima}[language=Python]
+@router.post("/multimodal", response_model=MultimodalMockResponse)
+def predict_multimodal(request: PatientInferenceRequest) -> MultimodalMockResponse:
+    if not request.clinical_notes or len(request.clinical_notes.strip()) < 10:
+        raise HTTPException(status_code=422, detail=...)
+    clean_note = deidentifier.deidentify_text(request.clinical_notes)
+    try:
+        checkpoint, probabilities, stream_probabilities = predict_checkpoint_with_streams(
+            request.tabular_features.model_dump(), clean_note)
+    except (ImportError, FileNotFoundError, OSError) as exc:      # thiếu PyTorch hoặc file
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    classes = list(checkpoint["classes"])
+    ...                                                           # đóng gói 3 luồng
+    ordered = sorted(zip(classes, probabilities), key=lambda pair: pair[1], reverse=True)
+    top_k = [TopKPrediction(disease=disease, ...) for disease, probability in ordered]
+    ...
+    return MultimodalMockResponse(..., top_k_predictions=top_k, modality_streams=streams, ...)
+\end{khoima}
+
+Ba chỗ hay bị hỏi:
+\begin{itemize}
+\item \textbf{Vì sao dùng \m{def} chứ không phải \m{async def}?} Chạy BERT tốn CPU và không có chỗ nào để \m{await}. Với \m{def}, FastAPI đưa hàm sang luồng riêng nên các yêu cầu khác vẫn được phục vụ. Nếu để \m{async def}, cả server đứng chờ.
+\item \textbf{Vì sao \m{import} mô hình nằm trong hàm?} Đầu file có hai hàm vỏ, chỉ import \m{multimodal_service} khi được gọi. Nhờ vậy máy không cài PyTorch vẫn bật được API, chỉ riêng đường dẫn này trả 503.
+\item \textbf{Vì sao khử định danh trước?} Ghi chú gốc có tên, ngày, bệnh viện. Mô hình cũng được huấn luyện trên ghi chú đã khử định danh nên lúc chạy phải làm giống vậy.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{5.6cm}Y@{}}\toprule
+\textbf{Hàm khác trong file} & \textbf{Việc làm} \\ \midrule
+\m{predict_baseline} & Chạy ba mô hình đơn đã xuất file. Chưa có file thì trả 503. Có một nhánh tính điểm bằng luật, chỉ bật khi đặt biến môi trường riêng để thử giao diện \\
+\m{predict_multimodal_mock} & Trả số viết sẵn theo từng tình huống. Dùng ở giai đoạn đầu, khi TV1 chưa có checkpoint mà TV3 cần làm giao diện \\
+\m{inference_status}, \newline \m{_load_model_card_metadata} & Đọc checkpoint và manifest, trả mã SHA, ngày huấn luyện, nhiệt độ, seed cho chân trang \\
+\m{_determine_risk_level} & Chia mức cao (từ 70\%), vừa (từ 30\%), thấp. Chỉ để hiển thị, không phải ngưỡng lâm sàng \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Phần mô hình được gọi bên dưới (TV1)}
+
+TV3 không viết phần này nhưng cần hiểu để nối vào. File \m{multimodal_service.py} chỉ 130 dòng:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{5.9cm}Y@{}}\toprule
+\textbf{Hàm} & \textbf{Việc làm} \\ \midrule
+\m{load_multimodal_artifacts} & Đọc checkpoint, dựng lại \m{AblationModel}, nạp trọng số, nạp BERT từ bộ nhớ đệm trên máy. Có \m{@lru_cache(maxsize=1)} nên chỉ nạp một lần \\
+\m{_encode_tabular} & Số thì trừ trung bình, chia độ lệch chuẩn của tập train (hai giá trị này lưu sẵn trong checkpoint). Phân loại thì đổi thành số thứ tự từ 1, còn 0 là thiếu \\
+\m{_encode_text} & Cắt ghi chú thành tối đa 512 token rồi đưa qua BERT, ra 512 vector 768 chiều \\
+\m{_forward} & Chạy mô hình dung hợp, chia nhiệt độ, trả bốn xác suất \\
+\m{_neutral_tabular}, \newline \m{_placeholder_text_encoding} & Tạo bảng số trung tính và câu giữ chỗ, dùng để che một phương thức \\
+\m{predict_checkpoint_with_streams} & Gọi các hàm trên. BERT chạy một lần cho mỗi ghi chú, phần dung hợp chạy ba lần \\
+\bottomrule\end{tabularx}
+\end{table}
+
+%SRC src/api/multimodal_service.py
+\begin{khoima}[language=Python]
+fused = _forward(numerical, categorical, hidden, mask)                  # đủ hai nguồn
+placeholder_hidden, placeholder_mask = _placeholder_text_encoding()
+neutral_num, neutral_cat = _neutral_tabular(preprocessing)
+streams = {
+    "tabular": _forward(numerical, categorical, placeholder_hidden, placeholder_mask),
+    "text": _forward(neutral_num, neutral_cat, hidden, mask),
+}
+\end{khoima}
+
+Ba luồng trên giao diện đều từ \textbf{cùng một checkpoint}, chỉ khác là che bớt một nguồn. Chúng không phải ba mô hình riêng, nên đừng gọi luồng bảng số là ``kết quả CatBoost''.
+
+File \m{baseline_service.py} làm việc tương tự cho ba mô hình đơn (CatBoost, FT-Transformer, Bio\_ClinicalBERT tinh chỉnh). Nó cần thư mục \m{data/checkpoints/baselines/}, tạo bằng script \m{export_baseline_artifacts.py}. Thư mục này chưa có trên máy nên hiện trả 503.
+
+\subsection{\texttt{benchmarks.py} và \texttt{evaluation\_routes.py}: đọc file kết quả}
+
+Hai file này không tính lại mô hình, chỉ đọc file đã có rồi trả cho giao diện:
+\begin{itemize}
+\item \m{/benchmarks/baselines} đọc kết quả một lần chạy ngày 28/10. \m{/benchmarks/ablation} đọc \m{ablation_results.json}, mỗi cấu hình lấy một seed đại diện.
+\item \m{/evaluation/benchmark} gộp bảng ablation, dòng CatBoost lấy từ registry và các điểm DCA tính từ \m{data/holdout_predictions.npz}. Phần PROBAST luôn ghi ``Not independently assessed'' vì nhóm chưa nhờ ai đánh giá độc lập.
+\item \m{/evaluation/registry} trả nguyên \m{results/registry.json}, file do script của TV1 tạo từ dự đoán đã lưu, số là trung bình nhiều seed.
+\end{itemize}
+
+% =====================================================================
+\section{Phần giải trình: truy xuất phác đồ và định vị bằng chứng}\label{sec:rag}
+
+\subsection{Ý tưởng}
+
+Mô hình chỉ cho ra bốn con số. Người đọc cần thêm hai thứ: phác đồ nói gì về hai bệnh đang phân vân, và câu nào trong ghi chú đáng để xem lại. API \m{/agent/explain} làm đúng hai việc đó, độc lập với nhau:
+
+\begin{enumerate}
+\item \textbf{Truy xuất:} tìm 3 đoạn phác đồ liên quan nhất trong kho 64 đoạn.
+\item \textbf{Định vị:} lấy vài câu trong ghi chú, tìm lại chính xác chúng nằm từ ký tự nào đến ký tự nào.
+\end{enumerate}
+
+\begin{luuy}{Không có mô hình ngôn ngữ lớn ở đây}
+Đoạn ``biện luận'' là câu mẫu cố định, chỉ thay tên hai bệnh và số đoạn khớp. API trả \m{reasoning_mode = deterministic_template} để nói rõ điều này. Vì vậy nên gọi là ``truy xuất và đối chiếu bằng chứng'', đừng nói hệ thống ``tự lập luận''.
+\end{luuy}
+
+\subsection{Kho phác đồ và bước nạp vào Qdrant}
+
+Kho có 64 đoạn diễn giải ngắn, mỗi nguồn 16 đoạn: GINA (hen), GOLD (COPD), ESC (suy tim), Bộ Y tế (viêm phổi). Chúng nằm trong \m{data/guidelines/}: bốn file theo từng nguồn của TV2 (14 đoạn) và \m{extended_clinical_guidelines_v2.json} của TV3 (50 đoạn). Một đoạn trông như sau:
+
+\begin{khoima}[language=tsx]
+{"chunk_id": "GINA_2024_DIFF_02", "source_id": "GINA_2024", "version": "2024",
+ "target_disease": "ASTHMA", "page_or_section": "Chapter 5, Trang 118-121",
+ "section_title": "Chẩn đoán phân biệt Hen phế quản và COPD (Chồng lấp Hen - COPD)",
+ "clinical_category": "DIFFERENTIAL", "evidence_level": "Evidence B",
+ "text_content": "Phân biệt Hen và COPD: Khởi phát trước 20 tuổi gợi ý nhiều đến Hen ..."}
+\end{khoima}
+
+Class \m{ClinicalKnowledgeIngestor} trong \m{knowledge_ingest.py} nạp kho này theo bốn bước:
+\begin{enumerate}
+\item \m{load_guidelines_from_dir}: đọc các file JSON thành danh sách \m{ClinicalChunk}.
+\item \m{initialize_collection}: xoá bảng cũ nếu có, tạo bảng \m{clinical_guidelines} với vector 768 chiều, đo độ gần bằng cosine.
+\item \m{generate_embeddings}: đổi \m{text_content} của từng đoạn thành vector.
+\item \m{ingest}: ghi 64 điểm vào Qdrant, mỗi điểm gồm số thứ tự, vector và toàn bộ thông tin của đoạn.
+\end{enumerate}
+
+%SRC src/agent/knowledge_ingest.py
+\begin{khoima}[language=Python]
+self.client.create_collection(
+    collection_name=self.collection_name,
+    vectors_config=qmodels.VectorParams(size=self.vector_dim, distance=qmodels.Distance.COSINE))
+...
+for idx, (chunk, vector) in enumerate(zip(chunks, vectors)):
+    payload = chunk.to_payload()                     # nội dung, nguồn, phiên bản, vị trí...
+    points.append(qmodels.PointStruct(id=idx + 1, vector=vector, payload=payload))
+...
+self.client.upsert(collection_name=self.collection_name, points=points)
+\end{khoima}
+
+Mỗi lần bật API thì kho được nạp lại từ đầu. Chỉ có 64 đoạn nên việc này nhanh, và đảm bảo vector trong kho với vector của câu hỏi luôn do cùng một mô hình tạo ra.
+
+\subsection{Hai cách tìm: theo từ và theo nghĩa}\label{sec:bm25}
+
+\textbf{BM25 (theo từ).} Đoạn nào chứa nhiều từ của câu hỏi thì điểm cao. Từ càng hiếm trong kho thì càng đáng giá, còn đoạn quá dài thì bị trừ bớt:
+\[
+\text{điểm}(d) = \sum_{t \in q} \text{idf}(t)\cdot\frac{2.2\, f}{f + 1.2\,(0.25 + 0.75\,\ell_d/\bar{\ell})},
+\qquad \text{idf}(t) = \ln\!\Big(1 + \frac{N - n_t + 0.5}{n_t + 0.5}\Big)
+\]
+Trong đó $f$ là số lần từ $t$ xuất hiện trong đoạn $d$, $\ell_d$ là độ dài đoạn, $\bar{\ell}$ là độ dài trung bình, $N$ là số đoạn, $n_t$ là số đoạn có từ $t$. Hàm \m{_bm25_rank} viết thẳng công thức này bằng Python, không dùng thư viện. Phần chữ đem so gồm nội dung, tiêu đề và từ khoá.
+
+\textbf{Vector (theo nghĩa).} Câu hỏi được đổi thành vector bằng cùng mô hình \m{all-mpnet-base-v2} rồi nhờ Qdrant tìm các vector gần nhất. Cách này bắt được câu cùng ý nhưng khác từ.
+
+%SRC src/agent/retriever.py
+\begin{khoima}[language=Python]
+# trong _load_dense_encoder
+encoder = SentenceTransformer(model_name, local_files_only=True)      # không tải từ mạng
+def embed(text: str) -> List[float]:
+    return encoder.encode(text, normalize_embeddings=True, show_progress_bar=False).tolist()
+
+# trong retrieve
+response = self.qdrant_client.query_points(
+    collection_name=self.collection_name, query=self.embedding_fn(query),
+    limit=max(top_k * 4, 10), with_payload=True)
+\end{khoima}
+
+Nếu máy không có sẵn mô hình đó, \m{_load_dense_encoder} chuyển sang \m{_hashed_dense_fallback}: băm từng từ thành một vị trí trong 768 ô. Vector kiểu này \textbf{không hiểu nghĩa}, chỉ giúp hệ thống không bị sập. API luôn báo đang dùng loại nào qua trường \m{embedding_mode}.
+
+\subsection{Gộp hai bảng xếp hạng bằng RRF}
+
+Điểm BM25 và điểm cosine khác thang đo nên không cộng thẳng được. RRF bỏ qua điểm, chỉ nhìn thứ hạng: mỗi bảng cho đoạn đứng hạng $r$ một lượng $1/(60+r)$, rồi cộng lại.
+
+%SRC src/agent/retriever.py
+\begin{khoima}[language=Python]
+merged = {}
+for ranking in (sparse, dense):
+    for rank, item in enumerate(ranking):          # rank đếm từ 0
+        key = item["chunk_id"]
+        merged.setdefault(key, {**item, "fusion_score": 0.0})
+        merged[key]["fusion_score"] += 1 / (60 + rank + 1)
+        ...
+results = sorted(merged.values(), key=lambda item: item["fusion_score"], reverse=True)
+return results[:top_k]
+\end{khoima}
+
+\begin{table}[H]\centering\small
+\caption{Kết quả thật khi hỏi về hen và COPD (ca PT-0044)}
+\begin{tabular}{@{}lcccl@{}}\toprule
+\textbf{Đoạn} & \textbf{Hạng BM25} & \textbf{Hạng vector} & \textbf{Điểm RRF} & \textbf{Kết quả} \\ \midrule
+\m{GINA_2024_DIFF_02} & 7 & 5 & $1/67 + 1/65 = 0.0303$ & Lấy, hạng 1 \\
+\m{GOLD_2024_AECOPD_ANTHONISEN_09} & 2 & 11 & $1/62 + 1/71 = 0.0302$ & Lấy, hạng 2 \\
+\m{ESC_2023_DIFF_COPD_07} & 9 & 4 & $1/69 + 1/64 = 0.0301$ & Lấy, hạng 3 \\
+\m{GOLD_2024_DIAG_01} & 1 & ngoài top 12 & $1/61 = 0.0164$ & Bị loại \\
+\bottomrule\end{tabular}
+\end{table}
+
+Đoạn đứng đầu BM25 vẫn bị loại vì nhánh vector không thấy nó. RRF ưu tiên đoạn được \textbf{cả hai cách} đồng ý, dù không cách nào cho đứng nhất.
+
+\subsection{Hàm \texttt{retrieve} và các chế độ dự phòng}
+
+\m{retrieve(query, disease_filter, top_k)} chạy lần lượt: lọc theo bệnh nếu có yêu cầu, xếp hạng BM25, hỏi Qdrant lấy khoảng 12 đoạn, bỏ đoạn thiếu thông tin nguồn, gộp RRF, trả \m{top_k} đoạn. Mỗi lần chạy nó ghi lại chế độ đã dùng:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm}Y@{}}\toprule
+\textbf{Giá trị} \m{retrieval_mode} & \textbf{Khi nào} \\ \midrule
+\m{hybrid_rrf} & Bình thường, có cả BM25 lẫn Qdrant \\
+\m{bm25_fallback_on_error} & Hỏi Qdrant bị lỗi, chỉ còn BM25. Nếu đặt \m{strict_qdrant=True} thì báo lỗi luôn, dùng khi đo đạc \\
+\m{bm25_only} & Không nối Qdrant, hoặc Qdrant không trả về đoạn nào \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Giao diện hiện nhãn xanh cho chế độ đầu và nhãn vàng cho hai chế độ sau, nên người dùng biết khi hệ thống đang chạy dự phòng. Hàm \m{build_default_retriever} lo việc dựng tất cả: đọc \m{rag_config.yaml}, nạp encoder, mở Qdrant theo \m{QDRANT_URL} hoặc trong bộ nhớ, nạp kho, trả về đối tượng dùng chung. \m{get_retriever} trong \m{agent_chat.py} bọc nó bằng khoá và \m{lru_cache} để hai yêu cầu đến cùng lúc không dựng hai lần.
+
+\subsection{\texttt{EvidenceGrounder}: định vị câu trong ghi chú}
+
+Đầu vào là ghi chú đã khử định danh và danh sách câu. Đầu ra là vị trí bắt đầu, vị trí kết thúc của từng câu. Hàm \m{ground_single_claim} thử ba mức, được mức nào thì dừng ở đó:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{5.7cm}YL{2.1cm}@{}}\toprule
+\textbf{Mức} & \textbf{Cách tìm} & \textbf{Độ tin cậy} \\ \midrule
+\m{_find_exact_matches} & Giống từng ký tự, dùng \m{note.find} & 1.00 \\
+\m{_find_case_insensitive_matches} & Bỏ qua chữ hoa, chữ thường & 0.95 \\
+\m{_find_normalized_matches} & Bỏ qua thêm khác biệt dấu cách, xuống dòng & 0.90 \\
+Không thấy & Trả \m{None}, câu bị tính là bị loại & \\
+\bottomrule\end{tabularx}
+\end{table}
+
+%SRC src/agent/evidence_grounder.py
+\begin{khoima}[language=Python]
+tokens = [re.escape(tok) for tok in claim.split()]       # mức 3: nối các từ bằng \s+
+...
+regex_pattern = r"\s+".join(tokens)
+...
+    for match in re.finditer(regex_pattern, note, re.IGNORECASE):
+        s, e = match.start(), match.end()
+        text_in_note = note[s:e]                         # luôn cắt chữ từ ghi chú gốc
+\end{khoima}
+
+\textbf{Điều phải luôn đúng:} \m{note[start:end]} bằng đúng \m{text}. Chữ hiển thị được cắt từ ghi chú chứ không lấy từ câu đưa vào, nên hệ thống không thể tô sáng một câu không có thật. 
+
+Sau đó \m{resolve_overlapping_spans} sắp xếp theo vị trí rồi bỏ đoạn đè lên nhau, vì HTML không lồng chéo hai vùng tô sáng được:
+
+%SRC src/agent/evidence_grounder.py
+\begin{khoima}[language=Python]
+for current in sorted_spans:
+    ...
+    last = resolved[-1]
+    if current["start"] < last["end"]:               # đè lên đoạn trước
+        if current.get("confidence", 0.0) > last.get("confidence", 0.0):
+            resolved[-1] = current                   # giữ đoạn tin cậy hơn
+        continue
+    else:
+        resolved.append(current)
+\end{khoima}
+
+Còn một mức so gần đúng (giống từ 88\%) nhưng chỉ ghi vào nhật ký, không bao giờ được tô sáng.
+
+\subsection{Hàm \texttt{explain\_clinical\_case} ghép tất cả lại}
+
+\begin{enumerate}
+\item Khử định danh ghi chú. Từ đây mọi vị trí ký tự đều tính trên bản sạch này.
+\item Chọn hai bệnh cần so: theo xác suất gửi kèm, không có thì theo tên bệnh, cuối cùng dò từ khoá.
+\item Tạo câu truy vấn và lấy 3 đoạn phác đồ.
+\item Tách ghi chú thành câu, bỏ dòng hành chính, giữ 4 câu đầu.
+\item Gọi \m{ground_evidence_claims} để lấy vị trí và số câu bị loại.
+\item Dò cờ đỏ, thêm xét nghiệm gợi ý, ghép câu biện luận mẫu, trả JSON.
+\end{enumerate}
+
+%SRC src/api/routes/agent_chat.py
+\begin{khoima}[language=Python]
+guideline_query = f"tiêu chuẩn chẩn đoán phân biệt {top1} và {top2} triệu chứng khó thở ho đờm"
+retriever = get_retriever()
+retrieved_raw = retriever.retrieve(query=guideline_query, top_k=3)
+...
+candidate_sentences = [
+    s.strip()                         # tách theo xuống dòng hoặc dấu chấm, chừa số như 97.3
+    for s in re.split(r"(?:\r?\n|(?<!\d)\.(?!\d))", clean_notes)
+    if not _is_admin_boilerplate(s)   # bỏ dòng ngắn, dòng kẻ, tiêu đề, dòng có tên và mã
+]
+...
+for idx, sentence in enumerate(candidate_sentences[:4]):
+    cat = "supporting" if idx % 2 == 0 else "counter"
+\end{khoima}
+
+\begin{table}[H]\centering\small
+\caption{Phần nào thật sự tính theo ca bệnh, phần nào là luật cố định}
+\begin{tabularx}{\linewidth}{@{}L{4.3cm}Y@{}}\toprule
+\textbf{Phần} & \textbf{Thực chất} \\ \midrule
+Phác đồ & Tìm thật trong kho, nhưng câu truy vấn chỉ có tên hai bệnh, không dùng ghi chú \\
+Vị trí câu & Tính thật trên ghi chú \\
+Chọn câu nào & Lấy 4 câu đầu sau khi lọc, không xét câu nào quan trọng hơn \\
+Nhãn ủng hộ, phân biệt & Xen kẽ theo thứ tự câu 1, 2, 3, 4, không xét nghĩa \\
+Xét nghiệm gợi ý & Danh sách 3 mục giống nhau cho mọi ca \\
+Cờ đỏ & Dò vài cụm từ như ``tím tái'', ``tụt huyết áp'' trong ghi chú, không đọc bảng số \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Hai file có trong thư mục nhưng API không dùng}
+
+\m{diagnostic_graph.py} (TV3) là bản thử luồng 4 bước: tiếp nhận, truy xuất, suy luận, định vị. \m{diagnostic_agent.py} (TV2) là bản thử suy luận phân biệt. Cả hai có câu trả lời viết sẵn cho demo và không được \m{/agent/explain} gọi tới. Khi trình bày hãy chỉ vào \m{agent_chat.py}, vì đó mới là phần đang chạy.
+
+\subsection{Bảng tra nhanh các hàm}
+
+{\small
+\begin{longtable}{@{}L{6.3cm}L{10.2cm}@{}}\toprule
+\textbf{Hàm} & \textbf{Việc làm} \\ \midrule\endhead
+\bottomrule\endfoot
+\multicolumn{2}{@{}l}{\textit{File} \m{retriever.py}} \\
+\m{load_extended_guideline_corpus} & Đọc 64 đoạn từ JSON, đổi về cùng một bộ tên khoá \\
+\m{STANDARD_GUIDELINE_CORPUS} & 6 đoạn viết sẵn, chỉ dùng khi không đọc được thư mục phác đồ \\
+\m{_tokenize}, \m{_bm25_rank} & Tách từ và xếp hạng BM25 \\
+\m{_hashed_dense_fallback} & Tạo vector băm khi không có encoder \\
+\m{_with_provenance} & Điền đủ nguồn, phiên bản, vị trí cho một đoạn \\
+\m{retrieve} & Hàm chính: BM25, Qdrant, gộp RRF, ghi lại chế độ \\
+\m{_load_rag_config}, \m{_load_dense_encoder} & Đọc cấu hình, nạp encoder \\
+\m{build_default_retriever} & Dựng encoder, Qdrant, nạp kho rồi trả về bộ truy xuất \\ \addlinespace
+\multicolumn{2}{@{}l}{\textit{File} \m{evidence_grounder.py}} \\
+\m{ground_evidence_claims} & Nhận danh sách câu, trả các đoạn đã định vị và số câu bị loại \\
+\m{ground_single_claim} & Thử ba mức cho một câu \\
+\m{ground_claims_detailed} & Tạo nhật ký cho từng câu, trả trong trường \m{claim_audits} \\
+\m{_find_fuzzy_candidate} & So gần đúng bằng cửa sổ trượt, chỉ dùng cho nhật ký \\
+\m{resolve_overlapping_spans} & Bỏ các đoạn đè nhau \\ \addlinespace
+\multicolumn{2}{@{}l}{\textit{File} \m{agent_chat.py}} \\
+\m{get_retriever} & Trả bộ truy xuất dùng chung, chỉ dựng một lần \\
+\m{explain_clinical_case} & Ghép mọi thứ thành câu trả lời của \m{/agent/explain} \\
+\end{longtable}}
+
+% =====================================================================
+\cancho{9.5cm}
+\section{Frontend: từng trang và component}\label{sec:fe}
+
+\subsection{Vài khái niệm React cần biết trước}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.8cm}YL{5.2cm}@{}}\toprule
+\textbf{Khái niệm} & \textbf{Hiểu đơn giản} & \textbf{Ví dụ trong dự án} \\ \midrule
+Component & Một hàm trả về một mảnh giao diện, ghép nhiều mảnh thành trang & \m{DiagnosticCard}, \m{EvidenceViewer} \\
+Props & Dữ liệu cha truyền xuống con, con chỉ đọc & \m{result}, \m{clinicalNotes} \\
+State, \m{useState} & Dữ liệu component tự nhớ. Đổi state thì React vẽ lại & \m{tabular}, \m{loading} \\
+Effect, \m{useEffect} & Đoạn mã chạy sau khi vẽ, mỗi khi thứ nó theo dõi thay đổi & Có \m{result} mới thì gọi API giải trình \\
+Ref, \m{useRef} & Ô nhớ đổi giá trị mà không làm vẽ lại & \m{notesRef}, \m{requestIdRef} \\
+\m{"use client"} & Báo rằng file chạy trên trình duyệt, cần có khi dùng state hoặc effect & Mọi trang và component trừ \m{layout.tsx} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Cây component}
+
+\begin{khoima}[style=cay]
+layout.tsx                        khung HTML, phông chữ, chế độ sáng tối
+├─ page.tsx                       trang chính "/"
+│  ├─ ResearchDisclaimerBanner    dải cảnh báo trên cùng
+│  ├─ PatientDataForm             form nhập, giữ gần hết state của luồng chính
+│  │  ├─ DiagnosticCard           thẻ kết quả, tự gọi API giải trình
+│  │  │  ├─ EvidenceViewer        ghi chú có tô sáng
+│  │  │  └─ GuidelineDrawer       ngăn phác đồ mở ở cạnh phải
+│  │  └─ PatientBaselinesDialog   đối chứng 3 baseline của ca đang xem
+│  ├─ ModelCardFooter             tên và mã SHA của checkpoint
+│  ├─ BaselinesDialog             bảng số liệu 3 baseline
+│  └─ AblationDialog              bảng so sánh các cấu hình dung hợp
+├─ baselines/page.tsx             trang "/baselines"
+└─ evaluation/page.tsx            trang "/evaluation", bên trong có DCACurveChart
+\end{khoima}
+
+\subsection{\texttt{lib/api.ts}: nơi duy nhất gọi backend}
+
+Component không gọi \m{fetch} trực tiếp mà gọi hàm trong file này. File gồm các interface chép theo khuôn bên \m{schemas.py} và mỗi đường dẫn một hàm, viết cùng một kiểu:
+
+%SRC frontend/src/lib/api.ts
+\begin{khoima}[language=tsx]
+export async function predictMultimodal(
+  payload: PatientInferenceRequest
+): Promise<MultimodalMockResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/predict/multimodal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {                        // fetch không tự báo lỗi khi gặp 422, 503
+    const detail = await response.text();
+    throw new Error(`Multimodal inference unavailable (${response.status}): ${detail}`);
+  }
+  return response.json();
+}
+\end{khoima}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{7.0cm}L{3.6cm}Y@{}}\toprule
+\textbf{Hàm} & \textbf{Đường dẫn} & \textbf{Ai gọi} \\ \midrule
+\m{getHealth} & \m{/health} & \m{page.tsx} \\
+\m{getInferenceStatus} & \m{/predict/status} & \m{ModelCardFooter} \\
+\m{predictMultimodal}, \m{predictBaselines} & \m{/predict/...} & \m{PatientDataForm} \\
+\m{explainClinicalCase} & \m{/agent/explain} & \m{DiagnosticCard} \\
+\m{getBaselineBenchmarks}, \newline \m{getAblationBenchmarks} & \m{/benchmarks/...} & Hộp thoại, hai trang số liệu \\
+\m{getClinicalEvaluationBenchmark}, \newline \m{getResultsRegistry} & \m{/evaluation/...} & \m{evaluation/page.tsx} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Hai hàm lấy số liệu baseline và ablation có tham số \m{allowFallback}. Để \m{true} thì khi API hỏng sẽ hiện bộ số cũ viết sẵn trong file, để \m{false} thì báo lỗi. Hộp thoại dùng \m{false}, đây là cách nên dùng.
+
+\subsection{\texttt{layout.tsx} và \texttt{page.tsx}}
+
+\m{layout.tsx} có một đoạn script nhỏ đọc chế độ sáng tối trong \m{localStorage} và gắn class \m{dark} \textbf{trước khi} trang được vẽ, nhờ vậy trang không bị nháy trắng. Tailwind đặt \m{darkMode: "class"} nên mọi class bắt đầu bằng \m{dark:} chỉ có tác dụng khi thẻ \m{html} mang class này. Màu nền và màu chữ của hai chế độ khai báo trong \m{globals.css}.
+
+\m{page.tsx} lo phần khung: gọi \m{getHealth} khi mở trang để bật đèn Online hay Offline, đổi chế độ sáng tối, và nhớ đang mở hộp thoại nào qua state \m{openDialog}. Toàn bộ luồng nhập liệu giao cho \m{PatientDataForm}.
+
+Ngoài \m{frontend/src/} còn có \m{package.json} (thư viện, lệnh chạy) và ba file cấu hình \m{tailwind.config.ts}, \m{tsconfig.json}, \m{next.config.mjs}, chỉ sửa thêm vài dòng so với bản sinh sẵn.
+
+\subsection{\texttt{PatientDataForm}: nhập liệu và gọi dự đoán}
+
+Đây là component giữ dữ liệu của cả luồng chính. Nó có các state sau:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{8.6cm}Y@{}}\toprule
+\textbf{State} & \textbf{Giữ gì} \\ \midrule
+\m{tabular}, \m{clinicalNotes}, \m{patientId} & Dữ liệu người dùng nhập hoặc nạp từ ca mẫu \\
+\m{modalityMode} & \m{full}, \m{drop_text} hoặc \m{drop_tabular} \\
+\m{loading}, \m{error} & Đang chạy hay không, lỗi cần hiện \\
+\m{multimodalResponse}, \m{predictionResponse}, \newline \m{baselineError} & Kết quả chính, kết quả baseline, lỗi baseline \\
+\m{showBaselines} & Hộp thoại đối chứng đang mở hay đóng \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Chín ô số không viết lặp chín lần. Hằng \m{NUMERICAL_FIELDS} mô tả từng ô (tên trường, nhãn, đơn vị, khoảng cho phép, khoảng bình thường), rồi dùng \m{map} để vẽ. Muốn thêm một chỉ số thì thêm một mục ở đây và khai báo trường đó trong \m{api.ts}, \m{schemas.py}. Riêng mô hình phải huấn luyện lại.
+
+%SRC frontend/src/components/PatientDataForm.tsx
+\begin{khoima}[language=tsx]
+const handleNumericalChange = (key: keyof TabularFeatures, value: string) => {
+  const num = parseFloat(value);
+  setTabular((prev) => ({ ...prev, [key]: isNaN(num) ? 0 : num }));
+};
+\end{khoima}
+
+Một hàm này dùng cho cả chín ô. Nó chép object cũ rồi đổi đúng một trường, vì React chỉ vẽ lại khi nhận được object mới.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0,draw=vien] (anh) at (0,0) {\includegraphics[width=0.9\linewidth]{ui_form.png}};
+\begin{scope}[x={(anh.south east)},y={(anh.north west)},so/.style={circle,fill=viencb,text=white,font=\scriptsize\bfseries,inner sep=0.6pt,minimum size=4mm}]
+\node[so] at (0.158,0.977) {1};
+\node[so] at (0.566,0.908) {2};
+\node[so] at (0.512,0.790) {3};
+\node[so] at (0.075,0.650) {4};
+\node[so] at (0.075,0.470) {5};
+\node[so] at (0.075,0.220) {6};
+\node[so] at (0.075,0.068) {7};
+\node[so] at (0.930,0.068) {8};
+\end{scope}
+\end{tikzpicture}
+\caption{Màn hình nhập liệu sau khi bấm ``Nạp Ca 1''. \so{1} Dải cảnh báo. \so{2} Mở hộp thoại số liệu, đèn trạng thái backend, đổi sáng tối. \so{3} Nạp ca mẫu, đặt lại. \so{4} Chín ô số, ô ngoài khoảng bình thường có viền vàng. \so{5} Bốn ô chọn. \so{6} Ghi chú. \so{7} Che bớt một nguồn dữ liệu. \so{8} Nút gửi.}
+\end{figure}
+
+Khi bấm nút gửi, form chạy \m{handleSubmit}:
+
+%SRC frontend/src/components/PatientDataForm.tsx
+\begin{khoima}[language=tsx]
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();                          // chặn trình duyệt tải lại trang
+  setLoading(true);
+  ...                                          // kiểm tra huyết áp, chọn dữ liệu cần che
+    const [baselineRes, multiRes] = await Promise.allSettled([
+      predictBaselines(payload),
+      predictMultimodal(payload),
+    ]);
+    ...
+    if (multiRes.status === "fulfilled") {
+      setMultimodalResponse(multiRes.value);
+    } else {
+      setMultimodalResponse(null);             // xoá kết quả của ca trước
+      setError(...);
+    }
+  ...
+};
+\end{khoima}
+
+\begin{itemize}
+\item \textbf{Vì sao \m{allSettled}?} \m{Promise.all} chỉ cần một lời gọi hỏng là hỏng cả hai. Ở đây baseline thường trả 503 nhưng kết quả chính vẫn phải hiện.
+\item \textbf{Vì sao xoá kết quả cũ khi lỗi?} Nếu giữ lại, người dùng có thể đọc nhầm kết quả của bệnh nhân trước cho bệnh nhân này.
+\item \textbf{Vì sao form có \m{noValidate}?} Để tắt phần kiểm tra của trình duyệt. Khoảng giá trị do backend kiểm tra ở một chỗ, giao diện chỉ hiện lại lỗi.
+\item Khi có kết quả mới, một \m{useEffect} gọi \m{scrollIntoView} để cuộn xuống thẻ kết quả.
+\end{itemize}
+
+\subsection{\texttt{DiagnosticCard}: hiện kết quả và gọi giải trình}
+
+\begin{figure}[H]
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0,draw=vien] (anh) at (0,0) {\includegraphics[width=0.95\linewidth]{ui_card_tren.png}};
+\begin{scope}[x={(anh.south east)},y={(anh.north west)},so/.style={circle,fill=viencb,text=white,font=\scriptsize\bfseries,inner sep=0.6pt,minimum size=4mm}]
+\node[so] at (0.006,0.889) {1};
+\node[so] at (0.006,0.806) {2};
+\node[so] at (0.006,0.461) {3};
+\node[so] at (0.006,0.276) {4};
+\node[so] at (0.028,0.205) {5};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0,draw=vien] (anh) at (0,0) {\includegraphics[width=0.95\linewidth]{ui_card_duoi.png}};
+\begin{scope}[x={(anh.south east)},y={(anh.north west)},so/.style={circle,fill=viencb,text=white,font=\scriptsize\bfseries,inner sep=0.6pt,minimum size=4mm}]
+\node[so] at (0.006,0.875) {6};
+\node[so] at (0.006,0.435) {7};
+\node[so] at (0.800,0.040) {8};
+\end{scope}
+\end{tikzpicture}
+
+\footnotesize\RaggedRight\vspace{0.4em}
+Bên trái là phần do \m{DiagnosticCard} vẽ. Bên phải là \m{EvidenceViewer} (số 6 và 7), riêng nút số 8 nằm trong \m{PatientDataForm}. Tên, ngày, bệnh viện trong ghi chú đã được thay bằng nhãn.
+\end{minipage}
+\caption{Thẻ kết quả của ca PT-0044. \so{1} Bệnh đứng đầu. \so{2} Bốn bệnh xếp từ cao xuống thấp. \so{3} Ba luồng. \so{4} Phần giải trình, nút bên phải để ẩn, hiện hoặc gọi lại. \so{5} Nhãn chế độ, câu biện luận, nút xem phác đồ. \so{6} Ghi chú có tô sáng. \so{7} Danh sách câu kèm vị trí. \so{8} Đối chứng 3 baseline.}
+\end{figure}
+
+Phần hiển thị chỉ là đọc \m{result} rồi vẽ. Bệnh đứng đầu dưới 55\% thì có thêm cảnh báo mô hình không chắc chắn. Phần đáng chú ý nhất là hàm \m{runExplain}:
+
+%SRC frontend/src/components/DiagnosticCard.tsx
+\begin{khoima}[language=tsx]
+const notesRef = useRef(clinicalNotes);
+notesRef.current = clinicalNotes;                  // luôn giữ ghi chú mới nhất
+const requestIdRef = useRef(0);
+
+const runExplain = useCallback(async () => {
+    const notes = notesRef.current;
+    const requestId = ++requestIdRef.current;      // số thứ tự của lần gọi này
+    setExplainData(null);
+    ...
+        const data = await explainClinicalCase({ ... });
+        if (requestId !== requestIdRef.current) return;   // đã có lần gọi mới hơn, bỏ
+        setExplainData(data);
+    ...
+}, [result]);                                      // chỉ đổi khi có kết quả dự đoán mới
+
+useEffect(() => {
+    runExplain();
+}, [runExplain]);
+\end{khoima}
+
+Có hai lỗi mà đoạn này tránh được:
+\begin{itemize}
+\item \textbf{Kết quả về sai thứ tự.} Chạy ca 1 rồi chạy ngay ca 2, nếu câu trả lời của ca 1 về sau thì nó sẽ đè lên ca 2. So \m{requestId} giúp bỏ câu trả lời cũ.
+\item \textbf{Gọi API theo từng phím gõ.} Nếu để \m{clinicalNotes} trong danh sách theo dõi thì mỗi lần gõ một chữ lại gọi API. Dùng ref nên chỉ đọc ghi chú tại lúc có kết quả mới.
+\end{itemize}
+
+\subsection{\texttt{EvidenceViewer}: tô sáng ghi chú}
+
+Đầu vào là ghi chú sạch và danh sách đoạn \m{[start, end]}. Component lọc đoạn nào có chữ không khớp với ghi chú, sắp xếp theo vị trí, bỏ đoạn đè nhau, rồi cắt ghi chú thành các mẩu xen kẽ:
+
+%SRC frontend/src/components/EvidenceViewer.tsx
+\begin{khoima}[language=tsx]
+let cursor = 0;
+validSpans.forEach((span, index) => {
+  if (span.start_char > cursor) {                    // phần chữ thường trước đoạn này
+    segments.push({ type: "text", content: rawNotes.slice(cursor, span.start_char) });
+  }
+  segments.push({ type: "span", span, index });     // phần cần tô sáng
+  cursor = span.end_char;
+});
+if (cursor < rawNotes.length) {                      // phần chữ còn lại ở cuối
+  segments.push({ type: "text", content: rawNotes.slice(cursor) });
+}
+\end{khoima}
+
+Ví dụ ghi chú ``Ho khan. Sốt cao 39 độ.'' với đoạn \m{[9, 22]} sẽ thành ba mẩu: ``Ho khan.'', {\setlength{\fboxsep}{1.5pt}\colorbox{chinh!15}{Sốt cao 39 độ}} và dấu chấm cuối. Mẩu thường đặt trong thẻ \m{span}, mẩu tô sáng đặt trong thẻ \m{mark}. Vì React tự vẽ chữ chứ không chèn HTML thô nên ghi chú có chứa thẻ lạ cũng không chạy được mã. State \m{activeSpanIdx} nhớ đoạn đang được rê chuột để làm sáng cùng lúc ở ghi chú và ở danh sách.
+
+\subsection{Các component còn lại}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}\toprule
+\textbf{Component} & \textbf{Việc làm} \\ \midrule
+\m{GuidelineDrawer} & Hiện các đoạn phác đồ kèm nguồn, phiên bản, vị trí. Đoạn chưa xác minh nguồn thì có nhãn riêng. Đóng bằng phím Esc, nút X hoặc bấm ra ngoài \\
+\m{ResearchDisclaimerBanner}, \m{ModelCardFooter} & Nằm chung file \m{ResearchBannerAndFooter.tsx}. Dải cảnh báo ở đầu trang. Chân trang đọc \m{/predict/status} để hiện tên, mã SHA, ngày huấn luyện, nhiệt độ của checkpoint \\
+\m{DCACurveChart} & Vẽ đường cong quyết định (DCA) bằng Recharts, có thanh trượt ngưỡng 10\% đến 45\% và ba ô số đổi theo ngưỡng \\
+\m{Dialog} (TV2) & Khung hộp thoại dùng chung \\
+\m{ResearchDialogs} (TV2) & Ba hộp thoại số liệu và hàm \m{useStrictFetch} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Mẫu ngăn trượt và hộp thoại.} \m{GuidelineDrawer} và \m{Dialog} viết giống nhau: cha giữ state đóng mở, con chỉ nhận \m{isOpen} và gọi \m{onClose}:
+
+%SRC frontend/src/components/GuidelineDrawer.tsx
+\begin{khoima}[language=tsx]
+useEffect(() => {
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && isOpen) { onClose(); }
+  };
+  window.addEventListener("keydown", handleKeyDown);
+  return () => window.removeEventListener("keydown", handleKeyDown);    // dọn khi đóng
+}, [isOpen, onClose]);
+
+if (!isOpen) return null;                                               // đóng thì không vẽ gì
+\end{khoima}
+
+Phần vẽ gồm một lớp nền mờ phủ kín màn hình (\m{fixed inset-0}, bấm vào thì gọi \m{onClose}) và một khung nội dung nằm trên lớp nền đó.
+
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.385\linewidth}\centering{\setlength{\fboxsep}{0pt}\fcolorbox{vien}{white}{\includegraphics[width=0.98\linewidth]{ui_drawer.png}}}\end{minipage}\hfill
+\begin{minipage}[c]{0.585\linewidth}\centering{\setlength{\fboxsep}{0pt}\fcolorbox{vien}{white}{\includegraphics[width=0.93\linewidth]{ui_dialog.png}}\\[0.5em]\fcolorbox{vien}{white}{\includegraphics[width=0.93\linewidth]{ui_dca.png}}}\end{minipage}
+\caption{Bên trái: \texttt{GuidelineDrawer}. Bên phải: \texttt{AblationDialog} ở trên, \texttt{DCACurveChart} ở dưới.}
+\end{figure}
+
+\textbf{Mẫu biểu đồ có thanh trượt.} Trong \m{DCACurveChart}, thanh trượt đổi state \m{sliderThreshold}, từ đó tìm ra điểm đang chọn. Recharts chỉ cần một mảng object và tên khoá cho từng đường:
+
+%SRC frontend/src/components/DCACurveChart.tsx
+\begin{khoima}[language=tsx]
+const currentPoint =
+  activePoints.find((p) => Math.abs(p.threshold - sliderThreshold) < 0.001) || activePoints[0];
+...
+<input type="range" min="0.10" max="0.45" step="0.05" value={sliderThreshold}
+  onChange={(e) => setSliderThreshold(parseFloat(e.target.value))} ... />
+...
+<LineChart data={chartData} ... >
+  <XAxis dataKey="thresholdPercent" ... />
+  <Line type="monotone" dataKey="M-CDSS (Ours)" ... />
+\end{khoima}
+
+\textbf{Mẫu tải dữ liệu.} \m{useStrictFetch} gói sẵn ba trạng thái đang tải, lỗi, có dữ liệu. Mẫu này dùng lại được ở nhiều nơi:
+
+%SRC frontend/src/components/ResearchDialogs.tsx
+\begin{khoima}[language=tsx]
+useEffect(() => {
+  if (!isOpen) return;                      // chưa mở hộp thoại thì chưa tải
+  let cancelled = false;
+  setLoading(true);
+  setError(null);
+  fetcher()
+    .then((value) => !cancelled && setData(value))
+    .catch((err: unknown) => !cancelled && setError(...))
+    .finally(() => !cancelled && setLoading(false));
+  return () => {
+    cancelled = true;                       // đóng rồi thì bỏ qua kết quả về trễ
+  };
+}, [isOpen]);
+\end{khoima}
+
+\textbf{Hai trang số liệu.} \m{/baselines} gọi một API và vẽ bảng, biểu đồ cột cho ba mô hình đơn. \m{/evaluation} gọi ba API cùng lúc bằng \m{Promise.all} và chia ba tab: so sánh cấu hình dung hợp, đường cong quyết định, kết quả giai đoạn 3 lấy từ registry. Hai lời gọi phụ được bắt lỗi riêng và trả về \m{null}, nên hỏng một phần thì các phần khác vẫn hiện.
+
+% =====================================================================
+\section{Đóng gói, cấu hình và kiểm thử}\label{sec:dong}
+
+\subsection{Docker}
+
+\m{docker-compose.yml} khai báo ba dịch vụ. Mỗi dịch vụ có một lệnh tự kiểm tra (healthcheck), và dịch vụ sau chỉ bật khi dịch vụ trước đã khoẻ: Qdrant, rồi API, rồi giao diện.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{1.9cm}YL{5.9cm}@{}}\toprule
+\textbf{Dịch vụ} & \textbf{Cách dựng} & \textbf{Dữ liệu gắn vào} \\ \midrule
+\m{qdrant} & Dùng ảnh có sẵn, bản 1.20.0 & Ổ riêng để giữ dữ liệu khi tắt \\
+\m{api} & \m{Dockerfile}: Python 3.12, cài \m{requirements-deploy.txt}, chép \m{src/} và \m{configs/} & \m{data/}, \m{configs/}, \m{results/} và bộ nhớ đệm Hugging Face, tất cả chỉ đọc \\
+\m{frontend} & \m{frontend/Dockerfile} ba bước: cài thư viện, build, chỉ giữ phần cần chạy (nhờ \m{output: "standalone"} trong \m{next.config.mjs}) & Không \\
+\bottomrule\end{tabularx}
+\end{table}
+
+%SRC docker-compose.yml
+\begin{khoima}[language=yaml]
+api:
+  build:
+    ...
+    args:
+      INSTALL_ML: ${MCDSS_INSTALL_ML:-0}        # đặt 1 để cài thêm PyTorch
+  ...
+  environment:
+    ...
+    - QDRANT_URL=http://qdrant:6333             # trong Docker gọi nhau bằng tên dịch vụ
+    ...
+  volumes:
+    - ./data:/app/data:ro                       # ro: chỉ đọc
+    ...
+  depends_on:
+    qdrant:
+      condition: service_healthy                # đợi Qdrant sẵn sàng mới bật
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+\end{khoima}
+
+Ảnh API mặc định không có PyTorch cho nhẹ, nên \m{/predict/multimodal} trả 503. Muốn chạy mô hình trong Docker thì đặt \m{MCDSS_INSTALL_ML=1} khi build. Một điểm dễ quên: \m{NEXT_PUBLIC_API_URL} được ghi cứng vào giao diện lúc \textbf{build}, đổi biến sau đó phải build lại.
+
+\subsection{Biến môi trường}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.9cm}Y@{}}\toprule
+\textbf{Biến} & \textbf{Tác dụng} \\ \midrule
+\m{QDRANT_URL} & Địa chỉ Qdrant. Không đặt thì dùng Qdrant trong bộ nhớ \\
+\m{MCDSS_DENSE_MODEL} & Tên encoder. Đặt \m{none} để dùng vector băm, bật nhanh nhưng không hiểu nghĩa \\
+\m{MCDSS_WARMUP} & Đặt 0 để không nạp trước mô hình \\
+\m{MCDSS_CHECKPOINT}, \newline \m{MCDSS_BASELINE_DIR} & Đổi nơi đọc checkpoint và mô hình baseline \\
+\m{CORS_ORIGINS} & Thêm địa chỉ giao diện được phép gọi API \\
+\m{NEXT_PUBLIC_API_URL} & Địa chỉ API mà giao diện gọi tới \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Kiểm thử mà không cần mô hình thật}
+
+Test phải chạy nhanh và chạy được trên máy không có checkpoint. Nhóm dùng ba cách:
+\begin{itemize}
+\item \textbf{Tắt phần nặng.} \m{tests/conftest.py} đặt \m{MCDSS_WARMUP=0} và \m{MCDSS_DENSE_MODEL=none} trước khi import ứng dụng.
+\item \textbf{Thay hàm.} \m{monkeypatch} thay \m{predict_checkpoint_with_streams} bằng hàm trả số cho sẵn để kiểm tra khuôn trả về. Thay bằng hàm ném \m{FileNotFoundError} để kiểm tra có đúng mã 503 không.
+\item \textbf{Đồ giả.} Class \m{FakeQdrant} trả về một đoạn đủ nguồn và một đoạn thiếu nguồn, rồi kiểm tra đoạn thiếu nguồn bị bỏ.
+\end{itemize}
+
+%SRC tests/test_api_endpoints.py
+\begin{khoima}[language=Python]
+monkeypatch.setattr(
+    inference,
+    "predict_checkpoint_with_streams",                             # hàm cần thay
+    lambda *_: (checkpoint, [0.4, 0.3, 0.2, 0.1], streams))        # trả số cho sẵn
+response = client.post("/api/v1/predict/multimodal", json=payload)
+assert response.status_code == 200
+\end{khoima}
+
+Hai file test chính của TV3 là \m{test_agent_rag.py} (12 test cho định vị, truy xuất, giải trình) và \m{test_api_endpoints.py} (19 test cho các đường dẫn). Khi push lên nhánh main hoặc mở pull request, \m{ci.yml} chạy hai việc song song: kiểm tra lỗi cú pháp và test nhanh cho backend, lint và build cho frontend.
+
+\subsection{Script đo đạc của TV3}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}\toprule
+\textbf{Script} & \textbf{Đo gì} \\ \midrule
+\m{eval_rag.py} & Chạy 60 câu truy vấn đã có đáp án cho ba kiểu: BM25, vector, kết hợp. Tính Recall@k (có đoạn đúng trong $k$ đoạn đầu không), MRR (đoạn đúng đầu tiên đứng thứ mấy), nDCG. Sau đó đưa câu bịa vào 50 ca xem bộ định vị có loại hết không \\
+\m{benchmark_latency.py} & Đo độ trễ từng đường dẫn, lấy p50, p95, p99. Có \m{--base-url} thì đo qua mạng, không có thì đo trong tiến trình \\
+\m{smoke_test.sh}, \m{smoke_test.ps1} & Gọi 8 đường dẫn sau khi bật hệ thống, báo đạt hay hỏng \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Hai script đầu ghi kết quả vào \m{results/registry.json}.
+
+\subsection{Lệnh chạy}
+
+\begin{khoima}[language=bash]
+# Chạy từng phần (hai cửa sổ dòng lệnh)
+uvicorn src.api.main:app --reload --port 8000        # API, xem thử tại /docs
+cd frontend && npm ci && npm run dev                 # giao diện, cổng 3000
+
+# Chạy tất cả bằng Docker
+docker compose up --build -d
+bash scripts/smoke_test.sh --allow-lightweight-no-torch
+
+# Kiểm thử
+pytest tests/test_agent_rag.py tests/test_api_endpoints.py -q
+\end{khoima}
+
+Trên máy này \m{frontend/node_modules} được cài từ Windows, nên khi chạy bằng Linux phải \m{npm ci} lại.
+
+% =====================================================================
+\section{Tự code lại: bản mini chạy được}\label{sec:mini}
+
+Bản này có 193 dòng, giữ đúng luồng của hệ thống thật: kiểm tra dữ liệu, khử định danh, dự đoán, tìm phác đồ, định vị, tô sáng. Phần mô hình được thay bằng hàm tính điểm giả để không cần PyTorch. Mình đã chạy thử cả hai file. Nên tự gõ lại theo ý hiểu, chỗ nào vướng mới nhìn. Nếu muốn chép thì lấy từ file \texttt{.tex} nằm cùng thư mục, vì chép từ PDF sẽ mất thụt dòng.
+
+\subsection{Chuẩn bị}
+
+Tạo thư mục \m{mini} ở ngoài thư mục dự án để không lẫn vào git. Thay \m{DU_AN} bằng đường dẫn tới dự án:
+
+\begin{khoima}[language=bash]
+mkdir -p mini/data && cd mini
+cp -r DU_AN/data/guidelines data/              # dùng lại 64 đoạn phác đồ
+pip install fastapi uvicorn
+npx create-next-app@14 web --typescript --tailwind --eslint --app --src-dir \
+    --import-alias "@/*"
+\end{khoima}
+
+\subsection{Backend: file \texttt{mini/mini\_api.py}}
+
+\textbf{Bước 1. Khởi tạo.} Tương ứng \m{main.py}. Mở CORS cho cổng 3000 và đọc sẵn 64 đoạn phác đồ.
+
+\begin{khoima}[language=Python]
+import json, math, re
+from collections import Counter
+from pathlib import Path
+from typing import Literal
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field, model_validator
+
+app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"],
+                   allow_methods=["*"], allow_headers=["*"])
+CHUNKS = [chunk for file in sorted(Path("data/guidelines").glob("*.json"))
+          for chunk in json.loads(file.read_text(encoding="utf-8"))]
+VN = {"ASTHMA": "hen phế quản", "COPD": "COPD",
+      "HEART_FAILURE": "suy tim", "PNEUMONIA": "viêm phổi"}
+\end{khoima}
+
+\textbf{Bước 2. Khuôn dữ liệu.} Tương ứng \m{schemas.py}.
+
+\begin{khoima}[language=Python]
+class Tabular(BaseModel):                      # bản thật có 13 trường, viết y như vậy
+    age: int = Field(ge=18, le=110)
+    systolic_bp: float = Field(ge=60, le=240)
+    diastolic_bp: float = Field(ge=40, le=140)
+    crp: float = Field(ge=0, le=300)
+    smoking_status: Literal["NEVER", "FORMER", "CURRENT"]
+
+    @model_validator(mode="after")
+    def check_bp(self):
+        if self.systolic_bp <= self.diastolic_bp:
+            raise ValueError("Huyết áp tâm thu phải lớn hơn tâm trương")
+        return self
+
+class PredictRequest(BaseModel):
+    tabular_features: Tabular
+    clinical_notes: str = ""
+
+class ExplainRequest(BaseModel):
+    clinical_notes: str = Field(min_length=5)
+    target_diagnosis: str
+    differential_diagnosis: str
+\end{khoima}
+
+\textbf{Bước 3. Khử định danh và mô hình giả.} Thay cho \m{deidentifier.py} và checkpoint. Hàm \m{fake_model} cộng điểm theo vài dấu hiệu rồi dùng softmax để bốn số cộng lại bằng 1.
+
+\begin{khoima}[language=Python]
+def deidentify(note: str) -> str:              # bản thật: ClinicalDeidentifier của TV2
+    return re.sub(r"(Name:\s*)[^|\n]+", r"\1[REDACTED_NAME] ", note)
+
+def fake_model(tab: Tabular, note: str) -> dict:  # bản thật: checkpoint của TV1
+    text = note.lower()
+    score = {"ASTHMA": 1.5 * (tab.age < 40) + 1.0 * ("wheez" in text or "khò khè" in text),
+             "COPD": 1.5 * (tab.smoking_status != "NEVER") + 1.0 * (tab.age >= 55),
+             "HEART_FAILURE": 1.5 * ("phù" in text) + 1.0 * (tab.systolic_bp > 140),
+             "PNEUMONIA": 1.5 * (tab.crp > 30) + 1.0 * ("sốt" in text)}
+    exp = {name: math.exp(value) for name, value in score.items()}
+    return {name: value / sum(exp.values()) for name, value in exp.items()}
+\end{khoima}
+
+\textbf{Bước 4. Tìm phác đồ bằng BM25.} Đúng công thức ở mục \ref{sec:bm25}, thay cho \m{retriever.py}.
+
+\begin{khoima}[language=Python]
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+def bm25(query: str, chunks: list[dict]) -> list[dict]:
+    docs = [Counter(tokenize(c["text_content"] + " " + c["section_title"])) for c in chunks]
+    average = sum(sum(d.values()) for d in docs) / len(docs)
+    scores = []
+    for doc in docs:
+        length, score = sum(doc.values()), 0.0
+        for term in set(tokenize(query)):
+            if doc[term]:
+                df = sum(term in d for d in docs)
+                idf = math.log(1 + (len(docs) - df + 0.5) / (df + 0.5))
+                norm = 1.2 * (0.25 + 0.75 * length / average)
+                score += idf * doc[term] * 2.2 / (doc[term] + norm)
+        scores.append(score)
+    order = sorted(range(len(chunks)), key=lambda i: scores[i], reverse=True)
+    return [chunks[i] for i in order]
+\end{khoima}
+
+\textbf{Bước 5. Định vị câu.} Thay cho \m{evidence_grounder.py}, chỉ giữ mức tìm rộng nhất.
+
+\begin{khoima}[language=Python]
+def ground(note: str, claims: list[str]) -> tuple[list[dict], int]:
+    spans, rejected = [], 0
+    for claim in claims:
+        match = re.search(r"\s+".join(map(re.escape, claim.split())), note, re.IGNORECASE)
+        if match is None or (spans and match.start() < spans[-1]["end"]):
+            rejected += 1                      # không tìm thấy, hoặc đè lên đoạn trước
+            continue
+        spans.append({"start": match.start(), "end": match.end(), "text": match.group()})
+    return spans, rejected
+\end{khoima}
+
+\textbf{Bước 6. Hai đường dẫn.} Tương ứng \m{inference.py} và \m{agent_chat.py}. Khử định danh trước rồi mới làm việc khác.
+
+\begin{khoima}[language=Python]
+@app.post("/api/v1/predict/multimodal")
+def predict(req: PredictRequest):
+    if len(req.clinical_notes.strip()) < 10:
+        raise HTTPException(422, "Ghi chú cần ít nhất 10 ký tự")
+    probs = fake_model(req.tabular_features, deidentify(req.clinical_notes))
+    top = sorted(probs.items(), key=lambda pair: pair[1], reverse=True)
+    return {"top_k_predictions": [{"disease": d, "probability": p} for d, p in top]}
+
+@app.post("/api/v1/agent/explain")
+def explain(req: ExplainRequest):
+    note = deidentify(req.clinical_notes)
+    pair = (req.target_diagnosis, req.differential_diagnosis)
+    pool = [c for c in CHUNKS if any(name in c["target_disease"] for name in pair)]
+    found = bm25(f"chẩn đoán phân biệt {VN[pair[0]]} và {VN[pair[1]]}", pool)[:3]
+    sentences = [s.strip() for s in re.split(r"\n|(?<!\d)\.(?!\d)", note) if len(s.strip()) >= 15]
+    spans, rejected = ground(note, sentences[:4])
+    return {"display_note": note, "grounded_spans": spans, "rejected": rejected,
+            "guidelines": [{"id": c["chunk_id"], "title": c["section_title"]} for c in found]}
+\end{khoima}
+
+Trong thư mục \m{mini}, chạy \m{uvicorn mini_api:app --reload --port 8000} rồi mở \m{localhost:8000/docs} để thử từng đường dẫn trước khi làm giao diện.
+
+\subsection{Frontend: file \texttt{mini/web/src/app/page.tsx}}
+
+\textbf{Bước 7. Hàm gọi API và kiểu dữ liệu.} Tương ứng \m{lib/api.ts}.
+
+\begin{khoima}[language=tsx]
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+const API = "http://localhost:8000/api/v1";
+async function post<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(API + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+  return res.json();
+}
+
+type Prediction = { top_k_predictions: { disease: string; probability: number }[] };
+type Span = { start: number; end: number; text: string };
+type Explain = {
+  display_note: string; grounded_spans: Span[]; guidelines: { id: string; title: string }[];
+};
+const INITIAL = {
+  age: 68, systolic_bp: 135, diastolic_bp: 82, crp: 12.5, smoking_status: "CURRENT",
+};
+const NUMBERS = ["age", "systolic_bp", "diastolic_bp", "crp"] as const;
+\end{khoima}
+
+\textbf{Bước 8. Form nhập và gửi.} Tương ứng \m{PatientDataForm}.
+
+\begin{khoima}[language=tsx]
+export default function Home() {                       // vai trò của PatientDataForm
+  const [tabular, setTabular] = useState(INITIAL);
+  const [note, setNote] = useState("");
+  const [result, setResult] = useState<Prediction | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();                                // không cho trình duyệt tải lại trang
+    setError(null);
+    try {
+      setResult(await post<Prediction>("/predict/multimodal",
+        { tabular_features: tabular, clinical_notes: note }));
+    } catch (err) {
+      setResult(null);                                 // không giữ kết quả của ca trước
+      setError(String(err));
+    }
+  };
+
+  return (
+    <main className="mx-auto max-w-3xl space-y-4 p-6">
+      <form noValidate onSubmit={handleSubmit} className="space-y-3">
+        {NUMBERS.map((key) => (
+          <label key={key} className="mr-4">{key}{" "}
+            <input type="number" value={tabular[key]} className="w-24 border text-black"
+              onChange={(e) => setTabular((old) => ({ ...old, [key]: Number(e.target.value) }))} />
+          </label>
+        ))}
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5}
+          className="w-full border p-2 text-black" />
+        <button type="submit" className="border px-4 py-2">Chạy mô hình</button>
+      </form>
+      {error && <p className="text-red-600">{error}</p>}
+      {result && <ResultCard result={result} note={note} />}
+    </main>
+  );
+}
+\end{khoima}
+
+\textbf{Bước 9. Thẻ kết quả.} Tương ứng \m{DiagnosticCard}. Vừa có kết quả là tự gọi API giải trình.
+
+\begin{khoima}[language=tsx]
+function ResultCard({ result, note }: { result: Prediction; note: string }) {  // DiagnosticCard
+  const [data, setData] = useState<Explain | null>(null);
+  const noteRef = useRef(note);                        // gõ thêm chữ không gọi lại API
+  noteRef.current = note;
+
+  useEffect(() => {                                    // chạy mỗi khi có kết quả mới
+    let cancelled = false;
+    const [top1, top2] = result.top_k_predictions;
+    setData(null);
+    post<Explain>("/agent/explain", { clinical_notes: noteRef.current,
+      target_diagnosis: top1.disease, differential_diagnosis: top2.disease })
+      .then((d) => { if (!cancelled) setData(d); }).catch(console.error);
+    return () => { cancelled = true; };                // có kết quả mới hơn thì bỏ lần gọi cũ
+  }, [result]);
+
+  return (
+    <section className="space-y-2 border p-4">
+      {result.top_k_predictions.map((p) => (
+        <div key={p.disease}>{p.disease}: {(p.probability * 100).toFixed(1)}%</div>
+      ))}
+      {data && <Highlight note={data.display_note} spans={data.grounded_spans} />}
+      {data?.guidelines.map((g) => <div key={g.id}>{g.id} - {g.title}</div>)}
+    </section>
+  );
+}
+\end{khoima}
+
+\textbf{Bước 10. Tô sáng ghi chú.} Tương ứng \m{EvidenceViewer}.
+
+\begin{khoima}[language=tsx]
+function Highlight({ note, spans }: { note: string; spans: Span[] }) {          // EvidenceViewer
+  const parts: React.ReactNode[] = [];
+  let cursor = 0;
+  spans.forEach((s, i) => {
+    parts.push(note.slice(cursor, s.start));                                    // chữ thường
+    parts.push(<mark key={i}>{note.slice(s.start, s.end)}</mark>);              // chữ tô sáng
+    cursor = s.end;
+  });
+  parts.push(note.slice(cursor));
+  return <pre className="whitespace-pre-wrap">{parts}</pre>;
+}
+\end{khoima}
+
+\cancho{8cm}
+\subsection{Chạy thử}
+
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}\setlength{\parskip}{0.42em}
+Trong thư mục \m{web} chạy \m{npm run dev}, mở \m{localhost:3000}, giữ nguyên các số mặc định và dán ghi chú này:
+
+\begin{khoima}[language=]
+Name: Nguyễn Văn An | Age: 68
+Bệnh nhân hút thuốc lá 40 gói-năm, ho đờm mạn tính.
+Khó thở tăng khi gắng sức. SpO2 90.5 khi thở khí phòng.
+\end{khoima}
+
+Thử thêm hai trường hợp lỗi:
+\begin{itemize}
+\item Sửa tuổi thành 5 thì phải thấy lỗi 422 và kết quả cũ biến mất.
+\item Tắt backend rồi bấm chạy thì phải thấy báo lỗi kết nối.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\centering
+{\setlength{\fboxsep}{3pt}\fcolorbox{vien}{white}{\includegraphics[width=0.96\linewidth]{mini_ket_qua.png}}}
+\captionof{figure}{Kết quả đúng: COPD 80.2\%, tên đã bị che, bốn câu được tô sáng, ba đoạn phác đồ}
+\end{minipage}
+
+\subsection{Đi từ bản mini lên hệ thống thật}
+
+Làm lần lượt, xong bước nào kiểm tra bước đó rồi mới sang bước sau.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{0.5cm}YL{7.2cm}@{}}\toprule
+& \textbf{Việc cần làm} & \textbf{Xong khi} \\ \midrule
+1 & Tách thành \m{main.py}, \m{schemas.py}, \m{routes/}. Khai báo đủ 13 trường & Trang \m{/docs} hiện đủ trường, gửi SpO2 bằng 40 thì nhận 422 \\
+2 & Thay \m{fake_model} bằng \m{multimodal_service.py} và checkpoint thật & Ca PT-0044 ra hen 55.4\%. Cho \m{MCDSS_CHECKPOINT} trỏ vào file không có thì nhận 503 \\
+3 & Thay \m{deidentify} bằng \m{ClinicalDeidentifier} & Ghi chú trả về không còn tên, ngày, bệnh viện \\
+4 & Nạp phác đồ vào Qdrant, thêm nhánh vector, gộp RRF & \m{retrieval_mode} là \m{hybrid_rrf}. Tắt Qdrant thì vẫn có phác đồ và nhãn đổi sang dự phòng \\
+5 & Viết \m{EvidenceGrounder} đủ ba mức, bỏ đoạn đè nhau, thêm nhật ký & Câu bịa bị loại, mọi đoạn đều có \m{note[start:end]} bằng \m{text} \\
+6 & Tách component, thêm \m{api.ts}, ca mẫu, nút che phương thức, cảnh báo dưới 55\% & Baseline lỗi 503 mà kết quả chính vẫn hiện \\
+7 & Thêm ngăn phác đồ, hộp thoại, hai trang số liệu & Tắt API thì hiện báo lỗi, không hiện số cũ \\
+8 & Viết test, \m{Dockerfile}, \m{docker-compose.yml}, CI & \m{pytest} đạt, \m{smoke_test.sh} đạt cả 8 mục \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Điểm mạnh và chỗ còn yếu của bản hiện tại}\label{sec:yeu}
+
+\subsection{Điểm nên nói khi trình bày}
+
+\begin{itemize}
+\item \textbf{Không bịa dự đoán.} Thiếu checkpoint hay thiếu PyTorch thì API báo lỗi 503 chứ không trả số ngẫu nhiên.
+\item \textbf{Bằng chứng kiểm tra lại được.} Mỗi đoạn tô sáng có vị trí ký tự và luôn được cắt từ chính ghi chú.
+\item \textbf{Hỏng một phần vẫn chạy.} Qdrant lỗi thì còn BM25, baseline lỗi thì vẫn có kết quả chính. Giao diện luôn ghi rõ đang chạy chế độ nào.
+\item \textbf{Số liệu đọc từ file.} Backend không gõ tay chỉ số nào, chỉ đọc file do script tạo ra.
+\end{itemize}
+
+\subsection{Chỗ còn yếu}
+
+Biết trước những điểm này thì khi bị hỏi sẽ trả lời được ngay. Dấu $\star$ là lỗi mình đã chạy và thấy tận mắt, còn lại là đọc từ mã hoặc từ file kết quả.
+
+{\small
+\begin{longtable}{@{}L{5.6cm}L{5.4cm}L{5.0cm}@{}}\toprule
+\textbf{Hiện tượng} & \textbf{Nguyên nhân} & \textbf{Hướng sửa} \\ \midrule\endhead
+\bottomrule\endfoot
+$\star$ Hai bệnh đứng đầu là suy tim và viêm phổi nhưng phác đồ trả về lại là COPD và hen & Câu truy vấn dùng nhãn tiếng Anh, còn kho viết tiếng Việt. Không đoạn nào có từ \m{heart_failure} hay \m{pneumonia}, trong khi cụm ``khó thở ho đờm'' kéo về COPD & Dùng tên bệnh tiếng Việt và tìm riêng từng bệnh bằng \m{disease_filter}. Mình thử trên 4 cặp bệnh thì đều ra đúng cả hai \\ \addlinespace
+$\star$ Bấm ``Bỏ Bảng số'' với ca PT-0044 ra hen 92.8\%, còn luồng ``Ghi chú (che bảng số)'' chỉ 52.7\% & Nút này gửi chỉ số của một người khoẻ mạnh 55 tuổi, không phải ``thiếu dữ liệu'' & Để backend dùng bảng số trung tính như khi tính luồng \\ \addlinespace
+$\star$ Bấm ``Bỏ Văn bản'' mà phần bằng chứng vẫn tô sáng ghi chú thật & \m{DiagnosticCard} nhận ghi chú trong form, không phải ghi chú đã gửi đi & Truyền đúng ghi chú đã dùng, hoặc ẩn phần giải trình \\ \addlinespace
+$\star$ Cùng một FT-Transformer mà ba nơi hiện ba AUROC: 0.898 ở bảng Baselines, 0.949 ở bảng so sánh dung hợp, 0.929 ở tab giai đoạn 3 & Đọc ba file khác nhau: một lần chạy ngày 28/10, một seed đại diện, trung bình 5 seed & Khi trình bày dùng số trung bình 5 seed như trong báo cáo. Về lâu dài cho cả ba nơi đọc registry \\ \addlinespace
+Trên 60 câu thử, bản kết hợp xếp hạng kém hơn BM25 một mình (MRR 0.791 so với 0.935) & Nhánh vector yếu (0.610) nên kéo cả bản kết hợp xuống. Encoder này thiên về tiếng Anh, còn kho viết tiếng Việt & Thử encoder đa ngữ, hoặc cho BM25 trọng số lớn hơn \\ \addlinespace
+Nhãn ủng hộ và phân biệt không có ý nghĩa y khoa & Gán xen kẽ theo thứ tự câu & Gọi chung là ``trích đoạn'', hoặc cho người có chuyên môn gán \\ \addlinespace
+Tỉ lệ định vị gần như luôn 100\% & Câu đem đi tìm được cắt ra từ chính ghi chú & Nói rõ số này chỉ chứng minh vị trí đúng. Bộ định vị có ích thật khi câu do mô hình ngôn ngữ viết ra \\ \addlinespace
+Cờ đỏ không để ý bảng số, ví dụ SpO2 nhập 70 cũng không cảnh báo & \m{/agent/explain} chỉ nhận ghi chú & Gửi kèm chỉ số và đặt ngưỡng \\ \addlinespace
+14 đoạn phác đồ đầu tiên không ghi trạng thái xác minh nguồn nhưng vẫn được coi là đã xác minh & Giá trị mặc định trong mã là \m{True} & Đổi mặc định thành \m{False} rồi rà lại 14 đoạn \\ \addlinespace
+$\star$ Trang \m{/evaluation} còn chữ cũ: ghi vector băm trong khi registry đã dùng encoder thật, ghi 200 lần đo trong khi là 100 & Chữ viết cứng trong file & Đọc từ registry \\ \addlinespace
+Hai trang số liệu hiện số cũ khi API hỏng & \m{allowFallback} mặc định là \m{true} & Chuyển thành \m{false} như ở hộp thoại \\ \addlinespace
+$\star$ Chú thích hiệu chuẩn luôn ghi ECE ``chưa đo'' & Checkpoint không lưu số này & Lấy từ registry \\ \addlinespace
+Chạy bằng Docker thì nhánh vector chỉ dùng vector băm & Danh sách cài đặt của ảnh API không có sentence-transformers & Thêm thư viện và gắn bộ nhớ đệm có mô hình \\ \addlinespace
+Khuôn dữ liệu hai bên bị lệch: API trả \m{analysis_threshold_range}, \m{api.ts} ghi \m{optimal_clinical_threshold_range} & Chép tay ở hai nơi. Chưa gây lỗi vì chưa ai dùng trường này & Sinh interface từ \m{/openapi.json} \\ \addlinespace
+\m{predict_baseline} có thể làm cả server đứng chờ & Là \m{async def} nhưng bên trong chạy mô hình nặng & Đổi thành \m{def} \\
+\end{longtable}}
+
+Vài thứ nhỏ khác: suy tim và viêm phổi có hai kiểu tên trong mã, ví dụ \m{HEART_FAILURE} và \m{CONGESTIVE_HEART_FAILURE}. \m{rag_config.yaml} có \m{top_k}, \m{similarity_threshold}, \m{batch_size} nhưng mã không đọc. Thiếu \m{holdout_predictions.npz} thì đường DCA vẽ bằng số mô phỏng, có ghi rõ là minh hoạ. Đổi checkpoint hay phác đồ thì phải khởi động lại API vì \m{lru_cache} giữ bản cũ.
+
+% =====================================================================
+\cancho{8cm}
+\section{Phần của thành viên 1 và thành viên 2}\label{sec:khac}
+
+\subsection{Cấu trúc thư mục}
+
+\begin{khoima}[style=cay]
+multimodal-ehr-cdss/
+├─ src/
+│  ├─ data_pipeline/      TV2        làm sạch, khử định danh, chia tập, kiểm tra dữ liệu
+│  ├─ models/             TV1        các mô hình, hiệu chuẩn, đọc ghi checkpoint
+│  ├─ evaluation/         TV1, TV2   chỉ số đánh giá, thống kê, đường cong quyết định
+│  ├─ agent/              TV3, TV2   phác đồ, truy xuất, định vị
+│  └─ api/                TV3, TV1   FastAPI
+├─ frontend/src/          TV3, TV2   giao diện
+├─ scripts/               cả nhóm    tạo dữ liệu, chạy thí nghiệm, xuất kết quả, đo đạc
+├─ configs/               cả nhóm    cấu hình mô hình, dữ liệu, truy xuất
+├─ tests/                 cả nhóm    18 file test và conftest.py
+├─ data/                  dữ liệu, checkpoint, dự đoán đã lưu, phác đồ
+├─ results/               registry.json, báo cáo đo đạc, bản khoá kế hoạch phân tích
+├─ .github/workflows/     TV3        CI
+└─ Dockerfile, docker-compose.yml, requirements*.txt
+\end{khoima}
+
+Các file \m{__init__.py} để Python coi thư mục là một gói, không có gì phải nhớ. Riêng file trong \m{api/routes/} gộp các router.
+
+\subsection{Ba chỗ bàn giao giữa các thành viên}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}L{6.0cm}Y@{}}\toprule
+\textbf{Ai giao ai} & \textbf{Bàn giao gì} & \textbf{Kiểm tra bằng gì} \\ \midrule
+TV2 giao TV1 & Ba file parquet train (1425 dòng), val (273), test (302) trong \m{data/processed_rebuilt_strict/} & \m{verify_manifest} so mã SHA-256 với \m{DATA_MANIFEST.json}, sai một ký tự là dừng \\
+TV1 giao TV3 & \m{multimodal_best.pt}, \m{registry.json}, \m{holdout_predictions.npz} & Checkpoint tự chứa cấu hình, trung bình, độ lệch chuẩn, nhiệt độ, tên lớp nên API không cần đoán gì \\
+TV2 giao TV3 & \m{ClinicalDeidentifier} và các file phác đồ & Test khử định danh, test nạp phác đồ \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Thành viên 2: dữ liệu}
+
+Luồng chính là \m{rebuild_canonical_dataset.py} gọi \m{process_and_save_patient_splits}: lọc theo thời gian, khử định danh, chia tập, điền giá trị thiếu, ghi parquet, rồi tạo manifest.
+
+{\small
+\begin{longtable}{@{}L{6.1cm}L{10.4cm}@{}}\toprule
+\textbf{File trong} \m{src/} & \textbf{Nội dung} \\ \midrule\endhead
+\bottomrule\endfoot
+\m{data_pipeline/temporal_aligner.py} & Chỉ giữ dữ liệu có trước lúc chẩn đoán, bỏ các xét nghiệm ``tiêu chuẩn vàng'' như FEV1, BNP để mô hình không nhìn thấy đáp án \\
+\m{data_pipeline/deidentifier.py} & \m{ClinicalDeidentifier}: dùng biểu thức chính quy thay tên, ngày, bệnh viện, điện thoại, email, mã số bằng nhãn. Có thể bật thêm spaCy để bắt tên riêng \\
+\m{data_pipeline/imputer.py} & \m{ClinicalImputer}: MICE cho 9 cột số, giá trị hay gặp nhất cho 4 cột phân loại. Chỉ học trên tập train, thêm cột đánh dấu chỗ nào từng bị thiếu \\
+\m{data_pipeline/dataset_loader.py} & \m{create_patient_level_splits}: gom các dòng chung bệnh nhân hoặc chung ghi chú vào một nhóm rồi chia sao cho một nhóm chỉ nằm trong một tập. Có thêm lớp \m{MultimodalEHRDataset} cho PyTorch \\
+\m{data_pipeline/manifest.py} & Tạo và kiểm tra mã SHA-256 của các file dữ liệu \\
+\m{models/text_encoder.py} & Bọc Bio\_ClinicalBERT kèm một lớp thu nhỏ chiều, dùng ở giai đoạn 2 \\
+\m{evaluation/dca_analysis.py} & Tính và vẽ đường cong quyết định (DCA). TV3 thêm hàm đọc \m{holdout_predictions.npz} cho API \\
+\m{agent/knowledge_ingest.py} & Nạp phác đồ vào Qdrant (đã nói ở mục \ref{sec:rag}) \\
+\end{longtable}}
+
+{\small
+\begin{longtable}{@{}L{6.1cm}L{10.4cm}@{}}\toprule
+\textbf{Script} & \textbf{Nội dung} \\ \midrule\endhead
+\bottomrule\endfoot
+\m{convert_sources_to_raw.py} & Đọc bảng Synthea và ghi chú MTSamples, gán nhãn, bỏ ghi chú trùng giữa các nhãn, che tên bệnh đích, tạo dữ liệu thô \\
+\m{generate_synthetic_ehr.py} & Bộ sinh dữ liệu giả ban đầu, dùng khi chưa có nguồn chính \\
+\m{rebuild_canonical_dataset.py} & Dựng lại bộ dữ liệu chính, kiểm tra đủ 1425, 273, 302 dòng, kiểm tra rò rỉ, tạo manifest \\
+\m{audit_phi_and_secrets.py} & Quét mã nguồn và lịch sử git xem có lộ thông tin cá nhân hay khoá bí mật không \\
+\m{train_multimodal.py}, \newline \m{evaluate_clinical_utility.py}, \newline \m{generate_confusion_matrices.py} & Huấn luyện, đánh giá và vẽ hình của giai đoạn 2 \\
+\m{qdrant_snapshot_manager.py} & Sao lưu, khôi phục và kiểm tra kho Qdrant \\
+\end{longtable}}
+
+\cancho{6cm}
+\subsection{Thành viên 1: mô hình và thí nghiệm}
+
+{\small
+\begin{longtable}{@{}L{6.1cm}L{10.4cm}@{}}\toprule
+\textbf{File trong} \m{src/} & \textbf{Nội dung} \\ \midrule\endhead
+\bottomrule\endfoot
+\m{models/tabular_encoder.py} & FT-Transformer: biến 13 chỉ số thành 13 token 128 chiều, thêm token CLS, cho qua 4 khối Transformer \\
+\m{models/multimodal_fusion.py} & \m{CrossAttentionFusion}: token bảng số hỏi token ghi chú, có cổng quyết định lấy bao nhiêu từ mỗi bên. \m{ConcatFusion}: chỉ nối hai vector. \m{AblationModel}: vỏ chung với bốn chế độ bảng, chữ, nối, cross-attention \\
+\m{models/calibration.py} & Tìm một số nhiệt độ $T$ trên tập validate rồi chia logit cho $T$ \\
+\m{models/baselines.py} & Danh sách 13 cột đầu vào và các mô hình đơn: Random Forest, \mbox{XGBoost}, CatBoost, FT-Transformer, BERT \\
+\m{models/backbone_loader.py} & Nạp BERT từ máy, thiếu trọng số thì báo lỗi chứ không tạo ngẫu nhiên \\
+\m{models/checkpoint_io.py} & Lưu checkpoint kèm nguồn gốc, từ chối ghi đè bằng lần chạy chưa huấn luyện \\
+\m{models/text_tail.py} & Lưu sẵn kết quả 11 lớp đầu của BERT, chỉ huấn luyện lớp cuối để chạy nhanh \\
+\m{data_pipeline/note_variants.py} & Tạo các bản ghi chú cho RQ2 (che số, bỏ sinh hiệu, chỉ giữ lời kể). Chèn manh mối và thêm nhiễu cho RQ3 \\
+\m{evaluation/metrics.py} & AUROC, AUPRC, F1, Brier, ECE, biểu đồ hiệu chuẩn, chỉ số theo nhóm bệnh nhân \\
+\m{evaluation/stats.py} & Khoảng tin cậy bootstrap, so sánh cặp, hiệu chỉnh Holm, lợi ích ròng \\
+\m{api/multimodal_service.py}, \newline \m{api/baseline_service.py} & Phần nối mô hình vào API (đã nói ở mục \ref{sec:backend}) \\
+\end{longtable}}
+
+{\small
+\begin{longtable}{@{}L{6.1cm}L{10.4cm}@{}}\toprule
+\textbf{Script} & \textbf{Nội dung} \\ \midrule\endhead
+\bottomrule\endfoot
+\m{run_research_experiments.py} & Script chính của giai đoạn 3. Chạy \m{rq1}, \m{rq2}, \m{rq3}, \m{temporal} hoặc \m{cv}, lưu dự đoán của từng mô hình và từng seed thành file \m{.npz} \\
+\m{build_results_registry.py} & Đọc các file \m{.npz}, tính chỉ số và ghi \m{results/registry.json}. Không huấn luyện gì \\
+\m{export_*.py} & Lấy số từ registry để xuất bảng LaTeX, model card, số cho slide. \m{export_baseline_artifacts.py} chép ba mô hình đơn cho API \\
+\m{run_baselines.py}, \newline \m{run_multimodal_ablation.py} & Thí nghiệm của giai đoạn 1 và 2 \\
+\m{audit_data_leakage.py} & Tìm bệnh nhân trùng giữa các tập, tên bệnh còn sót, ghi chú dùng lại \\
+\m{eval_member3_retrieval.py} & Đo Recall@k của phần truy xuất trên 60 câu truy vấn \\
+\m{verify_env.py}, \m{check_paper.py}, \newline \m{check_clinical_tokenizer.py} & Kiểm tra môi trường, số trong bài báo, tokenizer \\
+\end{longtable}}
+
+Các script còn lại chỉ để in ca mẫu, chụp màn hình, làm slide và báo cáo.
+
+\subsection{Cấu hình, kết quả và test}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{6.4cm}Y@{}}\toprule
+\textbf{File hoặc thư mục} & \textbf{Nội dung} \\ \midrule
+\m{configs/model_config.yaml} & Tham số huấn luyện, có thêm bản cho máy ít bộ nhớ \\
+\m{configs/data_schema.yaml} & Mô tả các cột dữ liệu và khoảng hợp lệ \\
+\m{configs/rag_config.yaml} & Tên encoder, số chiều, tên bảng trong Qdrant \\
+\m{requirements*.txt} & Bản đầy đủ để phát triển, bản \m{-deploy} cho API nhẹ, bản \m{-ml} thêm phần chạy mô hình \\
+\m{render.yaml} & Cấu hình đưa API lên dịch vụ Render \\
+\m{pytest.ini}, \m{pyproject.toml} & Cấu hình pytest và định dạng mã \\
+\m{data/guidelines/CATALOG.yaml} & Danh mục nguồn phác đồ: phiên bản, đường dẫn, bản quyền \\
+\m{data/checkpoints/multimodal_best.pt} & Mô hình đang chạy trên API \\
+\m{data/predictions/} & Dự đoán đã lưu, là gốc của mọi con số trong báo cáo \\
+\m{data/holdout_predictions.npz} & Dự đoán trên tập test, dùng vẽ đường DCA trên giao diện \\
+\m{data/retrieval_queries_member3.json} & 60 câu truy vấn có đáp án để chấm phần truy xuất \\
+\m{results/registry.json} & Tất cả kết quả đã tính xong \\
+\m{results/preregistration/} & Bản khoá kế hoạch phân tích, chứng minh kế hoạch có trước kết quả \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}L{8.4cm}Y@{}}\toprule
+\textbf{Nhóm test} & \textbf{File trong} \m{tests/} & \textbf{Kiểm tra gì} \\ \midrule
+Dữ liệu & \m{test_data_pipeline.py}, \m{test_deidentifier.py}, \m{test_dataset_loader.py}, \m{test_manifest.py}, \m{test_converter_bias.py} & Khử định danh, lọc theo thời gian, chia tập, mã SHA, tên bệnh không lọt vào ghi chú \\
+Mô hình & \m{test_multimodal_model.py}, \m{test_baselines.py}, \m{test_phase2_member1.py}, \m{test_phase3_member1.py}, \m{test_week01_contract.py} & Kích thước tensor, gradient, hiệu chuẩn, biến thể ghi chú, thống kê \\
+Giải trình & \m{test_agent_rag.py}, \m{test_knowledge_ingest.py}, \m{test_evidence_grounder.py}, \m{test_agent_explain_api.py} & Nạp kho, truy xuất, định vị, loại câu bịa \\
+API & \m{test_api_endpoints.py}, \m{test_baselines_benchmark.py} & Mã lỗi, khuôn trả về, file kết quả \\
+Cuối backlog & \m{test_member_2_completion.py}, \m{test_phase3_backlog09_member2.py} & TV2 đã nộp đủ file kết quả \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{hop}{Nếu chỉ kịp xem lại vài thứ trước khi thuyết trình}
+\begin{enumerate}
+\item Nhìn lại hai hình ở mục \ref{sec:chung} và \ref{sec:luong}, tự kể lại luồng bằng lời.
+\item Nhớ ba con số của ca PT-0044: 49.8\%, 52.7\%, 55.4\% và giải thích vì sao chúng cùng một mô hình.
+\item Nhớ công thức RRF $1/(60+r)$ và lý do cần nó.
+\item Nhớ rằng phần giải trình không dùng mô hình ngôn ngữ lớn, phần biện luận là câu mẫu.
+\item Đọc lại bốn dòng đầu của bảng chỗ yếu ở mục \ref{sec:yeu}.
+\end{enumerate}
+\end{hop}
+
+\end{document}

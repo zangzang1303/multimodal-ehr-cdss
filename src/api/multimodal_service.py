@@ -36,9 +36,12 @@ def load_multimodal_artifacts():
     return checkpoint, model, tokenizer, backbone, calibrator
 
 
-def predict_checkpoint(tabular_features: dict, deidentified_note: str) -> tuple[dict, list[float]]:
-    checkpoint, model, tokenizer, backbone, calibrator = load_multimodal_artifacts()
-    preprocessing = checkpoint["preprocessing"]
+# Same placeholder the frontend RQ4 "drop text" toggle sends, so the masked-text stream
+# matches what a clinician sees when toggling the text modality off.
+MISSING_TEXT_PLACEHOLDER = "Khuyết văn bản bệnh án lâm sàng (RQ4 Missing-Modality Demo)."
+
+
+def _encode_tabular(preprocessing: dict, tabular_features: dict) -> tuple[torch.Tensor, torch.Tensor]:
     numerical = torch.tensor(
         [[
             (float(tabular_features[name]) - float(preprocessing["scaler_mean"][index]))
@@ -58,8 +61,20 @@ def predict_checkpoint(tabular_features: dict, deidentified_note: str) -> tuple[
         ]],
         dtype=torch.long,
     )
+    return numerical, categorical
+
+
+def _neutral_tabular(preprocessing: dict) -> tuple[torch.Tensor, torch.Tensor]:
+    """Training-mean numerics (z = 0) and the reserved missing category (index 0, zero embedding)."""
+    numerical = torch.zeros((1, len(preprocessing["numerical_features"])), dtype=torch.float32)
+    categorical = torch.zeros((1, len(preprocessing["categorical_features"])), dtype=torch.long)
+    return numerical, categorical
+
+
+def _encode_text(note: str) -> tuple[torch.Tensor, torch.Tensor]:
+    checkpoint, _, tokenizer, backbone, _ = load_multimodal_artifacts()
     tokens = tokenizer(
-        deidentified_note,
+        note,
         padding="max_length",
         truncation=True,
         max_length=int(checkpoint["max_length"]),
@@ -69,6 +84,47 @@ def predict_checkpoint(tabular_features: dict, deidentified_note: str) -> tuple[
         hidden = backbone(
             input_ids=tokens["input_ids"], attention_mask=tokens["attention_mask"]
         ).last_hidden_state
-        logits = model(numerical, categorical, hidden, tokens["attention_mask"])
-        probabilities = calibrator.predict_proba(logits)[0].tolist()
-    return checkpoint, probabilities
+    return hidden, tokens["attention_mask"]
+
+
+@lru_cache(maxsize=1)
+def _placeholder_text_encoding() -> tuple[torch.Tensor, torch.Tensor]:
+    return _encode_text(MISSING_TEXT_PLACEHOLDER)
+
+
+def _forward(numerical, categorical, hidden, attention_mask) -> list[float]:
+    _, model, _, _, calibrator = load_multimodal_artifacts()
+    with torch.inference_mode():
+        logits = model(numerical, categorical, hidden, attention_mask)
+        return calibrator.predict_proba(logits)[0].tolist()
+
+
+def predict_checkpoint(tabular_features: dict, deidentified_note: str) -> tuple[dict, list[float]]:
+    checkpoint, *_ = load_multimodal_artifacts()
+    numerical, categorical = _encode_tabular(checkpoint["preprocessing"], tabular_features)
+    hidden, mask = _encode_text(deidentified_note)
+    return checkpoint, _forward(numerical, categorical, hidden, mask)
+
+
+def predict_checkpoint_with_streams(
+    tabular_features: dict, deidentified_note: str
+) -> tuple[dict, list[float], dict[str, list[float]]]:
+    """Fused probabilities plus masked-modality estimates from the same checkpoint.
+
+    The cross-attention model has no per-modality heads, so each stream re-runs the fused
+    model with the other modality neutralised: ``tabular`` replaces the note with the RQ4
+    placeholder; ``text`` sets numerics to the training mean and categories to "missing".
+    These are contribution estimates, not separately trained unimodal models.
+    """
+    checkpoint, *_ = load_multimodal_artifacts()
+    preprocessing = checkpoint["preprocessing"]
+    numerical, categorical = _encode_tabular(preprocessing, tabular_features)
+    hidden, mask = _encode_text(deidentified_note)
+    fused = _forward(numerical, categorical, hidden, mask)
+    placeholder_hidden, placeholder_mask = _placeholder_text_encoding()
+    neutral_num, neutral_cat = _neutral_tabular(preprocessing)
+    streams = {
+        "tabular": _forward(numerical, categorical, placeholder_hidden, placeholder_mask),
+        "text": _forward(neutral_num, neutral_cat, hidden, mask),
+    }
+    return checkpoint, fused, streams

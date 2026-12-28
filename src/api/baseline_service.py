@@ -1,7 +1,8 @@
 """Fitted baseline inference for POST /api/v1/predict/baseline (Phase 3, Backlog 08 M1-1.3 / M3-3.2).
 
-Artifacts are produced by ``scripts/run_research_experiments.py rq1`` (seed 42) and
-copied to ``data/checkpoints/baselines/`` by ``scripts/export_baseline_artifacts.py``.
+Artifacts are produced by ``scripts/run_research_experiments.py rq1`` and copied to
+``data/checkpoints/baselines/`` by ``scripts/export_baseline_artifacts.py``. The seed of
+each model is recorded in ``manifest.json``.
 When they are absent the endpoint returns HTTP 503 - it never returns heuristic numbers.
 """
 

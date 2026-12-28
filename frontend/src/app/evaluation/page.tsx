@@ -36,7 +36,6 @@ import {
 import {
   AblationStudyResponse,
   DCAPoint,
-  FALLBACK_ABLATION_RESULTS,
   getAblationBenchmarks,
   getClinicalEvaluationBenchmark,
   getResultsRegistry,
@@ -45,9 +44,8 @@ import {
 import { ModelCardFooter, ResearchDisclaimerBanner } from "@/components/ResearchBannerAndFooter";
 
 export default function AblationEvaluationPage() {
-  const [data, setData] = useState<AblationStudyResponse>(
-    FALLBACK_ABLATION_RESULTS
-  );
+  const [data, setData] = useState<AblationStudyResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [dcaPoints, setDcaPoints] = useState<DCAPoint[]>([]);
   const [dcaStatus, setDcaStatus] = useState<string>("illustrative_simulation_pending_patient_level_predictions");
   const [registry, setRegistry] = useState<ResultsRegistryResponse | null>(null);
@@ -83,13 +81,15 @@ export default function AblationEvaluationPage() {
         getResultsRegistry().catch(() => null),
       ]);
       setData(ablationRes);
+      setError(null);
       setRegistry(regRes);
       if (evalRes?.decision_curve_analysis?.threshold_points?.length) {
         setDcaPoints(evalRes.decision_curve_analysis.threshold_points);
         setDcaStatus(evalRes.evaluation_metadata.dca_status ?? "illustrative_simulation_pending_patient_level_predictions");
       }
-    } catch {
-      setData(FALLBACK_ABLATION_RESULTS);
+    } catch (err: unknown) {
+      setData(null);
+      setError(err instanceof Error ? err.message : String(err));
       setDcaPoints([]);
       setDcaStatus("illustrative_simulation_pending_patient_level_predictions");
     } finally {
@@ -101,6 +101,36 @@ export default function AblationEvaluationPage() {
   useEffect(() => {
     loadAblationData();
   }, []);
+
+  if (!data) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center text-sm">
+        {loading ? (
+          <p className="text-slate-500">Đang tải số liệu...</p>
+        ) : (
+          <>
+            <p className="text-amber-700 dark:text-amber-300">
+              Không tải được số liệu từ backend{error ? ` (${error})` : ""}.
+            </p>
+            <button
+              type="button"
+              onClick={loadAblationData}
+              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+            >
+              Thử lại
+            </button>
+          </>
+        )}
+        <Link href="/" className="text-xs text-sky-600 dark:text-sky-400">
+          Về trang chính
+        </Link>
+      </div>
+    );
+  }
+
+  const concatGap =
+    data.models.concat_fusion.macro_auroc - data.models.cross_attention_fusion.macro_auroc;
+  const calibration = registry?.rq4_calibration;
 
   // Format data for Recharts BarChart comparing AUROC, F1, Accuracy
   const performanceChartData = [
@@ -347,10 +377,12 @@ export default function AblationEvaluationPage() {
                 </span>{" "}
                 (chiều <span className="font-mono">{registry?.rag?.qdrant_vector_dim_verified ?? 768}</span>,{" "}
                 <code>chunk_id</code>, <code>SHA-256 text_content</code> và{" "}
-                {registry?.rag?.qdrant_checked_metadata_fields?.length ?? 8} trường metadata),{" "}
-                <strong>nhưng chưa xác nhận chất lượng ngữ nghĩa của vector</strong> vì các chỉ số Recall/MRR/nDCG dưới đây đo bằng{" "}
-                <strong className="font-mono">vector băm 768-D tất định</strong> (chưa phải encoder ngữ nghĩa thật{" "}
-                <code>all-mpnet-base-v2</code>).
+                {registry?.rag?.qdrant_checked_metadata_fields?.length ?? 8} trường metadata). Các chỉ số
+                Recall/MRR/nDCG dưới đây đo bằng{" "}
+                <strong className="font-mono">{registry?.rag?.dense_encoder ?? "—"}</strong>
+                {registry?.rag?.dense_encoder_is_semantic_model === false &&
+                  " (vector băm, chưa phải encoder ngữ nghĩa)"}
+                . Encoder này chủ yếu học trên tiếng Anh, còn kho phác đồ là tiếng Việt.
               </div>
 
               {registry?.rag?.modes && (
@@ -437,7 +469,7 @@ export default function AblationEvaluationPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-sky-500" />
-                    Đo Độ Trễ Hệ Thống (Cold &amp; 200 Warm Requests)
+                    Đo Độ Trễ Hệ Thống (Cold &amp; {registry.latency.num_warm_requests ?? "—"} Warm Requests)
                   </h3>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 font-mono">
@@ -672,16 +704,17 @@ export default function AblationEvaluationPage() {
               <TrendingUp className="w-4 h-4 text-indigo-500" />
             </div>
             <div className="text-2xl sm:text-3xl font-black font-mono text-indigo-600 dark:text-indigo-400">
-              +{(data.key_findings.auroc_gain_over_tabular * 100).toFixed(2)}%
+              {data.key_findings.auroc_gain_over_tabular > 0 ? "+" : ""}
+              {(data.key_findings.auroc_gain_over_tabular * 100).toFixed(2)}%
             </div>
             <p className="text-[11px] text-slate-500">
-              Kết quả lấy từ artifact huấn luyện strict split hiện hành.
+              So với FT-Transformer, trung bình 5 seed trên tập kiểm thử.
             </p>
           </div>
 
           <div className="p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-white dark:bg-slate-900 shadow-sm space-y-1.5">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-              <span>Macro AUROC Tốt Nhất</span>
+              <span>Macro AUROC</span>
               <Sparkles className="w-4 h-4 text-emerald-500" />
             </div>
             <div className="text-2xl sm:text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400">
@@ -887,7 +920,7 @@ export default function AblationEvaluationPage() {
               <span>Tại sao Concat kém hơn Cross-Attention?</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Mô hình Concat ghép phẳng hai vector [h_tab || h_text] nhưng chưa khai thác được tương tác ma trận chú ý chéo giữa chỉ số số học và từ vựng lâm sàng, ghi nhận AUROC thấp hơn (-0.0263) so với Cross-Attention trên tập kiểm thử này.
+              Mô hình Concat ghép phẳng hai vector [h_tab || h_text] nhưng chưa khai thác được tương tác ma trận chú ý chéo giữa chỉ số số học và từ vựng lâm sàng, ghi nhận AUROC thấp hơn ({concatGap.toFixed(4)}) so với Cross-Attention trên tập kiểm thử này.
             </p>
           </div>
 
@@ -907,7 +940,9 @@ export default function AblationEvaluationPage() {
               <span>Hiệu chuẩn Temperature Scaling</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              10.13% xuống 9.73% theo artifact hiện hành.
+              {calibration
+                ? `ECE của mô hình triển khai: ${(calibration.methods.uncalibrated.ece_10_equal_width * 100).toFixed(2)}% trước và ${(calibration.methods.temperature.ece_10_equal_width * 100).toFixed(2)}% sau hiệu chuẩn (T = ${calibration.temperature}). Vẫn cao hơn mốc 5%.`
+                : "Chưa có số liệu hiệu chuẩn."}
             </p>
           </div>
         </div>

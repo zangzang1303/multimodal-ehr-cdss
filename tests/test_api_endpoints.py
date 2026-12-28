@@ -2,6 +2,7 @@
 Unit Tests for FastAPI REST Endpoints & Pydantic Schemas
 """
 
+import json
 import tempfile
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from src.api.schemas import (
     ClinicalNoteInput,
     TabularFeatures,
 )
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_health_check(client):
@@ -249,7 +252,7 @@ def test_predict_baseline_endpoint(client, monkeypatch):
     response = client.post("/api/v1/predict/baseline", json=payload)
     assert response.status_code == 200
     data = response.json()
-    assert data["prediction_source"] == "fitted_baseline_artifacts_seed42"
+    assert data["prediction_source"] == "fitted_baseline_artifacts"
 
     assert data["patient_id"] == "PT-001"
     assert "baseline_results" in data
@@ -266,6 +269,11 @@ def test_predict_baseline_endpoint(client, monkeypatch):
         assert 0.0 <= results[key]["confidence"] <= 1.0
 
 
+def _registry_rows() -> dict:
+    registry = json.loads((REPO_ROOT / "results" / "registry.json").read_text(encoding="utf-8"))
+    return {row["model"]: row for row in registry["rq1_multiseed_comparison"]["models"]}
+
+
 def test_benchmarks_baselines_endpoint(client):
     opt_resp = client.options("/api/v1/benchmarks/baselines")
     assert opt_resp.status_code == 200
@@ -274,10 +282,23 @@ def test_benchmarks_baselines_endpoint(client):
     assert response.status_code == 200
     data = response.json()
     assert "benchmark_metadata" in data
-    results = data.get("results", data)
-    assert "baseline_1_classical_tabular" in results
-    assert "baseline_2_tabular_deep" in results
-    assert "baseline_3_text_only" in results
+    results = data["results"]
+    rows = _registry_rows()
+    for key, model in (
+        ("baseline_1_classical_tabular", "catboost"),
+        ("baseline_2_tabular_deep", "ft_transformer"),
+        ("baseline_3_text_only", "bert_ft"),
+    ):
+        assert results[key]["macro_auroc"] == rows[model]["auroc_mean"]
+        assert results[key]["ece"] == rows[model]["ece_mean"]
+
+
+def test_benchmarks_unavailable_without_registry(client, monkeypatch, tmp_path):
+    from src.api.routes import benchmarks
+
+    monkeypatch.setattr(benchmarks, "REGISTRY_PATH", tmp_path / "missing.json")
+    assert client.get("/api/v1/benchmarks/baselines").status_code == 503
+    assert client.get("/api/v1/benchmarks/ablation").status_code == 503
 
 
 def test_predict_mock_endpoint(client):
@@ -396,16 +417,16 @@ def test_benchmarks_ablation_endpoint(client):
     assert "concat_fusion" in models
     assert "cross_attention_fusion" in models
 
-    # The dashboard must report the canonical training artifact, not fixture values.
-    import json
-    from pathlib import Path
-
-    artifact = json.loads((Path(__file__).resolve().parents[1] / "data" / "ablation_results.json").read_text(encoding="utf-8"))
-    tab_auroc = models["tabular_only"]["macro_auroc"]
-    ca_auroc = models["cross_attention_fusion"]["macro_auroc"]
-    assert tab_auroc == artifact["variants"]["tabular"]["test"]["macro_auroc"]
-    assert ca_auroc == artifact["variants"]["cross_attention"]["test"]["macro_auroc"]
-    assert models["cross_attention_fusion"]["ece"] == artifact["variants"]["cross_attention"]["test"]["ece"]
+    # The dashboard must report the same multi-seed means as the paper tables.
+    rows = _registry_rows()
+    for key, model in (
+        ("tabular_only", "ft_transformer"),
+        ("text_only", "bert_frozen"),
+        ("concat_fusion", "concat_frozen"),
+        ("cross_attention_fusion", "xattn_frozen"),
+    ):
+        assert models[key]["macro_auroc"] == rows[model]["auroc_mean"]
+        assert models[key]["ece"] == rows[model]["ece_mean"]
 
 
 def test_multimodal_checkpoint_contract_and_unavailable_assets(client, monkeypatch):
@@ -427,7 +448,12 @@ def test_multimodal_checkpoint_contract_and_unavailable_assets(client, monkeypat
         "temperature": 1.3,
         "training_metadata": {"trained_at": "2026-11-05", "calibrated_test_metrics": {"ece": 0.12}},
     }
-    monkeypatch.setattr(inference, "predict_checkpoint", lambda *_: (checkpoint, [0.4, 0.3, 0.2, 0.1]))
+    streams = {"tabular": [0.1, 0.7, 0.1, 0.1], "text": [0.6, 0.2, 0.1, 0.1]}
+    monkeypatch.setattr(
+        inference,
+        "predict_checkpoint_with_streams",
+        lambda *_: (checkpoint, [0.4, 0.3, 0.2, 0.1], streams),
+    )
     response = client.post("/api/v1/predict/multimodal", json=payload)
     assert response.status_code == 200
     data = response.json()
@@ -435,11 +461,43 @@ def test_multimodal_checkpoint_contract_and_unavailable_assets(client, monkeypat
     assert data["calibrated"] is True
     assert sum(item["probability"] for item in data["top_k_predictions"]) == pytest.approx(1)
     assert data["ece_score"] == 0.12
+    modality = data["modality_streams"]
+    assert modality["tabular_stream"]["predicted_disease"] == "COPD"
+    assert modality["tabular_stream"]["confidence"] == pytest.approx(0.7)
+    assert modality["text_stream"]["predicted_disease"] == "ASTHMA"
+    assert modality["multimodal_fusion"]["predicted_disease"] == "ASTHMA"
+    assert modality["multimodal_fusion"]["confidence"] == pytest.approx(0.4)
+
+    # Masked modalities return the matching stream and drop the comparison with the masked one.
+    masked = client.post(
+        "/api/v1/predict/multimodal", json={**payload, "missing_modality": "tabular"}
+    ).json()
+    assert masked["predicted_disease"] == "ASTHMA"
+    assert masked["confidence"] == pytest.approx(0.6)
+    assert set(masked["modality_streams"]) == {"text_stream"}
+    masked = client.post(
+        "/api/v1/predict/multimodal",
+        json={**payload, "clinical_notes": "", "missing_modality": "text"},
+    ).json()
+    assert masked["predicted_disease"] == "COPD"
+    assert set(masked["modality_streams"]) == {"tabular_stream"}
+
+    # Without a stored ECE the registry value is used, but only for the same seed and temperature.
+    calibration = json.loads((REPO_ROOT / "results" / "registry.json").read_text(encoding="utf-8"))[
+        "rq4_calibration"
+    ]
+    checkpoint.update(
+        training_metadata={}, seed=calibration["seed"], temperature=calibration["temperature"]
+    )
+    data = client.post("/api/v1/predict/multimodal", json=payload).json()
+    assert data["ece_score"] == calibration["methods"]["temperature"]["ece_10_equal_width"]
+    checkpoint["seed"] = -1
+    assert client.post("/api/v1/predict/multimodal", json=payload).json()["ece_score"] is None
 
     payload["clinical_notes"] = " "
     assert client.post("/api/v1/predict/multimodal", json=payload).status_code == 422
     payload["clinical_notes"] = "Patient reports intermittent wheezing and cough."
-    monkeypatch.setattr(inference, "predict_checkpoint", lambda *_: (_ for _ in ()).throw(FileNotFoundError("missing weights")))
+    monkeypatch.setattr(inference, "predict_checkpoint_with_streams", lambda *_: (_ for _ in ()).throw(FileNotFoundError("missing weights")))
     assert client.post("/api/v1/predict/multimodal", json=payload).status_code == 503
 
 
@@ -465,11 +523,9 @@ def test_evaluation_benchmark_endpoint(client):
     assert "model_benchmarks" in data
     benchmarks = data["model_benchmarks"]
     assert "mcdss_multimodal_core" in benchmarks
-    import json
-    ablation = json.loads((Path(__file__).resolve().parents[1] / "data" / "ablation_results.json").read_text())
-    expected = ablation["variants"]["cross_attention"]["test"]
-    assert benchmarks["mcdss_multimodal_core"]["macro_auroc"] == pytest.approx(expected["macro_auroc"])
-    assert benchmarks["mcdss_multimodal_core"]["ece"] == pytest.approx(expected["ece"])
+    expected = _registry_rows()["xattn_frozen"]
+    assert benchmarks["mcdss_multimodal_core"]["macro_auroc"] == expected["auroc_mean"]
+    assert benchmarks["mcdss_multimodal_core"]["ece"] == expected["ece_mean"]
     assert data["evaluation_metadata"]["dca_status"] in (
         "illustrative_simulation_pending_patient_level_predictions",
         "empirical_holdout_predictions",

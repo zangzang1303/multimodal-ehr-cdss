@@ -43,7 +43,11 @@ def evaluate(
         qdrant_client=qdrant_client,
         strict_qdrant=bool(qdrant_client is not None or require_qdrant),
     )
-    if qdrant_client is not None and retriever.embedding_fn is None:
+    if (
+        qdrant_client is not None
+        and retriever.embedding_mode == "hashed_fallback"
+        and os.getenv("MCDSS_ALLOW_HASHED_DENSE") != "1"
+    ):
         raise RuntimeError(
             "Qdrant evaluation needs the encoder used at ingest: set MCDSS_DENSE_MODEL "
             "(or MCDSS_ALLOW_HASHED_DENSE=1 for a hash-ingested collection)."

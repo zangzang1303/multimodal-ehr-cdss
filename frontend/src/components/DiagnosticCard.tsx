@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
     Activity,
     AlertOctagon,
@@ -71,38 +71,53 @@ export default function DiagnosticCard({
 
     const topBand = getRiskBandConfig();
 
-    const handleAuditEvidence = async () => {
-        if (explainData) {
-            setShowExplanation(!showExplanation);
-            return;
-        }
+    // Notes are read at prediction time; typing in the form must not re-trigger the audit.
+    const notesRef = useRef(clinicalNotes);
+    notesRef.current = clinicalNotes;
+    const requestIdRef = useRef(0);
 
-        if (!clinicalNotes || clinicalNotes.trim().length < 5) {
-            setExplainError("Cần nhập ghi chú bệnh án trước khi đối chiếu chứng cứ.");
+    const runExplain = useCallback(async () => {
+        const notes = notesRef.current;
+        const requestId = ++requestIdRef.current;
+        setExplainData(null);
+        setExplainError(null);
+        if (!notes || notes.trim().length < 5) {
+            setExplainError("Lần dự đoán này không dùng ghi chú nên không có chứng cứ để đối chiếu.");
             return;
         }
 
         setExplainLoading(true);
-        setExplainError(null);
-
         try {
             const data = await explainClinicalCase({
                 patient_id: result.patient_id,
-                clinical_notes: clinicalNotes,
+                clinical_notes: notes,
                 target_diagnosis: result.predicted_disease,
                 differential_diagnosis:
                     result.top_k_predictions[1]?.disease || undefined,
             });
+            if (requestId !== requestIdRef.current) return; // a newer prediction superseded this one
             setExplainData(data);
             setShowExplanation(true);
         } catch (err: unknown) {
-            if (err instanceof Error) {
-                setExplainError(err.message);
-            } else {
-                setExplainError("Không thể kết nối dịch vụ Agentic RAG");
-            }
+            if (requestId !== requestIdRef.current) return;
+            setExplainError(
+                err instanceof Error ? err.message : "Không thể kết nối dịch vụ Agentic RAG",
+            );
         } finally {
-            setExplainLoading(false);
+            if (requestId === requestIdRef.current) setExplainLoading(false);
+        }
+    }, [result]);
+
+    // Evidence and guidelines appear automatically for every new prediction.
+    useEffect(() => {
+        runExplain();
+    }, [runExplain]);
+
+    const handleAuditEvidence = () => {
+        if (explainData) {
+            setShowExplanation(!showExplanation);
+        } else if (!explainLoading) {
+            runExplain();
         }
     };
 
@@ -348,13 +363,23 @@ export default function DiagnosticCard({
                         )}
                     </button>
 
-                    {showStreamDetails && (
+                    {showStreamDetails && !result.modality_streams.multimodal_fusion && (
+                        <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                            Đang che một phương thức: kết quả trên chỉ dựa vào{" "}
+                            {result.modality_streams.text_stream ? "ghi chú lâm sàng" : "bảng số"}, nên
+                            không có so sánh giữa các phương thức.
+                        </p>
+                    )}
+                    {showStreamDetails && result.modality_streams.multimodal_fusion && (
                         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 animate-in fade-in duration-200">
                             {/* Tabular Stream */}
                             <div className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                                     <Cpu className="w-3.5 h-3.5 text-sky-500" />
-                                    <span>Dữ Liệu Bảng (Tabular)</span>
+                                    <span>
+                                        {result.modality_streams.tabular_stream?.stream_name ||
+                                            "Dữ Liệu Bảng (Tabular)"}
+                                    </span>
                                 </div>
                                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                                     {result.modality_streams.tabular_stream
@@ -374,7 +399,10 @@ export default function DiagnosticCard({
                             <div className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
                                     <FileText className="w-3.5 h-3.5 text-emerald-500" />
-                                    <span>Ghi Chú Lâm Sàng (Text)</span>
+                                    <span>
+                                        {result.modality_streams.text_stream?.stream_name ||
+                                            "Ghi Chú Lâm Sàng (Text)"}
+                                    </span>
                                 </div>
                                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                                     {result.modality_streams.text_stream
@@ -408,6 +436,14 @@ export default function DiagnosticCard({
                                     </span>
                                 </div>
                             </div>
+                            {result.prediction_source === "checkpoint" && (
+                                <p className="md:col-span-3 text-[11px] text-slate-500 dark:text-slate-400 italic">
+                                    Ước lượng bằng cách che phương thức còn lại trên cùng mô hình
+                                    cross-attention (văn bản → câu giữ chỗ RQ4; bảng số → trung bình
+                                    tập train, biến phân loại &quot;thiếu&quot;); không phải mô hình đơn
+                                    phương thức huấn luyện riêng.
+                                </p>
+                            )}
                         </div>
                     )}
                 </div>
@@ -480,15 +516,17 @@ export default function DiagnosticCard({
                             {explainLoading ? (
                                 <>
                                     <Activity className="w-4 h-4 animate-spin" />
-                                    <span>Đang hội chẩn Agentic RAG...</span>
+                                    <span>Đang đối chiếu phác đồ...</span>
                                 </>
                             ) : (
                                 <>
                                     <Sparkles className="w-4 h-4" />
                                     <span>
                                         {showExplanation
-                                            ? "Ẩn Bảng Chứng Cứ"
-                                            : "Xem Bằng Chứng & Phác Đồ"}
+                                            ? "Ẩn bằng chứng"
+                                            : explainData
+                                              ? "Hiện bằng chứng"
+                                              : "Đối chiếu lại"}
                                     </span>
                                 </>
                             )}
@@ -515,6 +553,21 @@ export default function DiagnosticCard({
                                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-mono">
                                             Chế độ: {explainData.reasoning_mode || "deterministic_template"} (Pipeline truy xuất + neo bằng chứng tất định)
                                         </span>
+                                        {explainData.retrieval_mode && (
+                                            <span
+                                                className={`text-[10px] px-2 py-0.5 rounded-full font-mono border ${
+                                                    explainData.retrieval_mode === "hybrid_rrf"
+                                                        ? "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30"
+                                                        : "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                                                }`}
+                                                title="Đường truy xuất phác đồ của lần đối chiếu này"
+                                            >
+                                                Truy xuất:{" "}
+                                                {explainData.retrieval_mode === "hybrid_rrf"
+                                                    ? `Qdrant + BM25 (${explainData.embedding_mode || "dense"})`
+                                                    : "BM25 (dự phòng, không có Qdrant)"}
+                                            </span>
+                                        )}
                                         <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30">
                                             {explainData.primary_diagnosis_name}{" "}
                                             (Ưu tiên)

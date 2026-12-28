@@ -228,35 +228,25 @@ class HybridGuidelineRetriever:
         self.embedding_fn = embedding_fn
         self.strict_qdrant = strict_qdrant
         self.last_retrieval_metadata: Dict[str, Any] = {}
+        # Which encoder produced the dense vectors; set by build_default_retriever().
+        self.embedding_mode: str = "custom" if embedding_fn is not None else "none"
         if self.qdrant_client is None and os.getenv("QDRANT_URL"):
             from qdrant_client import QdrantClient
 
             self.qdrant_client = QdrantClient(url=os.environ["QDRANT_URL"], timeout=2)
-        if self.embedding_fn is None and os.getenv("MCDSS_DENSE_MODEL"):
-            from sentence_transformers import SentenceTransformer
-
-            encoder = SentenceTransformer(os.environ["MCDSS_DENSE_MODEL"], local_files_only=True)
-            self.embedding_fn = lambda text: encoder.encode(text, normalize_embeddings=True).tolist()
-        # Label of the query encoder actually used for the dense branch (reported in metadata).
-        if embedding_fn is not None:
-            self.dense_encoder = "caller_supplied"
-        elif self.embedding_fn is not None:
-            self.dense_encoder = os.environ["MCDSS_DENSE_MODEL"]
-        else:
-            self.dense_encoder = None
+        dense_model = os.getenv("MCDSS_DENSE_MODEL", "")
+        if self.embedding_fn is None and self.qdrant_client is not None and dense_model.lower() not in (
+            "", "none", "hashed"
+        ):
+            self.embedding_fn, self.embedding_mode = _load_dense_encoder(dense_model)
         if self.embedding_fn is None and self.qdrant_client is not None:
-            # Hashed vectors do not share the embedding space of a corpus ingested with a
-            # sentence-transformer, so their similarity scores are not semantic retrieval.
-            # Without the matching encoder the dense branch is disabled (BM25-only) unless the
-            # experimental hashed mode is requested explicitly (e.g. for a hash-ingested corpus).
-            if os.getenv("MCDSS_ALLOW_HASHED_DENSE") == "1":
-                self.embedding_fn = _hashed_dense_fallback
-                self.dense_encoder = "hashed_experimental_not_semantic"
-            else:
-                logger.warning(
-                    "Qdrant is configured but no matching dense encoder (MCDSS_DENSE_MODEL) is set; "
-                    "dense retrieval disabled, using BM25 only."
-                )
+            self.embedding_fn = _hashed_dense_fallback
+            self.embedding_mode = "hashed_fallback"
+
+    @property
+    def dense_encoder(self) -> Optional[str]:
+        """Label of the encoder behind the dense branch (None when there is no dense branch)."""
+        return None if self.embedding_mode == "none" else self.embedding_mode
 
     def _tokenize(self, text: str) -> List[str]:
         """Simple lower-case word tokenizer."""
@@ -348,16 +338,8 @@ class HybridGuidelineRetriever:
                 # Keep sparse fallback resilient only when strict_qdrant=False
                 dense = []
 
-        if dense:
-            mode = "hybrid_rrf_hashed_experimental" if self.dense_encoder == "hashed_experimental_not_semantic" else "hybrid_rrf"
-        elif dense_error:
-            mode = "bm25_fallback_on_error"
-        elif self.qdrant_client is not None and self.embedding_fn is None:
-            mode = "bm25_only_no_dense_encoder"
-        else:
-            mode = "bm25_only"
         self.last_retrieval_metadata = {
-            "mode": mode,
+            "mode": "hybrid_rrf" if dense else ("bm25_fallback_on_error" if dense_error else "bm25_only"),
             "dense_encoder": self.dense_encoder,
             "qdrant_configured": self.qdrant_client is not None,
             "dense_hit_count": len(dense),
@@ -374,3 +356,79 @@ class HybridGuidelineRetriever:
                     merged[key].update(item)
         results = sorted(merged.values(), key=lambda item: item["fusion_score"], reverse=True)
         return results[:top_k]
+
+
+def _load_rag_config() -> Dict[str, Any]:
+    config_path = Path(__file__).resolve().parents[2] / "configs" / "rag_config.yaml"
+    try:
+        import yaml
+
+        return yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        logger.warning("Could not read %s: %s", config_path, exc)
+        return {}
+
+
+def _load_dense_encoder(model_name: str):
+    """Return (embedding_fn, embedding_mode). Falls back to hashed vectors when the
+    sentence-transformer is not in the local HF cache (never downloads at runtime)."""
+    if model_name.lower() in ("", "none", "hashed"):
+        return _hashed_dense_fallback, "hashed_fallback"
+    try:
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        from sentence_transformers import SentenceTransformer
+
+        encoder = SentenceTransformer(model_name, local_files_only=True)
+
+        def embed(text: str) -> List[float]:
+            return encoder.encode(text, normalize_embeddings=True, show_progress_bar=False).tolist()
+
+        # Batch path used by ClinicalKnowledgeIngestor when indexing the corpus.
+        embed.batch = lambda texts: encoder.encode(
+            list(texts), normalize_embeddings=True, show_progress_bar=False, batch_size=16
+        ).tolist()
+        return embed, model_name.rsplit("/", 1)[-1]
+    except Exception as exc:
+        logger.warning("Dense encoder %s unavailable, using hashed vectors: %s", model_name, exc)
+        return _hashed_dense_fallback, "hashed_fallback"
+
+
+def build_default_retriever() -> HybridGuidelineRetriever:
+    """Hybrid retriever backed by a populated Qdrant collection.
+
+    - Encoder: ``MCDSS_DENSE_MODEL`` or ``embedding_model`` in configs/rag_config.yaml,
+      loaded offline; ``MCDSS_DENSE_MODEL=none`` forces hashed vectors (CI / fast tests).
+    - Store: Qdrant at ``QDRANT_URL`` when set, else an in-process ``:memory:`` instance.
+    - The guideline corpus is (re)ingested with the same encoder used for queries, so
+      stored and query vectors always come from one model.
+    """
+    from qdrant_client import QdrantClient
+
+    from src.agent.knowledge_ingest import ClinicalKnowledgeIngestor
+
+    config = _load_rag_config()
+    model_name = os.getenv("MCDSS_DENSE_MODEL", config.get("embedding_model", ""))
+    embedding_fn, embedding_mode = _load_dense_encoder(model_name)
+    collection = config.get("collection_name", "clinical_guidelines")
+
+    qdrant_url = os.getenv("QDRANT_URL")
+    client = QdrantClient(url=qdrant_url, timeout=5) if qdrant_url else QdrantClient(":memory:")
+    guidelines_dir = Path(__file__).resolve().parents[2] / "data" / "guidelines"
+    try:
+        ClinicalKnowledgeIngestor(
+            qdrant_client=client,
+            collection_name=collection,
+            embedding_fn=embedding_fn,
+        ).ingest(guidelines_dir=str(guidelines_dir), recreate_collection=True)
+    except Exception as exc:
+        logger.warning("Guideline ingest into Qdrant failed, retrieval will be BM25-only: %s", exc)
+        retriever = HybridGuidelineRetriever()
+        retriever.embedding_mode = "none"
+        return retriever
+
+    retriever = HybridGuidelineRetriever(
+        qdrant_client=client, collection_name=collection, embedding_fn=embedding_fn
+    )
+    retriever.embedding_mode = embedding_mode
+    retriever.qdrant_target = qdrant_url or "in_memory"
+    return retriever

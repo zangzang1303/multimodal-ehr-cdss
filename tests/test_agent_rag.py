@@ -152,34 +152,41 @@ def test_hybrid_retriever_uses_qdrant_and_requires_source_metadata():
     assert all(item["chunk_id"] != "NO_SOURCE" for item in results)
 
 
-def test_hybrid_retriever_disables_dense_without_matching_encoder(monkeypatch):
-    """Hashed query vectors are not in the sentence-transformer space: without the matching
-    encoder the dense branch is skipped (BM25-only) unless hashed mode is opted into."""
-    from types import SimpleNamespace
+def test_build_default_retriever_populates_in_memory_qdrant(monkeypatch):
+    """Factory ingests the guideline corpus into Qdrant with the query encoder and
+    returns hybrid (dense + BM25) results that carry full source provenance."""
+    from src.agent.retriever import build_default_retriever
 
-    class FakeQdrant:
-        def __init__(self):
-            self.queries = []
+    monkeypatch.delenv("QDRANT_URL", raising=False)
+    monkeypatch.setenv("MCDSS_DENSE_MODEL", "none")
+    retriever = build_default_retriever()
+    assert retriever.embedding_mode == "hashed_fallback"
+    assert retriever.qdrant_target == "in_memory"
+    points = retriever.qdrant_client.count(retriever.collection_name).count
+    assert points == len(retriever.corpus)
 
-        def query_points(self, **kwargs):
-            self.queries.append(kwargs)
-            return SimpleNamespace(points=[])
+    results = retriever.retrieve("tiêu chuẩn chẩn đoán phân biệt ASTHMA và COPD", top_k=3)
+    assert retriever.last_retrieval_metadata["mode"] == "hybrid_rrf"
+    assert retriever.last_retrieval_metadata["dense_hit_count"] > 0
+    assert len(results) == 3
+    for item in results:
+        assert all(item.get(k) for k in ("chunk_id", "source_id", "version", "section_locator"))
 
-    monkeypatch.delenv("MCDSS_DENSE_MODEL", raising=False)
-    monkeypatch.delenv("MCDSS_ALLOW_HASHED_DENSE", raising=False)
-    client = FakeQdrant()
-    retriever = HybridGuidelineRetriever(qdrant_client=client)
-    results = retriever.retrieve("COPD khó thở hút thuốc", top_k=3)
-    assert results
-    assert client.queries == []
-    assert retriever.last_retrieval_metadata["mode"] == "bm25_only_no_dense_encoder"
-    assert retriever.last_retrieval_metadata["dense_encoder"] is None
 
-    monkeypatch.setenv("MCDSS_ALLOW_HASHED_DENSE", "1")
-    hashed = HybridGuidelineRetriever(qdrant_client=client)
-    hashed.retrieve("COPD", top_k=3)
-    assert len(client.queries) == 1
-    assert hashed.last_retrieval_metadata["dense_encoder"] == "hashed_experimental_not_semantic"
+def test_agent_explain_reports_retrieval_mode(client):
+    response = client.post(
+        "/api/v1/agent/explain",
+        json={
+            "patient_id": "PT-TEST",
+            "clinical_notes": "Progressive exertional dyspnea and chronic productive cough.",
+            "target_diagnosis": "COPD",
+            "differential_diagnosis": "ASTHMA",
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["retrieval_mode"] == "hybrid_rrf"
+    assert data["embedding_mode"] == "hashed_fallback"
 
 
 def test_agent_explain_endpoint_pt0044():
