@@ -17,11 +17,12 @@
 \contentsline {table}{\numberline {6.6}{\ignorespaces RQ4c - Bảng độ bền khi thiếu dữ liệu lúc suy luận}}{32}{table.caption.27}%
 \contentsline {table}{\numberline {6.7}{\ignorespaces Độ bền nội bộ qua 5-fold grouped CV và temporal split}}{33}{table.caption.29}%
 \contentsline {table}{\numberline {6.8}{\ignorespaces Đánh giá phân nhóm công bằng của mô hình triển khai}}{34}{table.caption.30}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces Kết quả trước và sau khi che giờ khám trong ghi chú}}{36}{table.caption.32}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Tóm tắt kết quả tự đánh giá 4 miền tiêu chuẩn PROBAST+AI}}{39}{table.caption.32}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Đánh giá tỷ lệ rò rỉ thông tin định danh PHI trước và sau cải tiến}}{40}{table.caption.33}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Tóm tắt kết quả tự đánh giá 4 miền tiêu chuẩn PROBAST+AI}}{41}{table.caption.33}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Đánh giá tỷ lệ rò rỉ thông tin định danh PHI trước và sau cải tiến}}{42}{table.caption.34}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Đối chiếu các mục chính TRIPOD+AI trong M-CDSS}}{49}{table.caption.36}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Đối chiếu các mục chính TRIPOD+AI trong M-CDSS}}{51}{table.caption.37}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Đánh giá chi tiết 20 câu hỏi tín hiệu chuẩn PROBAST+AI}}{51}{table.caption.37}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Đánh giá chi tiết 20 câu hỏi tín hiệu chuẩn PROBAST+AI}}{53}{table.caption.38}%

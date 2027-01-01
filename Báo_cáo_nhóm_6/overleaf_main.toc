@@ -35,20 +35,21 @@
 \contentsline {section}{\numberline {6.1}RQ1 - So sánh công bằng giữa các mô hình}{25}{section.6.1}%
 \contentsline {section}{\numberline {6.2}RQ2 - Tín hiệu văn bản đến từ đâu}{27}{section.6.2}%
 \contentsline {section}{\numberline {6.3}RQ3 - Khi nào dung hợp có ích (mô phỏng)}{28}{section.6.3}%
-\contentsline {section}{\numberline {6.4}RQ4 - Hiệu chuẩn, lợi ích ròng và độ bền}{30}{section.6.4}%
+\contentsline {section}{\numberline {6.4}RQ4 - Hiệu chuẩn, lợi ích ròng và độ bền}{29}{section.6.4}%
 \contentsline {section}{\numberline {6.5}Phân nhóm và phân tích lỗi}{33}{section.6.5}%
-\contentsline {section}{\numberline {6.6}RQ5 - Truy xuất và neo bằng chứng}{35}{section.6.6}%
-\contentsline {chapter}{\numberline {7}Thảo Luận, Thẩm Định PROBAST+AI và Tuyên Bố Y Đức}{36}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Diễn giải kết quả chính}{36}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Giới hạn}{37}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Đối Chiếu Tiêu Chuẩn Nguy Cơ Sai Lệch Quốc Tế PROBAST+AI}{38}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Kiểm Toán Bảo Mật PHI Trước và Sau Cải Tiến}{38}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Ma Trận Giấy Phép Bản Quyền Hệ Thống}{40}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Lộ Trình Ngoại Kiểm và Khảo Sát Chuyên Gia}{41}{section.7.6}%
-\contentsline {chapter}{\numberline {8}Kết Luận và Hướng Phát Triển}{43}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Tổng kết đóng góp}{43}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Hướng phát triển tiếp theo}{44}{section.8.2}%
-\contentsline {chapter}{Tài Liệu Tham Khảo}{45}{section*.34}%
-\contentsline {chapter}{\numberline {A}Phụ Lục: Đối Chiếu Các Mục Chính Của TRIPOD+AI}{48}{chapter.A}%
-\contentsline {chapter}{\numberline {B}Phụ Lục: Báo Cáo Thẩm Định Chi Tiết 20 Câu Hỏi Tín Hiệu PROBAST+AI}{50}{chapter.B}%
-\contentsline {paragraph}{Kết luận tổng thể:}{50}{paragraph*.38}%
+\contentsline {section}{\numberline {6.6}RQ5 - Truy xuất và neo bằng chứng}{34}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Phân tích bổ sung - che giờ khám trong ghi chú}{36}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Thảo Luận, Thẩm Định PROBAST+AI và Tuyên Bố Y Đức}{38}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Diễn giải kết quả chính}{38}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Giới hạn}{40}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Đối Chiếu Tiêu Chuẩn Nguy Cơ Sai Lệch Quốc Tế PROBAST+AI}{40}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Kiểm Toán Bảo Mật PHI Trước và Sau Cải Tiến}{41}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Ma Trận Giấy Phép Bản Quyền Hệ Thống}{42}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Lộ Trình Ngoại Kiểm và Khảo Sát Chuyên Gia}{43}{section.7.6}%
+\contentsline {chapter}{\numberline {8}Kết Luận và Hướng Phát Triển}{45}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Tổng kết đóng góp}{45}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Hướng phát triển tiếp theo}{46}{section.8.2}%
+\contentsline {chapter}{Tài Liệu Tham Khảo}{47}{section*.35}%
+\contentsline {chapter}{\numberline {A}Phụ Lục: Đối Chiếu Các Mục Chính Của TRIPOD+AI}{50}{chapter.A}%
+\contentsline {chapter}{\numberline {B}Phụ Lục: Báo Cáo Thẩm Định Chi Tiết 20 Câu Hỏi Tín Hiệu PROBAST+AI}{52}{chapter.B}%
+\contentsline {paragraph}{Kết luận tổng thể:}{52}{paragraph*.39}%

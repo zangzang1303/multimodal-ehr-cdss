@@ -2,6 +2,8 @@
 
 Cập nhật ngày 28/12/2026, sau khi có đủ kết quả che giờ khám. Có 29 chỗ ở báo cáo nhóm 6 và 13 chỗ ở báo cáo dung hợp. File này thay cho bản cũ.
 
+> **Cập nhật 01/01/2027:** mỗi mục đã có nhãn `ƯU TIÊN 1`, `2` hoặc `3`. Thứ tự làm xem phần 0 của file `ket_qua_kiem_tra_va_viec_con_lai.md`. Không cần chờ TV1 cho mục ưu tiên 1 và 2.
+
 ## Cách dùng file này
 
 - Mỗi mục có **Tìm** (câu đang có) và **Thay bằng** (câu mới). Copy phần **Tìm**, bấm Ctrl+F trong file `.tex`, rồi thay.
@@ -20,16 +22,16 @@ Cập nhật ngày 28/12/2026, sau khi có đủ kết quả che giờ khám. C�
 
 - [ ] Gửi kết quả cho TV1 và TV2, và cả nhóm đồng ý thêm phần phân tích bổ sung. Các mục `GIỜ KHÁM` làm thay đổi kết luận chính.
 - [ ] Nhờ TV1 kiểm tra lại số liệu. Chạy `python extra/tong_hop_che_gio.py` để tính lại, kết quả nằm ở `extra/ket_qua_che_gio.json`. Các số này chưa có trong kho kết quả chung của nhóm.
-- [ ] Các mục `TÁI LẬP` và `ĐỘ TRỄ` sửa được ngay.
+- [x] Các mục `TÁI LẬP` và `ĐỘ TRỄ` sửa được ngay.
 
 
 ---
 
 ## Phần A. Báo cáo nhóm 6 (`overleaf_main.tex`)
 
-### A1. Phụ lục B, câu hỏi 2.4, cuối ô giải thích (dòng 1667) `GIỜ KHÁM`
+### A1. Phụ lục B, câu hỏi 2.4, cuối ô giải thích (dòng 1667) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nêu phần còn sót.
 
@@ -42,9 +44,9 @@ và che mọi từ khóa chẩn đoán. \\
 và che mọi từ khóa chẩn đoán. Tuy nhiên, giờ khám còn sót trong ghi chú làm lộ nhãn COPD (Mục~\ref{sec:time_masked}). \\
 ```
 
-### A2. Phụ lục B, câu hỏi 2.4, cột trả lời (dòng 1667) `GIỜ KHÁM`
+### A2. Phụ lục B, câu hỏi 2.4, cột trả lời (dòng 1667) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Câu trả lời “Có” không còn đúng. Bảng này chỉ dùng ba mức Có, Không và Chưa rõ.
 
@@ -57,9 +59,9 @@ Câu trả lời “Có” không còn đúng. Bảng này chỉ dùng ba mức 
 2.4 & Có loại bỏ các biến số vi phạm chuỗi thời gian hoặc lộ nhãn trực tiếp không? & Không &
 ```
 
-### A3. Phụ lục B, dòng tiêu đề Miền 2 (dòng 1663) `GIỜ KHÁM`
+### A3. Phụ lục B, dòng tiêu đề Miền 2 (dòng 1663) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Khớp với bảng ở Mục 7.3.
 
@@ -72,9 +74,9 @@ MIỀN 2: BIẾN DỰ BÁO - Nguy cơ sai lệch: CHƯA RÕ
 MIỀN 2: BIẾN DỰ BÁO - Nguy cơ sai lệch: CAO
 ```
 
-### A4. Phụ lục A, mục 21 (Khả năng tiếp cận) (dòng 1631) `TÁI LẬP`
+### A4. Phụ lục A, mục 21 (Khả năng tiếp cận) (dòng 1631) `TÁI LẬP` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Mục này hỏi cả dữ liệu nhưng câu trả lời chưa nhắc tới.
 
@@ -87,9 +89,9 @@ Công bố đầy đủ mã nguồn, tệp kê khai dữ liệu và kho kết qu
 Công bố đầy đủ mã nguồn, tệp kê khai dữ liệu và kho kết quả hợp nhất trên kho lưu trữ dự án. Bộ dữ liệu đã xử lý chưa được công bố kèm. \\
 ```
 
-### A5. Mục 8.1, ý 4, câu đầu (dòng 1556) `GIỜ KHÁM`
+### A5. Mục 8.1, ý 4, câu đầu (dòng 1556) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Quy trình kiểm toán đã bỏ sót giờ khám.
 
@@ -102,9 +104,9 @@ Quy trình kiểm toán đã bỏ sót giờ khám.
 đã chặn kịp một bản dữ liệu trung gian rò rỉ nhãn, nhưng còn bỏ sót giờ khám trong ghi chú.
 ```
 
-### A6. Mục 8.1, ý 4, phần in đậm (dòng 1556) `TÁI LẬP`
+### A6. Mục 8.1, ý 4, phần in đậm (dòng 1556) `TÁI LẬP` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra một bộ khác.
 
@@ -117,9 +119,9 @@ Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra
 \textbf{Kiểm toán rò rỉ và nguyên mẫu phần mềm:}
 ```
 
-### A7. Mục 8.1, ý 2 (dòng 1554) `GIỜ KHÁM`
+### A7. Mục 8.1, ý 2 (dòng 1554) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Kết luận phải khớp với RQ2.
 
@@ -132,9 +134,9 @@ gợi ý mô hình khai thác mạnh các số liệu chép lại vào ghi chú.
 gợi ý mô hình khai thác mạnh các số liệu chép lại và giờ khám trong ghi chú.
 ```
 
-### A8. Mục 8.1, ý 1, câu cuối (dòng 1553) `GIỜ KHÁM`
+### A8. Mục 8.1, ý 1, câu cuối (dòng 1553) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Kết luận RQ1 phải có kết quả sau khi che giờ.
 
@@ -147,9 +149,9 @@ cho thấy thứ hạng mô hình nhạy cảm mạnh với cách chia tập khi
 cho thấy thứ hạng mô hình nhạy cảm mạnh với cách chia tập khi số bệnh nhân gốc còn ít. Khi che giờ khám còn sót trong ghi chú, Logistic Regression chỉ dùng bảng đạt AUROC trung bình cao nhất ở cả hai cách đánh giá.
 ```
 
-### A9. Mục 7.3, bảng PROBAST+AI, dòng “Đánh giá tổng thể” (dòng 1489) `GIỜ KHÁM`
+### A9. Mục 7.3, bảng PROBAST+AI, dòng “Đánh giá tổng thể” (dòng 1489) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Khớp với mức mới của miền 2.
 
@@ -162,9 +164,9 @@ Khớp với mức mới của miền 2.
 (miền 1, 2 và 3 ở mức cao do cách tạo dữ liệu bán tổng hợp, miền 4 ở mức chưa rõ)
 ```
 
-### A10. Mục 7.3, bảng PROBAST+AI, dòng “Biến dự báo”, cuối ô mô tả (dòng 1485) `GIỜ KHÁM`
+### A10. Mục 7.3, bảng PROBAST+AI, dòng “Biến dự báo”, cuối ô mô tả (dòng 1485) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nêu lý do xếp mức cao.
 
@@ -177,9 +179,9 @@ tạo ra dư thừa phương thức và nguy cơ học lối tắt (RQ2). \\[0.4
 tạo ra dư thừa phương thức và nguy cơ học lối tắt (RQ2). Giờ khám còn sót trong ghi chú làm lộ nhãn COPD (Mục~\ref{sec:time_masked}). \\[0.4em]
 ```
 
-### A11. Mục 7.3, bảng PROBAST+AI, dòng “Biến dự báo”, cột nguy cơ sai lệch (dòng 1485) `GIỜ KHÁM`
+### A11. Mục 7.3, bảng PROBAST+AI, dòng “Biến dự báo”, cột nguy cơ sai lệch (dòng 1485) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Có biến lộ nhãn nên nguy cơ sai lệch là cao. Cột tính áp dụng giữ nguyên.
 
@@ -192,9 +194,9 @@ Có biến lộ nhãn nên nguy cơ sai lệch là cao. Cột tính áp dụng g
 2. Biến dự báo & \textbf{Cao} & \textbf{Chưa rõ} &
 ```
 
-### A12. Mục 7.2, sau giới hạn thứ sáu (dòng 1467) `GIỜ KHÁM`
+### A12. Mục 7.2, sau giới hạn thứ sáu (dòng 1467) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thêm giới hạn thứ bảy.
 
@@ -208,9 +210,9 @@ Thêm giới hạn thứ bảy.
   \item Giờ khám còn sót trong ghi chú làm lộ nhãn COPD do cách tạo dữ liệu. Nhóm đã đo ảnh hưởng bằng phân tích hậu kiểm trên bản dữ liệu dựng lại (Mục~\ref{sec:time_masked}), nhưng mô hình triển khai và các phân tích ở RQ4 vẫn dùng ghi chú còn giờ khám.
 ```
 
-### A13. Mục 7.2, câu mở đầu (dòng 1460) `GIỜ KHÁM`
+### A13. Mục 7.2, câu mở đầu (dòng 1460) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Vì thêm một giới hạn mới.
 
@@ -223,9 +225,9 @@ Nghiên cứu hiện tại còn sáu giới hạn chính:
 Nghiên cứu hiện tại còn bảy giới hạn chính:
 ```
 
-### A14. Mục 7.1, đoạn “Bài học về kiểm soát rò rỉ dữ liệu”, câu cuối (dòng 1453) `GIỜ KHÁM`
+### A14. Mục 7.1, đoạn “Bài học về kiểm soát rò rỉ dữ liệu”, câu cuối (dòng 1453) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Quy trình kiểm toán đã bỏ sót giờ khám, cần nói rõ.
 
@@ -238,9 +240,9 @@ Nhóm khuyến nghị tích hợp bước kiểm tra này vào mọi pipeline EH
 Tuy vậy, quy trình này vẫn bỏ sót giờ khám trong ghi chú, vì nó chỉ tìm tên chẩn đoán và ghi chú trùng lặp. Nhóm khuyến nghị tích hợp bước kiểm tra này vào mọi pipeline EHR đa phương thức, đồng thời kiểm tra thêm mối liên hệ giữa nhãn và các trường hành chính như ngày giờ.
 ```
 
-### A15. Mục 7.1, đoạn “Lợi thế của mô hình văn bản” (dòng 1449) `GIỜ KHÁM`
+### A15. Mục 7.1, đoạn “Lợi thế của mô hình văn bản” (dòng 1449) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thêm giờ khám vào phần giải thích lối tắt.
 
@@ -253,9 +255,9 @@ Do ghi chú chèn lại sinh hiệu, hai phương thức không độc lập th�
 Do ghi chú chèn lại sinh hiệu, hai phương thức không độc lập thông tin mà tạo thành dạng học lối tắt \cite{geirhos2020shortcut}. Giờ khám còn sót trong ghi chú là một lối tắt khác, giúp mô hình nhận ra COPD mà không cần thông tin lâm sàng, nên
 ```
 
-### A16. Mục 7.1, đoạn “Cross-attention không vượt trội”, câu cuối (dòng 1447) `GIỜ KHÁM`
+### A16. Mục 7.1, đoạn “Cross-attention không vượt trội”, câu cuối (dòng 1447) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Bổ sung kết luận sau khi che giờ.
 
@@ -268,9 +270,9 @@ dù grouped CV gợi ý độ ổn định nội bộ tốt hơn BERT-FT.
 dù grouped CV gợi ý độ ổn định nội bộ tốt hơn BERT-FT. Phân tích che giờ khám (Mục~\ref{sec:time_masked}) củng cố kết luận này: Logistic Regression chỉ dùng bảng đạt AUROC trung bình cao nhất, còn cross-attention hầu như không tận dụng được ghi chú.
 ```
 
-### A17. Mục 6.6 (RQ5), câu cuối - thêm mục 6.7 mới (dòng 1436) `GIỜ KHÁM` **BẮT BUỘC**
+### A17. Mục 6.6 (RQ5), câu cuối - thêm mục 6.7 mới (dòng 1436) `GIỜ KHÁM` **BẮT BUỘC** `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Mục mới chứa toàn bộ kết quả che giờ. Các chỗ khác đều dẫn về mục này, nên bắt buộc phải thêm.
 
@@ -316,9 +318,9 @@ Ensemble CatBoost + BERT-FT & 0.978 $\pm$ 0.003 & 0.936 $\pm$ 0.009 & 0.931 $\pm
 \textbf{Ý nghĩa.} Một phần đáng kể lợi thế của các mô hình đọc ghi chú trong kết quả gốc đến từ giờ khám. Sau khi loại bỏ lối tắt này, chưa có bằng chứng cho thấy ghi chú giúp mô hình tốt hơn so với chỉ dùng dữ liệu bảng trên bộ dữ liệu này. RQ3 không bị ảnh hưởng vì dùng ghi chú đã che mọi con số. Các phần hiệu chuẩn, DCA, thiếu dữ liệu, phân nhóm, phân tích lỗi và nguyên mẫu phần mềm vẫn dùng mô hình gốc.
 ```
 
-### A18. Mục 6.5, đoạn hai ca minh họa (dòng 1405) `GIỜ KHÁM`
+### A18. Mục 6.5, đoạn hai ca minh họa (dòng 1405) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Chỉ đổi giờ khám cũng làm dự đoán của hai ca này thay đổi mạnh.
 
@@ -331,9 +333,9 @@ gần ngưỡng cảnh báo bất định 55\% trên giao diện.
 gần ngưỡng cảnh báo bất định 55\% trên giao diện. Dự đoán của cả hai ca cũng thay đổi mạnh khi chỉ đổi giờ khám trong ghi chú.
 ```
 
-### A19. Mục 6.4 (RQ4), đoạn “Độ bền nội bộ” (dòng 1377) `GIỜ KHÁM`
+### A19. Mục 6.4 (RQ4), đoạn “Độ bền nội bộ” (dòng 1377) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Sau khi che giờ, cross-attention không còn đứng đầu trong kiểm định chéo.
 
@@ -346,9 +348,9 @@ Trong grouped CV, cross-attention đạt AUROC trung bình cao nhất và độ 
 Trong grouped CV, cross-attention đạt AUROC trung bình cao nhất và độ lệch chuẩn nhỏ nhất, nhưng lợi thế này không còn sau khi che giờ khám (Mục~\ref{sec:time_masked}).
 ```
 
-### A20. Mục 6.2 (RQ2), đoạn “Có một điểm bất thường”, câu cuối (dòng 1248) `GIỜ KHÁM`
+### A20. Mục 6.2 (RQ2), đoạn “Có một điểm bất thường”, câu cuối (dòng 1248) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Câu cũ quy hết lợi thế cho sinh hiệu và xét nghiệm.
 
@@ -361,9 +363,9 @@ Câu cũ quy hết lợi thế cho sinh hiệu và xét nghiệm.
 chủ yếu đến từ việc đọc các con số đó cùng tuổi và giờ khám trong ghi chú, chứ không phải từ mô tả triệu chứng.
 ```
 
-### A21. Mục 6.2 (RQ2), đoạn “Có một điểm bất thường”, câu giải thích (dòng 1248) `GIỜ KHÁM`
+### A21. Mục 6.2 (RQ2), đoạn “Có một điểm bất thường”, câu giải thích (dòng 1248) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Điểm bất thường này gần như biến mất sau khi che giờ.
 
@@ -376,9 +378,9 @@ hoặc do token số gây nhiễu cho biểu diễn của BERT đóng băng (gi�
 hoặc do token số gây nhiễu cho biểu diễn của BERT đóng băng (giả thuyết này chưa được kiểm chứng). Khi che giờ khám, mức tăng của BERT đóng băng chỉ còn từ 0.800 lên 0.815, còn cross-attention giảm từ 0.924 xuống 0.906. Vì vậy, một phần hiện tượng này có thể do giờ khám nổi bật hơn khi ghi chú không còn sinh hiệu.
 ```
 
-### A22. Mục 6.2 (RQ2), cuối câu nói về phân bố tuổi (dòng 1244) `GIỜ KHÁM`
+### A22. Mục 6.2 (RQ2), cuối câu nói về phân bố tuổi (dòng 1244) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Tuổi không phải lời giải thích duy nhất. Con số 0.905 ở biến thể này phần lớn nhờ giờ khám.
 
@@ -391,9 +393,9 @@ phù hợp với việc phân bố tuổi tách biệt các lớp rất rõ tron
 phù hợp với việc phân bố tuổi tách biệt các lớp rất rõ trong đoàn hệ này (Chương~\ref{sec:clinical_cohort}). Tuy nhiên, biến thể này còn giữ cả giờ khám. Khi che thêm giờ, AUROC của BERT-FT chỉ còn 0.767 $\pm$ 0.107 (Mục~\ref{sec:time_masked}), nên giờ khám cũng đóng góp đáng kể.
 ```
 
-### A23. Mục 6.1 (RQ1), câu cuối đoạn “Như vậy, trên tập test strict” (dòng 1207) `GIỜ KHÁM`
+### A23. Mục 6.1 (RQ1), câu cuối đoạn “Như vậy, trên tập test strict” (dòng 1207) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Báo cho người đọc biết bảng RQ1 được tính khi ghi chú còn giờ khám.
 
@@ -406,9 +408,9 @@ Kết luận RQ1 phụ thuộc vào cách chia dữ liệu và cần được ki
 Kết luận RQ1 phụ thuộc vào cách chia dữ liệu và cần được kiểm chứng thêm trên dữ liệu thật. Lưu ý các kết quả trên được tính khi ghi chú còn sót giờ khám. Mục~\ref{sec:time_masked} trình bày kết quả sau khi che giờ, khi đó thứ hạng các mô hình thay đổi.
 ```
 
-### A24. Mục 2.3, ý về căn cước, số điện thoại và ngày tháng (dòng 754) `GIỜ KHÁM`
+### A24. Mục 2.3, ý về căn cước, số điện thoại và ngày tháng (dòng 754) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Bộ khử định danh che ngày nhưng để lại giờ.
 
@@ -421,9 +423,9 @@ Bộ khử định danh che ngày nhưng để lại giờ.
 địa chỉ email và các mốc ngày tháng (\texttt{DD/MM/YYYY}, \texttt{YYYY-MM-DD}). Giờ khám đi kèm ngày chưa được che, ảnh hưởng của phần này được phân tích ở Mục~\ref{sec:time_masked}.
 ```
 
-### A25. Mục 2.1, ý “Chèn khối sinh hiệu vào văn bản”, câu cuối (dòng 602) `GIỜ KHÁM`
+### A25. Mục 2.1, ý “Chèn khối sinh hiệu vào văn bản”, câu cuối (dòng 602) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nguồn tín hiệu còn thiếu giờ khám.
 
@@ -436,9 +438,9 @@ mô hình chủ yếu đọc lại sinh hiệu và tuổi trong ghi chú thay v�
 mô hình chủ yếu đọc lại sinh hiệu, tuổi và giờ khám trong ghi chú thay vì học từ
 ```
 
-### A26. Mục 1.3, Đóng góp chính, ý 4 (dòng 573) `TÁI LẬP`
+### A26. Mục 1.3, Đóng góp chính, ý 4 (dòng 573) `TÁI LẬP` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra một bộ khác.
 
@@ -451,9 +453,9 @@ Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra
 \textbf{Nguyên mẫu phần mềm mã nguồn mở:}
 ```
 
-### A27. Mục 1.3, Đóng góp chính, ý 3 (dòng 572) `GIỜ KHÁM`
+### A27. Mục 1.3, Đóng góp chính, ý 3 (dòng 572) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nguồn tín hiệu còn thiếu giờ khám.
 
@@ -466,9 +468,9 @@ chủ yếu đến từ sinh hiệu và tuổi được chép lại trong ghi ch
 chủ yếu đến từ sinh hiệu, tuổi và giờ khám có trong ghi chú, còn mô phỏng
 ```
 
-### A28. Mục 1.3, Đóng góp chính, ý 2 (dòng 571) `GIỜ KHÁM`
+### A28. Mục 1.3, Đóng góp chính, ý 2 (dòng 571) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thứ hạng ở RQ1 và kiểm định chéo thay đổi sau khi che giờ.
 
@@ -481,9 +483,9 @@ cho thấy thứ hạng mô hình không bền trên tập dữ liệu ít bện
 cho thấy thứ hạng mô hình không bền trên tập dữ liệu ít bệnh nhân gốc (Mục~\ref{sec:empirical_results}). Khi che giờ khám còn sót trong ghi chú, cả hai lợi thế trên đều không còn rõ (Mục~\ref{sec:time_masked}).
 ```
 
-### A29. Tóm tắt (dòng 514) `GIỜ KHÁM`
+### A29. Tóm tắt (dòng 514) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nêu phát hiện mới và thứ hạng sau khi che giờ.
 
@@ -501,9 +503,9 @@ Khi kiểm định chéo theo nhóm bệnh nhân, mô hình dung hợp lại th�
 
 ## Phần B. Báo cáo dung hợp (`main.tex`)
 
-### B1. Phần kết luận, câu về công bố mã nguồn (dòng 196) `TÁI LẬP`
+### B1. Phần kết luận, câu về công bố mã nguồn (dòng 196) `TÁI LẬP` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Dữ liệu đã xử lý chưa được công bố nên người khác chưa chạy lại được toàn bộ.
 
@@ -516,9 +518,9 @@ Mã nguồn, kế hoạch phân tích và registry kết quả được công b�
 Mã nguồn, kế hoạch phân tích và registry kết quả được công bố, còn bộ dữ liệu đã xử lý chưa được công bố kèm;
 ```
 
-### B2. Phần kết luận, câu thứ hai (dòng 196) `GIỜ KHÁM`
+### B2. Phần kết luận, câu thứ hai (dòng 196) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Kết luận phải khớp với kết quả mới.
 
@@ -531,9 +533,9 @@ tín hiệu văn bản chủ yếu là số liệu chép lại, và mô phỏng 
 tín hiệu văn bản chủ yếu là số liệu chép lại và giờ khám, và mô phỏng chỉ ra điều kiện để dung hợp có ích. Khi che giờ khám, Logistic Regression chỉ dùng bảng đạt AUROC trung bình cao nhất.
 ```
 
-### B3. Phần giới hạn, câu về PROBAST+AI (dòng 193) `GIỜ KHÁM`
+### B3. Phần giới hạn, câu về PROBAST+AI (dòng 193) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Khớp với bảng ở báo cáo nhóm 6.
 
@@ -546,9 +548,9 @@ nguy cơ sai lệch ở miền người tham gia và kết cục được đánh
 nguy cơ sai lệch ở miền người tham gia, biến dự báo và kết cục được đánh giá \emph{cao}
 ```
 
-### B4. Phần giới hạn, ý 6 (dòng 193) `GIỜ KHÁM`
+### B4. Phần giới hạn, ý 6 (dòng 193) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thêm giới hạn thứ bảy.
 
@@ -561,9 +563,9 @@ Thêm giới hạn thứ bảy.
 (6) Chưa ngoại kiểm và khảo sát bác sĩ. (7) Giờ khám còn sót trong ghi chú làm lộ nhãn COPD. Ảnh hưởng đã được đo ở Mục~\ref{sec:time_masked}, nhưng mô hình triển khai và RQ4 vẫn dùng ghi chú còn giờ khám.
 ```
 
-### B5. Phần thảo luận, đoạn “Bài học quy trình” (dòng 191) `GIỜ KHÁM`
+### B5. Phần thảo luận, đoạn “Bài học quy trình” (dòng 191) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Quy trình kiểm toán đã bỏ sót giờ khám.
 
@@ -576,9 +578,9 @@ Quy trình kiểm toán đã bỏ sót giờ khám.
 đã chặn một bản dữ liệu rò rỉ cho AUROC $\approx$0.97 trông hợp lý, nhưng vẫn bỏ sót giờ khám. Vì vậy cần kiểm tra thêm mối liên hệ giữa nhãn và các trường hành chính như ngày giờ.
 ```
 
-### B6. Phần thảo luận, đoạn “Lối tắt qua các con số” (dòng 191) `GIỜ KHÁM`
+### B6. Phần thảo luận, đoạn “Lối tắt qua các con số” (dòng 191) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thêm giờ khám.
 
@@ -591,9 +593,9 @@ phép thử che số là kiểm tra rẻ nên áp dụng cho mọi bộ dữ li�
 phép thử che số là kiểm tra rẻ nên áp dụng cho mọi bộ dữ liệu EHR đa phương thức. Giờ khám còn sót trong ghi chú cũng là một lối tắt như vậy.
 ```
 
-### B7. Phần thảo luận, đoạn “Dung hợp chưa chứng minh được vượt trội” (dòng 191) `GIỜ KHÁM`
+### B7. Phần thảo luận, đoạn “Dung hợp chưa chứng minh được vượt trội” (dòng 191) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Bổ sung kết luận sau khi che giờ.
 
@@ -606,9 +608,9 @@ Bổ sung kết luận sau khi che giờ.
 đồng thời dung hợp có thể giảm phương sai so với mô hình chỉ văn bản. Sau khi che giờ khám, cả mô hình văn bản lẫn dung hợp đều có AUROC trung bình thấp hơn Logistic Regression chỉ dùng bảng.
 ```
 
-### B8. Phần kết quả, ngay trước “Phân tích lỗi” - thêm mục mới (dòng 179) `GIỜ KHÁM` **BẮT BUỘC**
+### B8. Phần kết quả, ngay trước “Phân tích lỗi” - thêm mục mới (dòng 179) `GIỜ KHÁM` **BẮT BUỘC** `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Mục mới chứa toàn bộ kết quả che giờ. Các chỗ khác đều dẫn về mục này, nên bắt buộc phải thêm.
 
@@ -645,9 +647,9 @@ Ensemble CatBoost + BERT-FT & 0.978 $\pm$ 0.003 & 0.936 $\pm$ 0.009 & 0.931 $\pm
 \subsection{Phân tích lỗi}
 ```
 
-### B9. Phần kết quả RQ2, câu cuối (dòng 142) `GIỜ KHÁM`
+### B9. Phần kết quả RQ2, câu cuối (dòng 142) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Thêm giờ khám.
 
@@ -660,9 +662,9 @@ Ghi chú trong đoàn hệ này mã hóa lại sinh hiệu và tuổi -- hai ``p
 Ghi chú trong đoàn hệ này mã hóa lại sinh hiệu và tuổi nên hai ``phương thức'' chồng lấp thông tin. Biến thể bỏ sinh hiệu còn giữ giờ khám, và khi che thêm giờ thì BERT chỉ còn 0.767.
 ```
 
-### B10. Phần kết quả RQ1, câu cuối (dòng 137) `GIỜ KHÁM`
+### B10. Phần kết quả RQ1, câu cuối (dòng 137) `GIỜ KHÁM` `ƯU TIÊN 2`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Dẫn người đọc tới kết quả sau khi che giờ.
 
@@ -675,9 +677,9 @@ Thứ hạng mô hình vì vậy không bền trên đoàn hệ ít bệnh nhân
 Thứ hạng mô hình vì vậy không bền trên đoàn hệ ít bệnh nhân gốc, và còn thay đổi khi che giờ khám trong ghi chú (Mục~\ref{sec:time_masked}).
 ```
 
-### B11. Phần hệ thống, câu về độ trễ (dòng 132) `ĐỘ TRỄ`
+### B11. Phần hệ thống, câu về độ trễ (dòng 132) `ĐỘ TRỄ` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Lần đo này chỉ chạy BM25, giống chỗ bạn đã sửa ở báo cáo nhóm 6.
 
@@ -690,9 +692,9 @@ giải trình $p_{50}=\latPfiftyExplain$\,ms.
 giải trình (chỉ BM25) $p_{50}=\latPfiftyExplain$\,ms.
 ```
 
-### B12. Phần giới thiệu, ý (iv) của câu đóng góp (dòng 71) `TÁI LẬP`
+### B12. Phần giới thiệu, ý (iv) của câu đóng góp (dòng 71) `TÁI LẬP` `ƯU TIÊN 1`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra một bộ khác. Kết quả che giờ nằm ở tệp riêng nên “mọi số liệu” cũng không còn đúng.
 
@@ -705,9 +707,9 @@ Dữ liệu chưa công bố và bước tạo dữ liệu mỗi lần chạy ra
 (iv) nguyên mẫu phần mềm mã nguồn mở, các số liệu chính sinh từ một registry kết quả duy nhất.
 ```
 
-### B13. Tóm tắt (dòng 58) `GIỜ KHÁM`
+### B13. Tóm tắt (dòng 58) `GIỜ KHÁM` `ƯU TIÊN 3`
 
-- [ ] Đã sửa
+- [x] Đã sửa
 
 Nêu phát hiện mới và kết quả sau khi che giờ.
 
