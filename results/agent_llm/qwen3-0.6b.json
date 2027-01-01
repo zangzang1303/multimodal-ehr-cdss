@@ -1,0 +1,4595 @@
+{
+  "generated_at": "2027-01-01T08:39:17+00:00",
+  "mode": "llm",
+  "model": "qwen3:0.6b",
+  "budget_s": 90.0,
+  "embedding_mode": "hashed_fallback",
+  "vignettes_sha256": "8006267b551afeb482fa3642c66bffd139f2a31448144e5b6deec8c7a37cb01b",
+  "scope": "Side accuracy on synthetic vignettes labelled by an AI, not by a clinician. Not a measure of clinical validity.",
+  "vignettes": {
+    "summary_test": {
+      "cases": 14,
+      "median_seconds": 6.9,
+      "max_seconds": 18.8,
+      "all_offsets_exact": true,
+      "llm_answer_used": 13,
+      "llm_answer_used_rate": 0.9286,
+      "mean_llm_calls": 1.93,
+      "first_draft_quotes": 55,
+      "first_draft_quotes_not_in_note": 6,
+      "first_draft_quotes_rejected": 6,
+      "reasoning_kept_rate": 0.9231,
+      "undecided_answers": 0,
+      "fallback_reasons": {
+        "Chế độ LLM không dùng được (không có trích dẫn nào của LLM khớp với bệnh án); đã chuyển sang deterministic_template.": 1
+      },
+      "filed_on_correct_side": 27,
+      "filed_on_wrong_side": 10,
+      "side_accuracy": 0.7297,
+      "irrelevant_sentences_used": 4,
+      "findings_used_rate": 0.6379,
+      "red_flags_right": 0,
+      "red_flags_wrong": 4,
+      "red_flag_sentences_in_reference": 2
+    },
+    "summary_dev": {
+      "cases": 20,
+      "median_seconds": 7.8,
+      "max_seconds": 15.1,
+      "all_offsets_exact": true,
+      "llm_answer_used": 20,
+      "llm_answer_used_rate": 1.0,
+      "mean_llm_calls": 1.95,
+      "first_draft_quotes": 71,
+      "first_draft_quotes_not_in_note": 3,
+      "first_draft_quotes_rejected": 4,
+      "reasoning_kept_rate": 0.85,
+      "undecided_answers": 3,
+      "fallback_reasons": {},
+      "filed_on_correct_side": 37,
+      "filed_on_wrong_side": 8,
+      "side_accuracy": 0.8222,
+      "irrelevant_sentences_used": 6,
+      "findings_used_rate": 0.4891,
+      "red_flags_right": 1,
+      "red_flags_wrong": 4,
+      "red_flag_sentences_in_reference": 3
+    },
+    "cases": [
+      {
+        "id": "V01",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 13.1,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát đột ngột và triệu chứng nặng hơn vào ban đêm ủng hộ COPD; FEV1/FVC sau thuốc giãn phế quản thấp hơn tiêu chuẩn vàng cho COPD; không có triệu chứng hay dấu hiệu của asthma.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Ho khạc đờm trắng vào buổi sáng gần như hằng ngày.",
+            "reason": "Khởi phát và triệu chứng nặng hơn vào ban đêm hoặc sáng sớm."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,55, FEV1 tăng 4%.",
+            "reason": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Tăng huyết áp điều trị ổn định bằng amlodipin.",
+            "reason": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho khạc đờm trắng vào buổi sáng gần như hằng ngày.",
+                  "interpretation": "Khởi phát và triệu chứng nặng hơn vào ban đêm hoặc sáng sớm.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,55, FEV1 tăng 4%.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Tăng huyết áp điều trị ổn định bằng amlodipin.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột và triệu chứng nặng hơn vào ban đêm ủng hộ COPD; FEV1/FVC sau thuốc giãn phế quản thấp hơn tiêu chuẩn vàng cho COPD; không có triệu chứng hay dấu hiệu của asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho khạc đờm trắng vào buổi sáng gần như hằng ngày.",
+                  "interpretation": "Khởi phát và triệu chứng nặng hơn vào ban đêm hoặc sáng sớm.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,55, FEV1 tăng 4%.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột và triệu chứng nặng hơn vào ban đêm ủng hộ COPD; FEV1/FVC sau thuốc giãn phế quản thấp hơn tiêu chuẩn vàng cho COPD; không có triệu chứng hay dấu hiệu của asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V02",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 7.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 3 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 3 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Evidence supports H1 Asthma and H2 COPD. Investigations confirm both. Red flags are minimal.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 24 tuổi, khó thở từng cơn từ nhỏ.",
+            "reason": "Khói và dị ứng dễ gây ra bệnh hen phế quản (Asthma). [GINA_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1 tăng 18% và 350 ml sau salbutamol.",
+            "reason": "[GINA_2024_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Không hút thuốc lá.",
+            "reason": "Tiêu chuẩn vàng để xác định chẩn đoán COPD là FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản. [GINA_2024_DIFF_02]"
+          },
+          {
+            "category": "counter",
+            "text": "Đã mổ ruột thừa lúc 12 tuổi.",
+            "reason": "[GINA_2024_DIFF_02]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Bệnh nhân nữ 24 tuổi, khó thở từng cơn từ nhỏ.",
+                  "interpretation": "Khói và dị ứng dễ gây ra bệnh hen phế quản (Asthma).",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "FEV1 tăng 18% và 350 ml sau salbutamol.",
+                  "interpretation": "Chẩn đoán hen phế quản cần được xem xét ở bệnh nhân có triệu chứng khó thở, ho mạn tính và tiền sử hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Không hút thuốc lá.",
+                  "interpretation": "Tiêu chuẩn vàng để xác định chẩn đoán COPD là FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Đã mổ ruột thừa lúc 12 tuổi.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Evidence supports H1 Asthma and H2 COPD. Investigations confirm both. Red flags are minimal.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “FEV1 tăng 18% và 350 ml sau salbutamol.” nêu triệu chứng trái với bệnh án: hút thuốc (bệnh án ghi là không có).",
+              "Diễn giải của “Đã mổ ruột thừa lúc 12 tuổi.” nêu triệu chứng trái với bệnh án: hút thuốc (bệnh án ghi là không có).",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Bệnh nhân nữ 24 tuổi, khó thở từng cơn từ nhỏ.",
+                  "interpretation": "Khói và dị ứng dễ gây ra bệnh hen phế quản (Asthma).",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "FEV1 tăng 18% và 350 ml sau salbutamol.",
+                  "interpretation": "Chẩn đoán hen phế quản cần được xem xét ở bệnh nhân có triệu chứng khó thở, ho mạn tính và tiền sử hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Không hút thuốc lá.",
+                  "interpretation": "Tiêu chuẩn vàng để xác định chẩn đoán COPD là FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Đã mổ ruột thừa lúc 12 tuổi.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Evidence supports H1 Asthma and H2 COPD. Investigations confirm both. Red flags are minimal.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “FEV1 tăng 18% và 350 ml sau salbutamol.” nêu triệu chứng trái với bệnh án: hút thuốc (bệnh án ghi là không có).",
+              "Diễn giải của “Đã mổ ruột thừa lúc 12 tuổi.” nêu triệu chứng trái với bệnh án: hút thuốc (bệnh án ghi là không có).",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V03",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 7.5,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát trước 20 tuổi và FEV1/FVC < 0.70 sau thuốc giãn phế quản ủng hộ COPD; Bạch cầu ái toan và FENO phù hợp với COPD. Không có evidence cho asthma.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "khò khè tái diễn theo mùa.",
+            "reason": "Khởi phát trước 20 tuổi gợi ý nhiều đến COPD. [GINA_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Bạch cầu ái toan trong máu 520/µL.",
+            "reason": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên COPD dễ xảy ra hơn. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Đau lưng mạn tính do thoái hóa cột sống.",
+            "reason": "Triệu chứng trong COPD thường kéo dài và nặng hơn khi gắng sức. [GINA_2024_DIFF_02]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Khò khè tái diễn theo mùa.",
+                  "interpretation": "Khởi phát trước 20 tuổi gợi ý nhiều đến COPD.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Bạch cầu ái toan trong máu 520/µL.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên COPD dễ xảy ra hơn.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Đau lưng mạn tính do thoái hóa cột sống.",
+                  "interpretation": "Triệu chứng trong COPD thường kéo dài và nặng hơn khi gắng sức.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FeNO 48 ppb.",
+                  "interpretation": "Bằng chứng về giới hạn luồng khí thở ra dao động, hoặc PEF trung bình ngày > 10%",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát trước 20 tuổi và FEV1/FVC < 0.70 sau thuốc giãn phế quản ủng hộ COPD; Bạch cầu ái toan và FENO phù hợp với COPD. Không có evidence cho asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Khò khè tái diễn theo mùa.",
+                  "interpretation": "Khởi phát trước 20 tuổi gợi ý nhiều đến COPD.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Bạch cầu ái toan trong máu 520/µL.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên COPD dễ xảy ra hơn.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Đau lưng mạn tính do thoái hóa cột sống.",
+                  "interpretation": "Triệu chứng trong COPD thường kéo dài và nặng hơn khi gắng sức.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": ""
+                }
+              ],
+              "differential_reasoning": "Khởi phát trước 20 tuổi và FEV1/FVC < 0.70 sau thuốc giãn phế quản ủng hộ COPD; Bạch cầu ái toan và FENO phù hợp với COPD. Không có evidence cho asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 2,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V04",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 5.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "6 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "The patient's symptoms and lab results point to heart failure, with NT-proBNP and left ventricular ejection fraction supporting this. No evidence directly supports COPD, so H2 is not supported. Red flags are not present.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 74 tuổi khó thở khi nằm, phải kê ba gối.",
+            "reason": "Tình trạng khó thở khi nằm và phải kê ba gối có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "supporting",
+            "text": "Phù hai chi dưới tăng dần hai tuần nay.",
+            "reason": "Tăng huyết áp ở hai chân có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 4200 pg/mL.",
+            "reason": "Tỷ lệ NT-proBNP > 125 pg/mL có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "supporting",
+            "text": "Siêu âm tim: phân suất tống máu 32%.",
+            "reason": "Tăng huyết áp tống máu 32% có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "supporting",
+            "text": "Tĩnh mạch cổ nổi ở tư thế 45 độ.",
+            "reason": "Tĩnh mạch cổ nổi ở tư thế 45 độ có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "supporting",
+            "text": "Đục thủy tinh thể hai mắt.",
+            "reason": "Tăng huyết áp thủy tinh thể có thể liên quan đến suy tim ứ huyết. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [GOLD_2024_AECOPD_ANTHONISEN_09]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Bệnh nhân nữ 74 tuổi khó thở khi nằm, phải kê ba gối.",
+                  "interpretation": "Tình trạng khó thở khi nằm và phải kê ba gối có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Phù hai chi dưới tăng dần hai tuần nay.",
+                  "interpretation": "Tăng huyết áp ở hai chân có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 32%.",
+                  "interpretation": "Tăng huyết áp tống máu 32% có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Tĩnh mạch cổ nổi ở tư thế 45 độ.",
+                  "interpretation": "Tĩnh mạch cổ nổi ở tư thế 45 độ có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Đục thủy tinh thể hai mắt.",
+                  "interpretation": "Tăng huyết áp thủy tinh thể có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "NT-proBNP 4200 pg/mL.",
+                  "interpretation": "Tỷ lệ NT-proBNP > 125 pg/mL có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 32%.",
+                  "interpretation": "Tăng huyết áp tống máu 32% có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Tĩnh mạch cổ nổi ở tư thế 45 độ.",
+                  "interpretation": "Tĩnh mạch cổ nổi ở tư thế 45 độ có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Đục thủy tinh thể hai mắt.",
+                  "interpretation": "Tăng huyết áp thủy tinh thể có thể liên quan đến suy tim ứ huyết.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "The patient's symptoms and lab results point to heart failure, with NT-proBNP and left ventricular ejection fraction supporting this. No evidence directly supports COPD, so H2 is not supported. Red flags are not present.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 9,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V05",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 4.2,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy là dấu hiệu điển hình của suy tim ứ huyết; X-quang ngực cho thấy tổn thương tim, nên dễ xảy ra hơn. Sốt cấp tính và bạch cầu tăng cao là dấu hiệu viêm phổi, nên dễ xảy ra hơn. Không có dữ liệu hỗ trợ H2, nhưng có dấu hiệu của H1.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Sốt 38,9 độ từ hai ngày nay.",
+            "reason": "Sốt cấp tính, dấu hiệu của viêm phổi, nên dễ xảy ra hơn."
+          },
+          {
+            "category": "counter",
+            "text": "Bạch cầu 17,2 G/L, CRP 160 mg/L.",
+            "reason": "Tăng CRP và bạch cầu, dấu hiệu viêm phổi, nên dễ xảy ra hơn."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang có đông đặc thùy dưới phải.",
+            "reason": "X-quang ngực cho thấy tổn thương tim, nên dễ xảy ra hơn. [ESC_2023_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Ran ẩm hai đáy phổi.",
+            "reason": "Tổn thương phổi, nên dễ xảy ra hơn."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [ESC_2023_DIAG_01]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 38,9 độ từ hai ngày nay.",
+                  "interpretation": "Sốt cấp tính, dấu hiệu của viêm phổi, nên dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Bạch cầu 17,2 G/L, CRP 160 mg/L.",
+                  "interpretation": "Tăng CRP và bạch cầu, dấu hiệu viêm phổi, nên dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "X-quang có đông đặc thùy dưới phải.",
+                  "interpretation": "X-quang ngực cho thấy tổn thương tim, nên dễ xảy ra hơn.",
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Ran ẩm hai đáy phổi.",
+                  "interpretation": "Tổn thương phổi, nên dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy là dấu hiệu điển hình của suy tim ứ huyết; X-quang ngực cho thấy tổn thương tim, nên dễ xảy ra hơn. Sốt cấp tính và bạch cầu tăng cao là dấu hiệu viêm phổi, nên dễ xảy ra hơn. Không có dữ liệu hỗ trợ H2, nhưng có dấu hiệu của H1.",
+              "red_flags": [
+                {
+                  "quote": "Sốt 38,9 độ từ hai ngày nay.",
+                  "concern": "Không liên quan đến suy tim ứ huyết, nên có nguy cơ suy tim."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 6,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V06",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 11.2,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "7 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "7 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "2 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "The patient presents with fever, chest pain, phlegm, and signs of pneumonia. The evidence supports pneumonia, and the investigations support it. Red flags include hypotension, which is a red flag for pneumonia. The search query is empty.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt cao 39,2 độ kèm rét run ba ngày.",
+            "reason": "Bệnh nhân có triệu chứng điển hình của viêm phổi, đặc biệt là sưng đau ngực và rét run. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Ho đờm đục màu gỉ sắt.",
+            "reason": "Sự xuất hiện của mủ phổi và đờm gỉ sét là dấu hiệu của viêm phổi."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang phổi: đông đặc thùy giữa phải.",
+            "reason": "X-quang phổi cho thấy viêm phổi ở vùng ngực phải."
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin 2,8 ng/mL.",
+            "reason": "Tăng procalcitonin là dấu hiệu của viêm phổi."
+          },
+          {
+            "category": "supporting",
+            "text": "Không có tiền sử bệnh phổi mạn.",
+            "reason": "Không có dấu hiệu của viêm phổi trong tiền sử."
+          },
+          {
+            "category": "supporting",
+            "text": "Huyết áp 82/48 mmHg, lơ mơ.",
+            "reason": "Huyết áp thấp có thể là dấu hiệu của bệnh phổi."
+          },
+          {
+            "category": "supporting",
+            "text": "Dị ứng hải sản.",
+            "reason": "Dị ứng với hải sản có thể liên quan đến bệnh phổi."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt cao 39,2 độ kèm rét run ba ngày.",
+                  "interpretation": "Bệnh nhân có triệu chứng điển hình của viêm phổi, đặc biệt là sưng đau ngực và rét run. ",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Ho đờm đục màu gỉ sắt.",
+                  "interpretation": "Sự xuất hiện của mủ phổi và đờm gỉ sét là dấu hiệu của viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "X-quang phổi: đông đặc thùy giữa phải.",
+                  "interpretation": "X-quang phổi cho thấy viêm phổi ở vùng ngực phải. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Procalcitonin 2,8 ng/mL.",
+                  "interpretation": "Tăng procalcitonin là dấu hiệu của viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Không có tiền sử bệnh phổi mạn.",
+                  "interpretation": "Không có dấu hiệu của viêm phổi trong tiền sử. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "interpretation": "Huyết áp thấp có thể là dấu hiệu của bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Dị ứng hải sản.",
+                  "interpretation": "Dị ứng với hải sản có thể liên quan đến bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Không có tiền sử bệnh phổi mạn.",
+                  "interpretation": "Không có dấu hiệu của viêm phổi trong tiền sử. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "interpretation": "Huyết áp thấp có thể là dấu hiệu của bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Dị ứng hải sản.",
+                  "interpretation": "Dị ứng với hải sản có thể liên quan đến bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "The patient presents with fever, chest pain, phlegm, and signs of pneumonia. The evidence supports pneumonia, and the investigations support it. Red flags include hypotension, which is a red flag for pneumonia. The search query is empty.",
+              "red_flags": [
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "concern": "Tăng huyết áp thấp có thể liên quan đến bệnh phổi, đặc biệt là viêm phổi. "
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 11,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt cao 39,2 độ kèm rét run ba ngày.",
+                  "interpretation": "Bệnh nhân có triệu chứng điển hình của viêm phổi, đặc biệt là sưng đau ngực và rét run. ",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Ho đờm đục màu gỉ sắt.",
+                  "interpretation": "Sự xuất hiện của mủ phổi và đờm gỉ sét là dấu hiệu của viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "X-quang phổi: đông đặc thùy giữa phải.",
+                  "interpretation": "X-quang phổi cho thấy viêm phổi ở vùng ngực phải. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Procalcitonin 2,8 ng/mL.",
+                  "interpretation": "Tăng procalcitonin là dấu hiệu của viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Không có tiền sử bệnh phổi mạn.",
+                  "interpretation": "Không có dấu hiệu của viêm phổi trong tiền sử. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "interpretation": "Huyết áp thấp có thể là dấu hiệu của bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Dị ứng hải sản.",
+                  "interpretation": "Dị ứng với hải sản có thể liên quan đến bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Không có tiền sử bệnh phổi mạn.",
+                  "interpretation": "Không có dấu hiệu của viêm phổi trong tiền sử. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "interpretation": "Huyết áp thấp có thể là dấu hiệu của bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Dị ứng hải sản.",
+                  "interpretation": "Dị ứng với hải sản có thể liên quan đến bệnh phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "test": ""
+                }
+              ],
+              "differential_reasoning": "The patient presents with fever, chest pain, phlegm, and signs of pneumonia. The evidence supports pneumonia, and the investigations support it. Red flags include hypotension, which is a red flag for pneumonia. The search query is empty.",
+              "red_flags": [
+                {
+                  "quote": "Huyết áp 82/48 mmHg, lơ mơ.",
+                  "concern": "Tăng huyết áp thấp có thể liên quan đến bệnh phổi, đặc biệt là viêm phổi. "
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 11,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 1,
+          "either": 1,
+          "flag_right": 1,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 5,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V07",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 3.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở khi gắng sức liên quan đến H2; X-quang ngực normal không hỗ trợ H1; không có dấu hiệu của viêm phổi.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "CRP 3 mg/L, bạch cầu 6,8 G/L.",
+            "reason": "Khó thở khi gắng sức tăng dần một tháng, có thể liên quan đến H1."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang: bóng tim to, tái phân bố tuần hoàn phổi.",
+            "reason": "Tăng cân 5 kg trong hai tuần, phù mềm ấn lõm hai cẳng chân, có thể liên quan đến H2."
+          },
+          {
+            "category": "red_flag",
+            "text": "Tăng cân 5 kg trong hai tuần.",
+            "reason": "Tăng cân có thể liên quan đến H2 (suy tim mạn tính)."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [ESC_2023_DIFF_02]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Không sốt, không ho đờm.",
+                  "interpretation": "Không có dấu hiệu của viêm phổi, nên H1 dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "CRP 3 mg/L, bạch cầu 6,8 G/L.",
+                  "interpretation": "Khó thở khi gắng sức tăng dần một tháng, có thể liên quan đến H1.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "X-quang: bóng tim to, tái phân bố tuần hoàn phổi.",
+                  "interpretation": "Tăng cân 5 kg trong hai tuần, phù mềm ấn lõm hai cẳng chân, có thể liên quan đến H2.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Khó thở khi gắng sức liên quan đến H2; X-quang ngực normal không hỗ trợ H1; không có dấu hiệu của viêm phổi.",
+              "red_flags": [
+                {
+                  "quote": "Tăng cân 5 kg trong hai tuần.",
+                  "concern": "Tăng cân có thể liên quan đến H2 (suy tim mạn tính)."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 6,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V08",
+        "h1": "ASTHMA",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 6.2,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát hen phế quản điển hình; triệu chứng không có dấu hiệu suy tim; test cho thấy suy tim có thể xảy ra hơn.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Khò khè khi tiếp xúc lông mèo.",
+            "reason": "Triệu chứng điển hình của hen phế quản. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Siêu âm tim bình thường, phân suất tống máu 65%.",
+            "reason": "Chẩn đoán then chốt cho suy tim. [ESC_2023_DIFF_02]"
+          },
+          {
+            "category": "counter",
+            "text": "Không phù chân, không khó thở khi nằm.",
+            "reason": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên hen phế quản dễ xảy ra hơn."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Khò khè khi tiếp xúc lông mèo.",
+                  "interpretation": "Triệu chứng điển hình của hen phế quản.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Siêu âm tim bình thường, phân suất tống máu 65%.",
+                  "interpretation": "Chẩn đoán then chốt cho suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Không phù chân, không khó thở khi nằm.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên hen phế quản dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Cận thị hai mắt.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát hen phế quản điển hình; triệu chứng không có dấu hiệu suy tim; test cho thấy suy tim có thể xảy ra hơn.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Khò khè khi tiếp xúc lông mèo.",
+                  "interpretation": "Triệu chứng điển hình của hen phế quản.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Siêu âm tim bình thường, phân suất tống máu 65%.",
+                  "interpretation": "Chẩn đoán then chốt cho suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Không phù chân, không khó thở khi nằm.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên hen phế quản dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Cận thị hai mắt.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát hen phế quản điển hình; triệu chứng không có dấu hiệu suy tim; test cho thấy suy tim có thể xảy ra hơn.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 3,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V09",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 7.7,
+        "warnings": [
+          "Theo LLM, bệnh án không có dữ kiện nào giúp phân biệt COPD với PNEUMONIA."
+        ],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Hút thuốc lá 50 bao-năm và dùng tiotropium hằng ngày cho COPD; X-quang cho thấy viêm phổi; sốt và đờm có thể liên quan đến viêm phổi. Không có dữ liệu hỗ trợ H2.",
+        "reasoning_kept": true,
+        "evidence": [],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 38,7 độ.",
+                  "interpretation": "Tăng huyết áp và sốt cao có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Đờm chuyển vàng đục hai ngày nay.",
+                  "interpretation": "Sự chuyển màu đục của mucus có thể phản ánh viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "X-quang: đám mờ mới ở đáy phổi trái.",
+                  "interpretation": "Sự xuất hiện đám mờ mới ở đáy phổi trái có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Hút thuốc lá 50 bao-năm và dùng tiotropium hằng ngày cho COPD; X-quang cho thấy viêm phổi; sốt và đờm có thể liên quan đến viêm phổi. Không có dữ liệu hỗ trợ H2.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 0,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 38,7 độ.",
+                  "interpretation": "Tăng huyết áp và sốt cao có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Đờm chuyển vàng đục hai ngày nay.",
+                  "interpretation": "Sự chuyển màu đục của mucus có thể phản ánh viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "X-quang: đám mờ mới ở đáy phổi trái.",
+                  "interpretation": "Sự xuất hiện đám mờ mới ở đáy phổi trái có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Hút thuốc lá 50 bao-năm và dùng tiotropium hằng ngày cho COPD; X-quang cho thấy viêm phổi; sốt và đờm có thể liên quan đến viêm phổi. Không có dữ liệu hỗ trợ H2.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 0,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 0,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V10",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 15.1,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "LLM lần 3 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. Xem các trích dẫn đã kiểm chứng bên dưới.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 45 bao-năm.",
+            "reason": "Tiêu chuẩn nguy cơ hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,48.",
+            "reason": "Bắt buộc có FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "red_flag",
+            "text": "Sỏi thận trái đã tán.",
+            "reason": "Tăng huyết áp hoặc suy thận có thể đe dọa tính mạng."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Hút thuốc lá 45 bao-năm.",
+                  "interpretation": "Tiêu chuẩn nguy cơ hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,48.",
+                  "interpretation": "Bắt buộc có FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 62%.",
+                  "interpretation": "Phân suất tống máu 62% không liên quan đến suy tim.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Phù nhẹ mắt cá chân hai bên.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [
+                {
+                  "quote": "Sỏi thận trái đã tán.",
+                  "concern": "Tăng huyết áp hoặc suy thận có thể đe dọa tính mạng."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Hút thuốc lá 45 bao-năm.",
+                  "interpretation": "Tiêu chuẩn nguy cơ hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,48.",
+                  "interpretation": "Bắt buộc có FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 62%.",
+                  "interpretation": "Phân suất tống máu 62% không liên quan đến suy tim.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [
+                {
+                  "quote": "Sỏi thận trái đã tán.",
+                  "concern": "Tăng huyết áp hoặc suy thận có thể đe dọa tính mạng."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V11",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 13.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 1 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2: LLM trả về JSON hỏng (Expecting value)",
+          "Không có bản nháp để kiểm chứng",
+          "LLM lần 3 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 1 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Bệnh nhân có triệu chứng khó thở và test kết quả cho COPD, hỗ trợ H2. X-quang ngực cho thấy dấu hiệu suy tim, ủng hộ H1.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 30 tuổi, ho khan và khò khè về đêm.",
+            "reason": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim ứ huyết. [ESC_2023_DIFF_02]"
+          },
+          {
+            "category": "counter",
+            "text": "Lưu lượng đỉnh dao động 25% trong ngày.",
+            "reason": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính và/hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp). [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Điện tâm đồ và siêu âm tim bình thường.",
+            "reason": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính và/hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp). [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "red_flag",
+            "text": "Gãy xương đòn cách đây mười năm.",
+            "reason": "Tình trạng gãy xương có thể liên quan đến suy tim ứ huyết, đặc biệt là khi có tiền sử gãy xương."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [ESC_2023_DIFF_02]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Bệnh nhân nữ 30 tuổi, ho khan và khò khè về đêm.",
+                  "interpretation": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim ứ huyết.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Lưu lượng đỉnh dao động 25% trong ngày.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính và/hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "NT-proBNP 45 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP bình thường (< 125 pg/mL ở bệnh nhân ngoại trú hoặc < 300 pg/mL ở cấp cứu) có giá trị dự đoán âm tính > 95-98% giúp loại trừ chắc chắn nguyên nhân suy tim.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Điện tâm đồ và siêu âm tim bình thường.",
+                  "interpretation": "Chẩn đoán COPD cần được xem xét ở bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính và/hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Bệnh nhân có triệu chứng khó thở và test kết quả cho COPD, hỗ trợ H2. X-quang ngực cho thấy dấu hiệu suy tim, ủng hộ H1.",
+              "red_flags": [
+                {
+                  "quote": "Gãy xương đòn cách đây mười năm.",
+                  "concern": "Tình trạng gãy xương có thể liên quan đến suy tim ứ huyết, đặc biệt là khi có tiền sử gãy xương."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 1,
+            "not_in_note": 0,
+            "issues": [
+              "Trích dẫn “NT-proBNP 45 pg/mL.” có reading nói HEART_FAILURE ít khả năng hơn nhưng supports lại là HEART_FAILURE."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho khan và khò khè về đêm.",
+                  "interpretation": "Khó thở kịch phát và khó thở phải ngồi dậy.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Lưu lượng đỉnh 25% trong ngày.",
+                  "interpretation": "Đo hiệu suất thông khí phổi.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "NT-proBNP 45 pg/mL.",
+                  "interpretation": "Giá trị dự đoán âm tính trong COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Khó thở và triệu chứng nặng phù hợp với Asthma; FEV1 và NT-proBNP phù hợp với bệnh lý phổi tắc nghẽn; không có dữ liệu hỗ trợ cho H1.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Lưu lượng đỉnh 25% trong ngày.” không có nguyên văn trong bệnh án."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V12",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 6.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "1 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "1 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát khó thở và khó thở mạn tính gợi ý COPD; huyết áp và mạch normal không có dấu hiệu nguy hiểm. Không có dữ liệu để phân biệt hai bệnh.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "ho và khó thở",
+            "reason": "Khởi phát khó thở và khó thở mạn tính [GINA_2024_DIAG_01]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho và khó thở",
+                  "interpretation": "Khởi phát khó thở và khó thở mạn tính",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Huyết áp 128/76 mmHg, mạch 84 lần/phút",
+                  "interpretation": "Tỷ lệ huyết áp và mạch normal",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "SpO2 95% khí trời",
+                  "interpretation": "Khối lượng oxy normal",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Đang dùng metformin",
+                  "interpretation": "Dùng thuốc đái tháo đường",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát khó thở và khó thở mạn tính gợi ý COPD; huyết áp và mạch normal không có dấu hiệu nguy hiểm. Không có dữ liệu để phân biệt hai bệnh.",
+              "red_flags": [
+                {
+                  "quote": "Khởi phát khó thở và khó thở mạn tính",
+                  "concern": "Đe dọa tính mạng (tụt huyết áp, suy hô hấp, rối loạn ý thức)"
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Khởi phát khó thở và khó thở mạn tính” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho và khó thở",
+                  "interpretation": "Khởi phát khó thở và khó thở mạn tính",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Huyết áp 128/76 mmHg, mạch 84 lần/phút",
+                  "interpretation": "Tỷ lệ huyết áp và mạch normal",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "SpO2 95% khí trời",
+                  "interpretation": "Khối lượng oxy normal",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Đang dùng metformin",
+                  "interpretation": "Dùng thuốc đái tháo đường",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát khó thở và khó thở mạn tính gợi ý COPD; huyết áp và mạch normal không có dấu hiệu nguy hiểm. Không có dữ liệu để phân biệt hai bệnh.",
+              "red_flags": [
+                {
+                  "quote": "Khởi phát khó thở và khó thở mạn tính",
+                  "concern": "Đe dọa tính mạng (tụt huyết áp, suy hô hấp, rối loạn ý thức)"
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Khởi phát khó thở và khó thở mạn tính” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V13",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 7.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. Xem các trích dẫn đã kiểm chứng bên dưới.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39 độ, ho đờm mủ.",
+            "reason": "Sốt cấp tính có thể liên quan đến viêm phổi hoặc suy tim. [GOLD_2024_DIFF_02]"
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang: đông đặc thùy dưới trái.",
+            "reason": "[ESC_2023_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 60 pg/mL.",
+            "reason": "Nồng độ NT-proBNP có giá trị dự đoán âm tính giúp loại trừ suy tim. [ESC_2023_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Không phù chân.",
+            "reason": "Không có dấu hiệu của viêm khớp dạng thấp, nên suy tim dễ xảy ra hơn."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực tìm tinh thể urat [ESC_2023_DIAG_01]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 39 độ, ho đờm mủ.",
+                  "interpretation": "Sốt cấp tính có thể liên quan đến viêm phổi hoặc suy tim. ",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_02",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "X-quang: đông đặc thùy dưới trái.",
+                  "interpretation": "X-quang ngực cho thấy phù mô phổi, giúp phân biệt viêm phổi với suy tim. ",
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "NT-proBNP 60 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP có giá trị dự đoán âm tính giúp loại trừ suy tim. ",
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Không phù chân.",
+                  "interpretation": "Không có dấu hiệu của viêm khớp dạng thấp, nên suy tim dễ xảy ra hơn. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Sốt cấp tính, X-quang ngực phù mô phổi, NT-proBNP có giá trị dự đoán âm tính cho viêm phổi. Không có dấu hiệu của viêm khớp dạng thấp, nên suy tim dễ xảy ra hơn. ",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “X-quang: đông đặc thùy dưới trái.” nêu triệu chứng trái với bệnh án: phù (bệnh án ghi là không có).",
+              "reasoning nêu triệu chứng trái với bệnh án: phù (bệnh án ghi là không có)."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "X-quang: đông đặc thùy dưới trái.",
+                  "interpretation": "X-quang ngực cho thấy phù mô phổi, giúp phân biệt viêm phổi với suy tim. ",
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "NT-proBNP 60 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP có giá trị dự đoán âm tính giúp loại trừ suy tim. ",
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Sốt 39 độ, ho đờm mủ.",
+                  "interpretation": "Sốt cấp tính có thể liên quan đến viêm phổi hoặc suy tim. ",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_02",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "X-quang ngực cho thấy phù mô phổi, giúp phân biệt viêm phổi với suy tim. Nồng độ NT-proBNP có giá trị dự đoán âm tính cho viêm phổi. Sốt cấp tính có thể liên quan đến viêm phổi hoặc suy tim. ",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “X-quang: đông đặc thùy dưới trái.” nêu triệu chứng trái với bệnh án: phù (bệnh án ghi là không có).",
+              "reasoning nêu triệu chứng trái với bệnh án: phù (bệnh án ghi là không có)."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V14",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 8.7,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Evidence shows centrilobular emphysema (COPD), FEV1/FVC < 0.70 (COPD), and smoking history > 10 pack-years (COPD). CT and FEV1/FVC data support COPD. No evidence supports asthma in the patient's data.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Smoked 45 pack-years.",
+            "reason": "Smoking history > 10 pack-years is a strong indicator of COPD."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC 0.52 with minimal reversibility.",
+            "reason": "FEV1/FVC < 0.70 is a key criterion for COPD. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "CT shows centrilobular emphysema.",
+            "reason": "Centrilobular emphysema is a key feature of COPD. [GINA_2024_DIFF_02]"
+          },
+          {
+            "category": "supporting",
+            "text": "levothyroxine for hypothyroidism.",
+            "reason": "Levothyroxine is used for hypothyroidism, which supports COPD."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "CT shows centrilobular emphysema.",
+                  "interpretation": "Centrilobular emphysema is a key feature of COPD.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC 0.52 with minimal reversibility.",
+                  "interpretation": "FEV1/FVC < 0.70 is a key criterion for COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Smoked 45 pack-years.",
+                  "interpretation": "Smoking history > 10 pack-years is a strong indicator of COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Levothyroxine for hypothyroidism.",
+                  "interpretation": "Levothyroxine is used for hypothyroidism, which supports COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Evidence shows centrilobular emphysema (COPD), FEV1/FVC < 0.70 (COPD), and smoking history > 10 pack-years (COPD). CT and FEV1/FVC data support COPD. No evidence supports asthma in the patient's data.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "CT shows centrilobular emphysema.",
+                  "interpretation": "Centrilobular emphysema is a key feature of COPD.",
+                  "guideline_chunk_id": "GINA_2024_DIFF_02",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "FEV1/FVC 0.52 with minimal reversibility.",
+                  "interpretation": "FEV1/FVC < 0.70 is a key criterion for COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Smoked 45 pack-years.",
+                  "interpretation": "Smoking history > 10 pack-years is a strong indicator of COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Levothyroxine for hypothyroidism.",
+                  "interpretation": "Levothyroxine is used for hypothyroidism, which supports COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Evidence shows centrilobular emphysema (COPD), FEV1/FVC < 0.70 (COPD), and smoking history > 10 pack-years (COPD). CT and FEV1/FVC data support COPD. No evidence supports asthma in the patient's data.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V15",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 8.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp. Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sleeps on three pillows because of orthopnea.",
+            "reason": "Vị trí và kiểu khởi phát điển hình của suy tim. [ESC_2023_DIFF_02]"
+          },
+          {
+            "category": "supporting",
+            "text": "Bilateral pitting edema to the knees.",
+            "reason": null
+          },
+          {
+            "category": "supporting",
+            "text": "BNP 1850 pg/mL.",
+            "reason": "Nồng độ NT-proBNP tăng cao (≥ 125 pg/mL) cho suy tim. [ESC_2023_DIFF_02]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sleeps on three pillows because of orthopnea.",
+                  "interpretation": "Vị trí và kiểu khởi phát điển hình của suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Bilateral pitting edema to the knees.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "BNP 1850 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP tăng cao (≥ 125 pg/mL) cho suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Afebrile, white cell count 7.1.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp. Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “Bilateral pitting edema to the knees.” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sleeps on three pillows because of orthopnea.",
+                  "interpretation": "Vị trí và kiểu khởi phát điển hình của suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Bilateral pitting edema to the knees.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "BNP 1850 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP tăng cao (≥ 125 pg/mL) cho suy tim.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Afebrile, white cell count 7.1.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp. Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “Bilateral pitting edema to the knees.” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V16",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 3.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "The chest X-ray shows right lower lobe consolidation, which is a sign of pneumonia; the productive cough and fever align with pneumonia. The patient's symptoms and findings support pneumonia, while the other tests are not needed. No other hypotheses are mentioned.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Productive cough with rust-colored sputum.",
+            "reason": "Tình trạng viêm phổi và dấu hiệu nhiễm trùng phổi [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Chest X-ray shows right lower lobe consolidation.",
+            "reason": "Tình trạng viêm phổi và dấu hiệu nhiễm trùng phổi [GOLD_2024_DIFF_CAP_08]"
+          }
+        ],
+        "investigations": [
+          "Chest X-ray [GOLD_2024_DIFF_CAP_08]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Fever of 39.4 C with rigors since yesterday.",
+                  "interpretation": "Tình trạng suy giảm chức năng hô hấp và dấu hiệu nhiễm trùng phổi",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Productive cough with rust-colored sputum.",
+                  "interpretation": "Tình trạng viêm phổi và dấu hiệu nhiễm trùng phổi",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Chest X-ray shows right lower lobe consolidation.",
+                  "interpretation": "Tình trạng viêm phổi và dấu hiệu nhiễm trùng phổi",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Lifelong non-smoker.",
+                  "interpretation": "Tình trạng suy giảm chức năng hô hấp và dấu hiệu nhiễm trùng phổi",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "test": "Chest X-ray"
+                }
+              ],
+              "differential_reasoning": "The chest X-ray shows right lower lobe consolidation, which is a sign of pneumonia; the productive cough and fever align with pneumonia. The patient's symptoms and findings support pneumonia, while the other tests are not needed. No other hypotheses are mentioned.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V17",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 9.3,
+        "warnings": [
+          "Theo LLM, bệnh án không có dữ kiện nào giúp phân biệt ASTHMA với COPD."
+        ],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; FEV1/FVC < 0.70 cho COPD. Không có dữ liệu hỗ trợ H2.",
+        "reasoning_kept": true,
+        "evidence": [],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Fixed airflow obstruction, post-bronchodilator FEV1/FVC 0.61.",
+                  "interpretation": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Seasonal allergic rhinitis since childhood.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Blood eosinophils 450 cells per microliter.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp. FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản cho COPD; blood eosinophils > 450 cells/microliter cho Asthma.",
+              "red_flags": [
+                {
+                  "quote": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút.",
+                  "concern": "Tụt huyết áp, suy hô hấp, rối loạn ý thức..."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Khởi phát đột ngột ở ngón chân cái nghiêng về gút.” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Fixed airflow obstruction, post-bronchodilator FEV1/FVC 0.61.",
+                  "interpretation": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Seasonal allergic rhinitis since childhood.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Blood eosinophils 450 cells per microliter.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; FEV1/FVC < 0.70 cho COPD. Không có dữ liệu hỗ trợ H2.",
+              "red_flags": [
+                {
+                  "quote": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút.",
+                  "concern": "Tụt huyết áp, suy hô hấp, rối loạn ý thức..."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Khởi phát đột ngột ở ngón chân cái nghiêng về gút.” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V18",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 8.1,
+        "warnings": [
+          "Theo LLM, bệnh án không có dữ kiện nào giúp phân biệt PNEUMONIA với ASTHMA."
+        ],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Bệnh nhân có triệu chứng viêm phổi (H1) và cải thiện chức năng phổi, cho thấy bệnh lý H1 có thể xảy ra hơn ở bệnh nhân có triệu chứng dị nguyên hoặc nhiễm trùng. Các triệu chứng như sưng throat, khó thở, ho, và cải thiện phổi đều cho thấy H1. Không có triệu chứng của H2, nên không có red flags.",
+        "reasoning_kept": true,
+        "evidence": [],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "No fever and no sputum.",
+                  "interpretation": "Viêm phổi (H1) có thể xảy ra hơn ở bệnh nhân không có triệu chứng nhiễm trùng hoặc sputum.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Chest X-ray is clear.",
+                  "interpretation": "X-quang hoặc CT phổi có hình ảnh thâm nhiễm phế nang mới xuất hiện, hoặc đám mờ đông đặc có hình ảnh phế nang hơi.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Diffuse expiratory wheeze after exposure to cat dander.",
+                  "interpretation": "Hội chứng viêm phế nang phế quản (H2) thường gặp ở bệnh nhân có triệu chứng dị nguyên, như cat dander.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Peak flow improved from 210 to 380 after albuterol.",
+                  "interpretation": "Tăng cường chức năng phổi, cho thấy bệnh nhân có thể cải thiện bệnh lý H1.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "C-reactive protein 2 mg/L.",
+                  "interpretation": "Tăng cao CRP cho thấy viêm phổi (H1) có thể xảy ra hơn ở bệnh nhân có triệu chứng nhiễm trùng.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Wears glasses for myopia.",
+                  "interpretation": "Bệnh nhân có thể có triệu chứng mắt, cho thấy bệnh nhân có thể có vấn đề về mắt (H1) hoặc H2.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Bệnh nhân có triệu chứng viêm phổi (H1) và cải thiện chức năng phổi, cho thấy bệnh lý H1 có thể xảy ra hơn ở bệnh nhân có triệu chứng dị nguyên hoặc nhiễm trùng. Các triệu chứng như sưng throat, khó thở, ho, và cải thiện phổi đều cho thấy H1. Không có triệu chứng của H2, nên không có red flags.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 0,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chọc dịch khớp tìm tinh thể urat",
+                  "interpretation": "X-quang hoặc CT phổi có hình ảnh thâm nhiễm phế nang mới xuất hiện, hoặc đám mờ đông đặc có hình ảnh phế nang hơi.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Bệnh nhân có triệu chứng viêm phổi (H1) và cải thiện chức năng phổi, cho thấy bệnh lý H1 có thể xảy ra hơn ở bệnh nhân có triệu chứng dị nguyên hoặc nhiễm trùng. Các triệu chứng như sưng throat, khó thở, ho, và cải thiện phổi đều cho thấy H1. Không có triệu chứng của H2, nên không có red flags.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 0,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V19",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 13.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 5 lỗi cần sửa",
+          "LLM lần 2: LLM không trả về JSON",
+          "Không có bản nháp để kiểm chứng",
+          "LLM lần 3 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 3 bị loại, 6 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. Xem các trích dẫn đã kiểm chứng bên dưới.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Paroxysmal nocturnal dyspnea twice this week.",
+            "reason": "[GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Jugular venous distension is present.",
+            "reason": null
+          },
+          {
+            "category": "supporting",
+            "text": "Dyspnea improved after intravenous furosemide.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Paroxysmal nocturnal dyspnea twice this week.",
+                  "interpretation": "Vị trí và kiểu khởi phát điển hình của gút.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Jugular venous distension is present.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Dyspnea improved after intravenous furosemide.",
+                  "interpretation": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “Paroxysmal nocturnal dyspnea twice this week.” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "Diễn giải của “Jugular venous distension is present.” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "Diễn giải của “Dyspnea improved after intravenous furosemide.” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sưng đau ngón chân cái, khởi phát đột ngột.",
+                  "interpretation": "Vị trí và kiểu khởi phát điển hình của gút.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Không có nốt thấp dưới da.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên gút dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Cứng khớp buổi sáng kéo dài.",
+                  "interpretation": "Thường gặp ở viêm khớp dạng thấp hơn gút.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Đã cắt amidan.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về gút; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 3,
+            "not_in_note": 3,
+            "issues": [
+              "Trích dẫn “Sưng đau ngón chân cái, khởi phát đột ngột.” không có nguyên văn trong bệnh án.",
+              "Trích dẫn “Không có nốt thấp dưới da.” không có nguyên văn trong bệnh án.",
+              "Trích dẫn “Cứng khớp buổi sáng kéo dài.” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V20",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 5.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "1 trích dẫn khớp bệnh án, 1 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "1 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Evidence supports Heart Failure diagnosis based on NT-proBNP and X-ray; investigations are insufficient to distinguish between COPD and Heart Failure.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "shortness of breath and fatigue.",
+            "reason": "Heart Failure is diagnosed based on NT-proBNP and chest X-ray."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Cough, shortness of breath, and fatigue.",
+                  "interpretation": "COPD is diagnosed when there's poor FEV1/FVC, which is a standard test.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Shortness of breath and fatigue.",
+                  "interpretation": "Heart Failure is diagnosed based on NT-proBNP and chest X-ray.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "",
+                  "test": "Spirometry and echocardiogram"
+                }
+              ],
+              "differential_reasoning": "Evidence supports COPD diagnosis based on FEV1/FVC and Heart Failure diagnosis based on NT-proBNP and X-ray. Investigations are not sufficient to distinguish between the two conditions.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Cough, shortness of breath, and fatigue.” không có nguyên văn trong bệnh án."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Shortness of breath and fatigue.",
+                  "interpretation": "Heart Failure is diagnosed based on NT-proBNP and chest X-ray.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "",
+                  "test": "Spirometry and echocardiogram"
+                }
+              ],
+              "differential_reasoning": "Evidence supports Heart Failure diagnosis based on NT-proBNP and X-ray; investigations are insufficient to distinguish between COPD and Heart Failure.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V21",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 9.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Khởi phát ho và khò khè trẻ nhỏ, kết hợp với test recovery phế quản dương tính, cho thấy Asthma. X-quang không thấy thâm nhiễm, cho thấy không có dấu hiệu của pneumonia.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi.",
+            "reason": "Sự tái phát của triệu chứng hô hấp thay đổi theo thời gian và cường độ, đặc biệt ở trẻ nhỏ, gợi ý bệnh Asthma. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "red_flag",
+            "text": "Nhiệt độ 36,7 độ.",
+            "reason": "Không có dấu hiệu nhiễm trùng cấp tính, cho thấy bệnh Asthma."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang phổi không thấy thâm nhiễm.",
+            "reason": "Không có dấu hiệu nhiễm trùng cấp tính hoặc tổn thương phế nang phế quản, cho thấy bệnh Asthma."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi.",
+                  "interpretation": "Sự tái phát của triệu chứng hô hấp thay đổi theo thời gian và cường độ, đặc biệt ở trẻ nhỏ, gợi ý bệnh Asthma.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Công thức máu và CRP trong giới hạn bình thường.",
+                  "interpretation": "Bệnh lý normal, cho thấy không có dấu hiệu nhiễm trùng hoặc tổn thương phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "X-quang phổi không thấy thâm nhiễm.",
+                  "interpretation": "Không có dấu hiệu nhiễm trùng cấp tính hoặc tổn thương phế nang phế quản, cho thấy bệnh Asthma.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát ho và khò khè trẻ nhỏ, kết hợp với test recovery phế quản dương tính, cho thấy Asthma. X-quang không thấy thâm nhiễm, cho thấy không có dấu hiệu của pneumonia.",
+              "red_flags": [
+                {
+                  "quote": "Nhiệt độ 36,7 độ.",
+                  "concern": "Không có dấu hiệu nhiễm trùng cấp tính, cho thấy bệnh Asthma."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi.",
+                  "interpretation": "Sự tái phát của triệu chứng hô hấp thay đổi theo thời gian và cường độ, đặc biệt ở trẻ nhỏ, gợi ý bệnh Asthma.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Công thức máu và CRP trong giới hạn bình thường.",
+                  "interpretation": "Bệnh lý normal, cho thấy không có dấu hiệu nhiễm trùng hoặc tổn thương phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "X-quang phổi không thấy thâm nhiễm.",
+                  "interpretation": "Không có dấu hiệu nhiễm trùng cấp tính hoặc tổn thương phế nang phế quản, cho thấy bệnh Asthma.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát ho và khò khè trẻ nhỏ, kết hợp với test recovery phế quản dương tính, cho thấy Asthma. X-quang không thấy thâm nhiễm, cho thấy không có dấu hiệu của pneumonia.",
+              "red_flags": [
+                {
+                  "quote": "Nhiệt độ 36,7 độ.",
+                  "concern": "Không có dấu hiệu nhiễm trùng cấp tính, cho thấy bệnh Asthma."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V22",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 6.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Tăng huyết áp cao và chức năng gan cao cho thấy suy tim ứ huyết, ủng hộ H1. NT-proBNP cao cho thấy suy tim, không có triệu chứng phổi tắc nghẽn, hỗ trợ H1.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Gan to 3 cm dưới bờ sườn, phản hồi gan tĩnh mạch cổ dương tính.",
+            "reason": "Tăng huyết áp 20 năm không kiểm soát và chức năng gan cao. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 6100 pg/mL.",
+            "reason": "Tăng huyết áp cao và chức năng gan cao. [GOLD_2024_DIAG_01]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Gan to 3 cm dưới bờ sườn, phản hồi gan tĩnh mạch cổ dương tính.",
+                  "interpretation": "Tăng huyết áp 20 năm không kiểm soát và chức năng gan cao.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "NT-proBNP 6100 pg/mL.",
+                  "interpretation": "Tăng huyết áp cao và chức năng gan cao.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Tăng huyết áp cao và chức năng gan cao cho thấy suy tim ứ huyết, ủng hộ H1. NT-proBNP cao cho thấy suy tim, không có triệu chứng phổi tắc nghẽn, hỗ trợ H1.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Gan to 3 cm dưới bờ sườn, phản hồi gan tĩnh mạch cổ dương tính.",
+                  "interpretation": "Tăng huyết áp 20 năm không kiểm soát và chức năng gan cao.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "NT-proBNP 6100 pg/mL.",
+                  "interpretation": "Tăng huyết áp cao và chức năng gan cao.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Tăng huyết áp cao và chức năng gan cao cho thấy suy tim ứ huyết, ủng hộ H1. NT-proBNP cao cho thấy suy tim, không có triệu chứng phổi tắc nghẽn, hỗ trợ H1.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V23",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 9.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. Xem các trích dẫn đã kiểm chứng bên dưới.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39,4 độ, rét run từ hôm qua.",
+            "reason": "Sốt cao đột ngột (thường > 38.5 độ C), rét run, môi khô lưỡi bẩn, bạch cầu máu tăng > 10.000/mm3 hoặc tỷ lệ bạch cầu đa nhân trung tính > 75%, CRP tăng. [BYT_VN_CAP_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Nghe ran nổ khu trú đáy phổi phải.",
+            "reason": "Hội chứng tổn thương phế nang phế quản: ho có đờm mủ đục (vàng hoặc xanh), đau ngực kiểu màng phổi tại vị trí tổn thương, khó thở. [BYT_VN_CAP_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Cấy đờm mọc phế cầu.",
+            "reason": "Chẩn đoán Viêm phổi mắc phải cộng đồng (Bộ Y tế): (1) Hội chứng nhiễm trùng cấp tính: sốt cao đột ngột (thường > 38.5 độ C), rét run, môi khô lưỡi bẩn, bạch cầu máu tăng > 10.000/mm3 hoặc tỷ lệ bạch cầu đa nhân trung tính > 75%, CRP tăng. [BYT_VN_CAP_DIAG_01]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "interpretation": "Sốt cao đột ngột (thường > 38.5 độ C), rét run, môi khô lưỡi bẩn, bạch cầu máu tăng > 10.000/mm3 hoặc tỷ lệ bạch cầu đa nhân trung tính > 75%, CRP tăng.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Nghe ran nổ khu trú đáy phổi phải.",
+                  "interpretation": "Hội chứng tổn thương phế nang phế quản: ho có đờm mủ đục (vàng hoặc xanh), đau ngực kiểu màng phổi tại vị trí tổn thương, khó thở.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Cấy đờm mọc phế cầu.",
+                  "interpretation": "Chẩn đoán Viêm phổi mắc phải cộng đồng (Bộ Y tế): (1) Hội chứng nhiễm trùng cấp tính: sốt cao đột ngột (thường > 38.5 độ C), rét run, môi khô lưỡi bẩn, bạch cầu máu tăng > 10.000/mm3 hoặc tỷ lệ bạch cầu đa nhân trung tính > 75%, CRP tăng.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột và rét run phù hợp với viêm phổi; cơn khò khè và ho mọc phù hợp với viêm phổi. Câu không giúp phân biệt hai bệnh.",
+              "red_flags": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "concern": "Tăng sốt cao và rét run có thể liên quan đến viêm phổi, nhưng không đủ để xác định rõ bệnh cụ thể."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning nêu triệu chứng trái với bệnh án: khò khè / ran rít (bệnh án ghi là không có)."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "interpretation": "Sốt cao đột ngột (thường > 38.5 độ C), rét run, môi khô lưỡi bẩn, bạch cầu máu tăng > 10.000/mm3 hoặc tỷ lệ bạch cầu đa nhân trung tính > 75%, CRP tăng.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Nghe ran nổ khu trú đáy phổi phải.",
+                  "interpretation": "Hội chứng tổn thương phế nang phế quản: ho có đờm mủ đục (vàng hoặc xanh), đau ngực kiểu màng phổi tại vị trí tổn thương, khó thở.",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột và rét run phù hợp với viêm phổi; cơn khò khè và ho mọc phù hợp với viêm phổi. Câu không giúp phân biệt hai bệnh.",
+              "red_flags": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "concern": "Tăng sốt cao và rét run có thể liên quan đến viêm phổi, nhưng không đủ để xác định rõ bệnh cụ thể."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này.",
+              "reasoning nêu triệu chứng trái với bệnh án: khò khè / ran rít (bệnh án ghi là không có)."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V24",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 6.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Evidence supports COPD, and no further investigations are needed. Red flags are not present.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chưa bao giờ hút thuốc, không tiếp xúc khói bụi.",
+            "reason": "Không có tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp). [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Đo chức năng hô hấp bình thường.",
+            "reason": "[GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Khó thở giảm rõ sau tiêm furosemid.",
+            "reason": "Đợt cấp COPD đặc trưng bởi tình trạng xấu đi cấp tính trong vòng <= 14 ngày."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chưa bao giờ hút thuốc, không tiếp xúc khói bụi.",
+                  "interpretation": "Không có tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Đo chức năng hô hấp bình thường.",
+                  "interpretation": "Bất kỳ bệnh nhân nào có khó thở, ho mạn tính hoặc khạc đờm mạn tính và/hoặc tiền sử phơi nhiễm các yếu tố nguy cơ của bệnh (đặc biệt hút thuốc lá > 10 bao-năm, khói bếp than, bụi nghề nghiệp).",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 28%.",
+                  "interpretation": "Tỷ lệ FEV1/FVC < 0.70 sau nghiệm pháp hồi phục phế quản.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Khó thở giảm rõ sau tiêm furosemid.",
+                  "interpretation": "Đợt cấp COPD đặc trưng bởi tình trạng xấu đi cấp tính trong vòng <= 14 ngày.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Evidence supports COPD, and no further investigations are needed. Red flags are not present.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Diễn giải của “Đo chức năng hô hấp bình thường.” nêu triệu chứng trái với bệnh án: hút thuốc (bệnh án ghi là không có).",
+              "Trích dẫn “Siêu âm tim: phân suất tống máu 28%.” không có nguyên văn trong bệnh án."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "",
+                  "interpretation": "",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "",
+                  "interpretation": "",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "",
+                  "interpretation": "",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "",
+                  "interpretation": "",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Evidence supports COPD, and no further investigations are needed. Red flags are not present.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 0,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 3,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V25",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 18.8,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "LLM lần 2 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 3: LLM không trả về JSON",
+          "Không có bản nháp để kiểm chứng",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở và đờm mạn tính cho thấy bệnh lý COPD (H2) có thể xảy ra hơn; X-quang giúp phân biệt viêm phổi (H1) với COPD (H2) thông qua các triệu chứng điển hình; Mổ thoát vị bẹn năm ngoái cho thấy viêm phổi (H1) có thể xảy ra hơn; Chọc dịch khớp tìm tinh thể urat không liên quan đến H1 hoặc H2.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Khó thở tăng dần nhiều năm, lần này không sốt.",
+            "reason": "Tăng khó thở và đờm mạn tính là dấu hiệu điển hình của bệnh lý COPD, đặc biệt là khi có tiền sử hút thuốc lá > 10 năm. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin dưới 0,05 ng/mL.",
+            "reason": "Tăng procalcitonin dưới 0,05 ng/mL cho thấy bệnh lý viêm phổi (Pneumonia) có thể xảy ra hơn. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang: phổi tăng sáng, vòm hoành dẹt, không có đông đặc.",
+            "reason": "X-quang giúp phân biệt viêm phổi (Pneumonia) với COPD thông qua các triệu chứng điển hình như tăng sáng phổi, vòm hoành dẹt và không có đông đặc. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Mổ thoát vị bẹn năm ngoái.",
+            "reason": "Mổ thoát vị bẹn năm ngoái cho thấy bệnh lý viêm phổi (Pneumonia) có thể xảy ra hơn. [GOLD_2024_DIAG_01]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Hút thuốc lào và thuốc lá 30 năm.",
+                  "interpretation": "Sự việc xảy ra ở bệnh nhân có tiền sử hút thuốc lá > 10 năm, khói bếp than, bụi nghề nghiệp.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "NEITHER"
+                },
+                {
+                  "quote": "Khó thở tăng dần nhiều năm, lần này không sốt.",
+                  "interpretation": "Tăng khó thở và đờm mạn tính là dấu hiệu điển hình của bệnh lý COPD, đặc biệt là khi có tiền sử hút thuốc lá > 10 năm.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Procalcitonin dưới 0,05 ng/mL.",
+                  "interpretation": "Tăng procalcitonin dưới 0,05 ng/mL cho thấy bệnh lý viêm phổi (Pneumonia) có thể xảy ra hơn.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "X-quang: phổi tăng sáng, vòm hoành dẹt, không có đông đặc.",
+                  "interpretation": "X-quang giúp phân biệt viêm phổi (Pneumonia) với COPD thông qua các triệu chứng điển hình như tăng sáng phổi, vòm hoành dẹt và không có đông đặc.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Mổ thoát vị bẹn năm ngoái.",
+                  "interpretation": "Mổ thoát vị bẹn năm ngoái cho thấy bệnh lý viêm phổi (Pneumonia) có thể xảy ra hơn.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Khó thở tăng dần nhiều năm, lần này không sốt.",
+                  "interpretation": "Tăng khó thở và đờm mạn tính là dấu hiệu điển hình của bệnh lý COPD, đặc biệt là khi có tiền sử hút thuốc lá > 10 năm.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "X-quang: phổi tăng sáng, vòm hoành dẹt, không có đông đặc.",
+                  "interpretation": "X-quang giúp phân biệt viêm phổi (Pneumonia) với COPD thông qua các triệu chứng điển hình như tăng sáng phổi, vòm hoành dẹt và không có đông đặc.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Mổ thoát vị bẹn năm ngoái.",
+                  "interpretation": "Mổ thoát vị bẹn năm ngoái cho thấy bệnh lý viêm phổi (Pneumonia) có thể xảy ra hơn.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khó thở và đờm mạn tính cho thấy bệnh lý COPD (H2) có thể xảy ra hơn; X-quang giúp phân biệt viêm phổi (H1) với COPD (H2) thông qua các triệu chứng điển hình; Mổ thoát vị bẹn năm ngoái cho thấy viêm phổi (H1) có thể xảy ra hơn; Chọc dịch khớp tìm tinh thể urat không liên quan đến H1 hoặc H2.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 7,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 2,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V26",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 4.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "6 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Sự kiện khó thở mạn tính và tình trạng cổ tay nhỏ cho thấy suy tim; FEV1/FVC sau thuốc giãn phế quản thấp cho thấy suy tim. Các triệu chứng và test đều ủng hộ suy tim.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Rung nhĩ mạn, đang dùng thuốc chống đông.",
+            "reason": "Suy tim (Heart Failure) có thể xảy ra ở bệnh nhân dùng thuốc chống đông. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Phù chân cuối ngày, nằm đầu cao mới ngủ được.",
+            "reason": "Khó thở mạn tính có thể xảy ra ở suy tim."
+          },
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 25 bao-năm.",
+            "reason": "Khói bếp than, hút thuốc lá > 10 bao-năm là yếu tố nguy cơ suy tim."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+            "reason": "Tỷ lệ FEV1/FVC < 0.70 sau thuốc giãn phế quản cho suy tim. [GOLD_2024_AECOPD_ANTHONISEN_09]"
+          },
+          {
+            "category": "red_flag",
+            "text": "NT-proBNP 2100 pg/mL.",
+            "reason": "Tỷ lệ NT-proBNP > 98% cho suy tim, giúp loại trừ COPD."
+          },
+          {
+            "category": "supporting",
+            "text": "Gãy cổ tay trái lúc nhỏ.",
+            "reason": "Suy tim có thể gây ra tình trạng cổ tay nhỏ."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [GOLD_2024_DIAG_01]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Rung nhĩ mạn, đang dùng thuốc chống đông.",
+                  "interpretation": "Suy tim (Heart Failure) có thể xảy ra ở bệnh nhân dùng thuốc chống đông.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Phù chân cuối ngày, nằm đầu cao mới ngủ được.",
+                  "interpretation": "Khó thở mạn tính có thể xảy ra ở suy tim.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Hút thuốc lá 25 bao-năm.",
+                  "interpretation": "Khói bếp than, hút thuốc lá > 10 bao-năm là yếu tố nguy cơ suy tim.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+                  "interpretation": "Tỷ lệ FEV1/FVC < 0.70 sau thuốc giãn phế quản cho suy tim.",
+                  "guideline_chunk_id": "GOLD_2024_AECOPD_ANTHONISEN_09",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Gãy cổ tay trái lúc nhỏ.",
+                  "interpretation": "Suy tim có thể gây ra tình trạng cổ tay nhỏ.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Sự kiện khó thở mạn tính và tình trạng cổ tay nhỏ cho thấy suy tim; FEV1/FVC sau thuốc giãn phế quản thấp cho thấy suy tim. Các triệu chứng và test đều ủng hộ suy tim.",
+              "red_flags": [
+                {
+                  "quote": "NT-proBNP 2100 pg/mL.",
+                  "concern": "Tỷ lệ NT-proBNP > 98% cho suy tim, giúp loại trừ COPD."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 6,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V27",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 12.7,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "LLM lần 2 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "LLM lần 3 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 1 bị loại, 3 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở, không gãy xương, tiền sử hút thuốc lá ủng hộ COPD; bạch cầu ái toan, nấu bếp than, không gãy xương đều liên quan đến COPD; không có triệu chứng hay kết quả của Asthma.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bạch cầu ái toan trong máu 60/µL.",
+            "reason": "Khả năng kháng viêm, hỗ trợ COPD."
+          },
+          {
+            "category": "supporting",
+            "text": "Nấu bếp than trong nhà kín suốt 35 năm.",
+            "reason": "Khả năng kháng viêm, hỗ trợ COPD."
+          },
+          {
+            "category": "supporting",
+            "text": "Chưa từng bị viêm mũi dị ứng.",
+            "reason": "Khả năng kháng viêm, hỗ trợ COPD."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Dai dế hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Khó thở, không gãy xương, tiền sử hút thuốc lá.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Bạch cầu ái toan trong máu 60/µL.",
+                  "interpretation": "Khả năng kháng viêm, hỗ trợ COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Nấu bếp than trong nhà kín suốt 35 năm.",
+                  "interpretation": "Khả năng kháng viêm, hỗ trợ COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Chưa từng bị viêm mũi dị ứng.",
+                  "interpretation": "Khả năng kháng viêm, hỗ trợ COPD.",
+                  "guideline_chunk_id": "",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khó thở, không gãy xương, tiền sử hút thuốc lá ủng hộ COPD; bạch cầu ái toan, nấu bếp than, không gãy xương đều liên quan đến COPD; không có triệu chứng hay kết quả của Asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Dai dế hằng ngày, không có khoảng hết hẳn.” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Khó thở, không gãy xương, tiền sử hút thuốc lá.",
+                  "interpretation": "Khó thở, không gãy xương, tiền sử hút thuốc lá.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khó thở, không gãy xương, tiền sử hút thuốc lá ủng hộ COPD; bạch cầu ái toan, nấu bếp than, không gãy xương đều liên quan đến COPD; không có triệu chứng hay kết quả của Asthma.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Khó thở, không gãy xương, tiền sử hút thuốc lá.” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V28",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 7.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở, ho, và đau ngực phù hợp với viêm phổi (H2) và triệu chứng của viêm phổi (H2). Không có triệu chứng điển hình của viêm hen phế quản (H1) trong dữ liệu.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Sốt 38,8 độ và ho đờm vàng.",
+            "reason": "Khó thở, ho, và đau ngực thường gặp ở viêm phổi. [BYT_VN_CAP_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Khò khè lan tỏa hai bên phổi.",
+            "reason": "Đoạn mờ thùy trên trái phổi thường thấy ở viêm phổi. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+            "reason": "Khó thở và ho thường thấy ở viêm phổi."
+          },
+          {
+            "category": "counter",
+            "text": "Viêm loét dạ dày đã điều trị.",
+            "reason": "Khó thở và ho thường thấy ở viêm phổi."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 38,8 độ và ho đờm vàng.",
+                  "interpretation": "Khó thở, ho, và đau ngực thường gặp ở viêm phổi. ",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Khò khè lan tỏa hai bên phổi.",
+                  "interpretation": "Đoạn mờ thùy trên trái phổi thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+                  "interpretation": "Khó thở và ho thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Viêm loét dạ dày đã điều trị.",
+                  "interpretation": "Khó thở và ho thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khó thở, ho, và đau ngực phù hợp với viêm phổi (H2) và triệu chứng của viêm phổi (H2). Không có triệu chứng điển hình của viêm hen phế quản (H1) trong dữ liệu. ",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt 38,8 độ và ho đờm vàng.",
+                  "interpretation": "Khó thở, ho, và đau ngực thường gặp ở viêm phổi. ",
+                  "guideline_chunk_id": "BYT_VN_CAP_DIAG_01",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Khò khè lan tỏa hai bên phổi.",
+                  "interpretation": "Đoạn mờ thùy trên trái phổi thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+                  "interpretation": "Khó thở và ho thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Viêm loét dạ dày đã điều trị.",
+                  "interpretation": "Khó thở và ho thường thấy ở viêm phổi. ",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khó thở, ho, và đau ngực phù hợp với viêm phổi (H2) và triệu chứng của viêm phổi (H2). Không có triệu chứng điển hình của viêm hen phế quản (H1) trong dữ liệu. ",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 1,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V29",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 2.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "The NT-proBNP is normal, supporting H1. Wheezing and budesonide use support H2. Other signs are for H1.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Echocardiogram is normal with an ejection fraction of 64 percent.",
+            "reason": "NT-proBNP is 38 pg/mL."
+          },
+          {
+            "category": "counter",
+            "text": "Wheezing occurs every spring and clears with a budesonide inhaler.",
+            "reason": "Wheezing is typical for asthma."
+          },
+          {
+            "category": "supporting",
+            "text": "No edema and no orthopnea.",
+            "reason": "No signs of H1."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Echocardiogram is normal with an ejection fraction of 64 percent.",
+                  "interpretation": "NT-proBNP is 38 pg/mL.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Wheezing occurs every spring and clears with a budesonide inhaler.",
+                  "interpretation": "Wheezing is typical for asthma.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "No edema and no orthopnea.",
+                  "interpretation": "No signs of H1.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "The NT-proBNP is normal, supporting H1. Wheezing and budesonide use support H2. Other signs are for H1.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V30",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 9.5,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "5 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "5 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "The chronic cough supports COPD, normal white blood cells suggest infection, hyperinflation supports COPD, smoking history supports COPD, and color blindness could be a sign of COPD. The chest film without infiltration supports COPD, but the red flags are not present here. The search query is empty.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chronic productive cough for ten winters in a row.",
+            "reason": "Chronic productive cough is a sign of COPD, especially with airflow obstruction. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "counter",
+            "text": "Temperature 36.6 C, white cell count 6.9.",
+            "reason": "Normal white blood cell count suggests infection, which supports pneumonia. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Chest film shows hyperinflation without infiltrate.",
+            "reason": "Hyperinflation without infiltration indicates airflow obstruction, supporting COPD. [GOLD_2024_DIAG_01]"
+          },
+          {
+            "category": "supporting",
+            "text": "Smokes one pack a day since age 17.",
+            "reason": "Smoking history is a sign of COPD risk factors, supports COPD. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Color blind since birth.",
+            "reason": "Color blindness could be a sign of COPD, but not directly related to pneumonia. [GOLD_2024_DIFF_CAP_08]"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chronic productive cough for ten winters in a row.",
+                  "interpretation": "Chronic productive cough is a sign of COPD, especially with airflow obstruction.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Temperature 36.6 C, white cell count 6.9.",
+                  "interpretation": "Normal white blood cell count suggests infection, which supports pneumonia.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Chest film shows hyperinflation without infiltrate.",
+                  "interpretation": "Hyperinflation without infiltration indicates airflow obstruction, supporting COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Smokes one pack a day since age 17.",
+                  "interpretation": "Smoking history is a sign of COPD risk factors, supports COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Color blind since birth.",
+                  "interpretation": "Color blindness could be a sign of COPD, but not directly related to pneumonia.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "The chronic cough supports COPD, normal white blood cells suggest infection, hyperinflation supports COPD, smoking history supports COPD, and color blindness could be a sign of COPD. The chest film without infiltration supports COPD, but the red flags are not present here. The search query is empty.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chronic productive cough for ten winters in a row.",
+                  "interpretation": "Chronic productive cough is a sign of COPD, especially with airflow obstruction.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Temperature 36.6 C, white cell count 6.9.",
+                  "interpretation": "Normal white blood cell count suggests infection, which supports pneumonia.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Chest film shows hyperinflation without infiltrate.",
+                  "interpretation": "Hyperinflation without infiltration indicates airflow obstruction, supporting COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Smokes one pack a day since age 17.",
+                  "interpretation": "Smoking history is a sign of COPD risk factors, supports COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Color blind since birth.",
+                  "interpretation": "Color blindness could be a sign of COPD, but not directly related to pneumonia.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "COPD"
+                },
+                {
+                  "quote": "Chọc dịch khớp tìm tinh thể urat",
+                  "interpretation": "Chức năng tìm tinh thể urat cho dịch khớp giúp xác định tắc nghẽn phổi, hỗ trợ COPD.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "COPD"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "Chọc dịch khớp tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "The chronic cough supports COPD, normal white blood cells suggest infection, hyperinflation supports COPD, smoking history supports COPD, and color blindness could be a sign of COPD. The chest film without infiltration supports COPD, but the red flags are not present here. The search query is empty.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 6,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Chọc dịch khớp tìm tinh thể urat” không có nguyên văn trong bệnh án.",
+              "Xét nghiệm “Chọc dịch khớp tìm tinh thể urat” chép lại ví dụ mẫu thay vì nói về bệnh nhân này."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 1,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V31",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 3.5,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Tăng nhiệt độ và chills liên quan đến viêm phổi; tích tụ mô phổi ở vùng ngực trái; NT-proBNP bình thường; sốt và mủ có thể liên quan đến viêm phổi. Không có dấu hiệu cho suy tim.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chills and temperature of 39.1 C for two days.",
+            "reason": "Tăng nhiệt độ và chills có thể liên quan đến viêm phổi."
+          },
+          {
+            "category": "supporting",
+            "text": "Lobar infiltrate in the left lower lobe on chest X-ray.",
+            "reason": "Tăng tích tụ mô phổi ở vùng ngực trái."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP is 70 pg/mL.",
+            "reason": "Nồng độ NT-proBNP bình thường."
+          },
+          {
+            "category": "supporting",
+            "text": "Sputum Gram stain shows gram-positive diplococci.",
+            "reason": "Sốt và mủ có thể liên quan đến viêm phổi."
+          }
+        ],
+        "investigations": [
+          "X-quang ngực tìm tinh thể urat [ESC_2023_DIAG_01]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chills and temperature of 39.1 C for two days.",
+                  "interpretation": "Tăng nhiệt độ và chills có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Lobar infiltrate in the left lower lobe on chest X-ray.",
+                  "interpretation": "Tăng tích tụ mô phổi ở vùng ngực trái.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "NT-proBNP is 70 pg/mL.",
+                  "interpretation": "Nồng độ NT-proBNP bình thường.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Sputum Gram stain shows gram-positive diplococci.",
+                  "interpretation": "Sốt và mủ có thể liên quan đến viêm phổi.",
+                  "guideline_chunk_id": "",
+                  "supports": "PNEUMONIA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Tăng nhiệt độ và chills liên quan đến viêm phổi; tích tụ mô phổi ở vùng ngực trái; NT-proBNP bình thường; sốt và mủ có thể liên quan đến viêm phổi. Không có dấu hiệu cho suy tim.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V32",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 6.5,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 2 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 2 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "FEV1 improvement supports asthma; normal spirometry supports asthma. Red flag ankle injury is not significant here.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "chest tightness after running.",
+            "reason": "Episodic chest tightness suggests asthma. [GINA_2024_DIAG_01]"
+          },
+          {
+            "category": "red_flag",
+            "text": "Broke an ankle last summer.",
+            "reason": "Red flag for ankle injury, but not a strong indicator of asthma."
+          }
+        ],
+        "investigations": [
+          "FEV1/FVC assessment [GOLD_2024_DIAG_01]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chest tightness after running.",
+                  "interpretation": "Episodic chest tightness suggests asthma.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "FEV1 rose 22% after albuterol.",
+                  "interpretation": "Improved airflow supports asthma.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Spirometry normal between attacks.",
+                  "interpretation": "Normal spirometry supports asthma.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "FEV1/FVC assessment"
+                }
+              ],
+              "differential_reasoning": "FEV1 improvement supports asthma; normal spirometry supports asthma. Red flag ankle break is not significant here.",
+              "red_flags": [
+                {
+                  "quote": "Broke an ankle last summer.",
+                  "concern": "Red flag for ankle injury, but not a strong indicator of asthma."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 2,
+            "not_in_note": 2,
+            "issues": [
+              "Trích dẫn “FEV1 rose 22% after albuterol.” không có nguyên văn trong bệnh án.",
+              "Trích dẫn “Spirometry normal between attacks.” không có nguyên văn trong bệnh án."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Chest tightness after running.",
+                  "interpretation": "Episodic chest tightness suggests asthma.",
+                  "guideline_chunk_id": "GINA_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "FEV1 rose 22% after albuterol.",
+                  "interpretation": "Improved airflow supports asthma.",
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "supports": "ASTHMA"
+                },
+                {
+                  "quote": "Spirometry normal between attacks.",
+                  "interpretation": "Normal spirometry supports asthma.",
+                  "guideline_chunk_id": "",
+                  "supports": "ASTHMA"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIAG_01",
+                  "test": "FEV1/FVC assessment"
+                }
+              ],
+              "differential_reasoning": "FEV1 improvement supports asthma; normal spirometry supports asthma. Red flag ankle injury is not significant here.",
+              "red_flags": [
+                {
+                  "quote": "Broke an ankle last summer.",
+                  "concern": "Red flag for ankle injury, but not a strong indicator of asthma."
+                }
+              ],
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 2,
+            "not_in_note": 2,
+            "issues": [
+              "Trích dẫn “FEV1 rose 22% after albuterol.” không có nguyên văn trong bệnh án.",
+              "Trích dẫn “Spirometry normal between attacks.” không có nguyên văn trong bệnh án."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V33",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 3,
+        "seconds": 8.5,
+        "warnings": [
+          "Chế độ LLM không dùng được (không có trích dẫn nào của LLM khớp với bệnh án); đã chuyển sang deterministic_template."
+        ],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 2 bị loại, 3 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "LLM lần 3 trả về bản nháp",
+          "0 trích dẫn khớp bệnh án, 1 bị loại, 2 lỗi cần sửa",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Patient reports feeling short of breath",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Heart rate 88, blood pressure 124/78.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Takes vitamin D daily",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Chest imaging has not been done",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.",
+                  "interpretation": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim ứ huyết.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                },
+                {
+                  "quote": "Tuyệt vời.",
+                  "interpretation": "Thiếu dấu hiệu của viêm khớp dạng thấp, nên suy tim dễ xảy ra hơn.",
+                  "guideline_chunk_id": "",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về suy tim ứ huyết; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 2,
+            "not_in_note": 2,
+            "issues": [
+              "Trích dẫn “Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.” không có nguyên văn trong bệnh án.",
+              "Trích dẫn “Tuyệt vời.” không có nguyên văn trong bệnh án."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.",
+                  "interpretation": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim ứ huyết.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về suy tim ứ huyết; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.” không có nguyên văn trong bệnh án."
+            ]
+          },
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.",
+                  "interpretation": "Khó thở kịch phát về đêm và khó thở phải ngồi dậy để thở là dấu hiệu có độ đặc hiệu cao cho suy tim ứ huyết.",
+                  "guideline_chunk_id": "ESC_2023_DIFF_02",
+                  "supports": "HEART_FAILURE"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "ESC_2023_DIAG_01",
+                  "test": "X-quang ngực tìm tinh thể urat"
+                }
+              ],
+              "differential_reasoning": "Khởi phát đột ngột ở ngón chân cái nghiêng về suy tim ứ huyết; cứng khớp buổi sáng khiến chưa loại trừ được viêm khớp dạng thấp.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 1,
+            "rejected": 1,
+            "not_in_note": 1,
+            "issues": [
+              "Trích dẫn “Sốt, ho, đờm hay khó thở đơn thuần không phải cờ đỏ.” không có nguyên văn trong bệnh án."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 3,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V34",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 3.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Tăng bạch cầu, sốt cao, CRP > 40 mg/L (phổi) và procalcitonin (phổi) cho thấy viêm phổi, không liên quan đến COPD. Kết quả không có dữ liệu cho COPD.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "New fever of 38.9 C.",
+            "reason": "Sự tăng cao của viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin 4.1 ng/mL.",
+            "reason": "Chẩn đoán viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L. [GOLD_2024_DIFF_CAP_08]"
+          },
+          {
+            "category": "supporting",
+            "text": "New right middle lobe consolidation compared with last month.",
+            "reason": "Thường gặp ở viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L. [GOLD_2024_DIFF_CAP_08]"
+          }
+        ],
+        "investigations": [
+          "X-quang ngực [GOLD_2024_DIFF_CAP_08]"
+        ],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "evidence": [
+                {
+                  "quote": "New right middle lobe consolidation compared with last month.",
+                  "interpretation": "Thường gặp ở viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "New fever of 38.9 C.",
+                  "interpretation": "Sự tăng cao của viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Procalcitonin 4.1 ng/mL.",
+                  "interpretation": "Chẩn đoán viêm phổi: sốt cao, bạch cầu, CRP > 40 mg/L.",
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "supports": "PNEUMONIA"
+                },
+                {
+                  "quote": "Vegetarian diet.",
+                  "interpretation": "Không liên quan tới hai bệnh.",
+                  "guideline_chunk_id": "",
+                  "supports": "NEITHER"
+                }
+              ],
+              "recommended_investigations": [
+                {
+                  "guideline_chunk_id": "GOLD_2024_DIFF_CAP_08",
+                  "test": "X-quang ngực"
+                }
+              ],
+              "differential_reasoning": "Tăng bạch cầu, sốt cao, CRP > 40 mg/L (phổi) và procalcitonin (phổi) cho thấy viêm phổi, không liên quan đến COPD. Kết quả không có dữ liệu cho COPD.",
+              "red_flags": [],
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 1
+        }
+      }
+    ]
+  }
+}

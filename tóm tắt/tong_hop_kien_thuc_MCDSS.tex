@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[english,vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2cm,right=2cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\definecolor{chinh}{HTML}{1F3A5F}
+\definecolor{nen}{HTML}{F2F6FB}
+\definecolor{vien}{HTML}{9DB4D0}
+\definecolor{canhbao}{HTML}{FDF4E7}
+\definecolor{viencb}{HTML}{DDA85A}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setlist{leftmargin=1.35em,itemsep=0.12em,topsep=0.15em,parsep=0pt}
+\captionsetup{font=small,labelfont={bf,color=chinh},skip=4pt}
+\captionsetup[longtable]{skip=4pt}
+\titleformat{\section}{\Large\bfseries\color{chinh}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{chinh}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.2em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\LTpre}{0.4em}\setlength{\LTpost}{0.5em}
+\emergencystretch=2em
+\clubpenalty=10000\widowpenalty=10000
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newsavebox{\hopbox}
+\newenvironment{hop}[1]{\par\smallskip\begin{lrbox}{\hopbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\setlength{\parskip}{0.3em}\textbf{\color{chinh}#1}\par}{\end{minipage}\end{lrbox}\fcolorbox{vien}{nen}{\usebox{\hopbox}}\par\smallskip}
+\newenvironment{luuy}[1]{\par\smallskip\begin{lrbox}{\hopbox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\setlength{\parskip}{0.3em}\textbf{#1}\par}{\end{minipage}\end{lrbox}\fcolorbox{viencb}{canhbao}{\usebox{\hopbox}}\par\smallskip}
+\setlength{\fboxsep}{6pt}
+\newcommand{\hoi}[1]{\par\smallskip\textbf{\color{chinh}#1}\\}
+\begin{document}
+\selectlanguage{vietnamese}
+
+{\LARGE\bfseries\color{chinh} Tổng hợp kiến thức dự án M-CDSS\par}
+{\large Phân biệt hen, COPD, suy tim và viêm phổi từ dữ liệu bảng và ghi chú lâm sàng\par}
+{\small Tài liệu ôn tập - Nhóm 6 - Cập nhật 23/12/2026\par}
+\vspace{0.3em}\hrule\vspace{0.5em}
+
+Tài liệu này gom lại những gì cần nắm để đọc hiểu báo cáo và trình bày slide. Khi các nguồn ghi khác nhau, mình lấy theo thứ tự ưu tiên: \textbf{(1)} báo cáo dung hợp, \textbf{(2)} báo cáo nhóm 6, \textbf{(3)} slide, \textbf{(4)} mã nguồn, \textbf{(5)} kết quả chạy test. Các chỗ lệch được gom ở Mục~\ref{sec:lech}.
+
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}
+\textbf{Chỉ có 10 phút} & Đọc Mục~\ref{sec:mottrang}. \\
+\textbf{Sắp lên thuyết trình} & Đọc Mục~\ref{sec:mottrang}, \ref{sec:slidecuoi} (hoặc \ref{sec:slidegiua}) và \ref{sec:hoidap}. \\
+\textbf{Chuẩn bị đọc báo cáo} & Đọc Mục~\ref{sec:nen} đến \ref{sec:gioihan}, rồi dùng bản đồ ở Mục~\ref{sec:bando}. \\
+\end{tabularx}
+
+\textit{Quy ước:} số thập phân viết bằng dấu chấm giống bảng trong báo cáo (0.956). Riêng số lượng như 2.000 hay 1.425 thì dấu chấm là hàng nghìn. ``Mô hình dung hợp'' là cross-attention với BERT đóng băng, cũng là mô hình được đưa vào phần mềm.
+
+% =====================================================================
+\section{Dự án trong một trang}\label{sec:mottrang}
+
+\textbf{Bài toán.} Bệnh nhân khó thở có thể do hen phế quản, COPD, suy tim hoặc viêm phổi. Bốn bệnh có triệu chứng khá giống nhau nhưng xử trí ban đầu khác hẳn. Hồ sơ bệnh án có hai loại thông tin: bảng số (sinh hiệu, xét nghiệm, tiền sử) và ghi chú của bác sĩ. Nhóm muốn biết kết hợp cả hai có tốt hơn dùng một loại không, và làm sao để kết quả đáng tin.
+
+\textbf{Nhóm đã làm gì.} Xây bộ dữ liệu bán tổng hợp 2.000 bản ghi có kiểm soát rò rỉ, so sánh công bằng 10 mô hình qua 5 seed, tìm hiểu vì sao mô hình đúng hoặc sai, và làm một phần mềm mẫu trả về xác suất kèm phần giải trình dẫn chứng.
+
+\begin{hop}{Năm thông điệp chính}
+\begin{enumerate}
+\item \textbf{Chưa có bằng chứng dung hợp vượt trội.} Trên tập test, BERT fine-tune (0.975) và ensemble (0.978) cao hơn mô hình dung hợp (0.956) có ý nghĩa thống kê.
+\item \textbf{Nhưng dung hợp ổn định nhất khi kiểm định chéo} (0.949 $\pm$ 0.016, còn BERT fine-tune 0.894 $\pm$ 0.148). Vậy thứ hạng mô hình chưa bền trên bộ dữ liệu ít bệnh nhân gốc này.
+\item \textbf{Điểm cao của mô hình văn bản chủ yếu đến từ con số chép lại.} Che hết số trong ghi chú, BERT fine-tune rơi từ 0.974 xuống 0.679.
+\item \textbf{Dữ liệu quyết định kết quả.} Tập test chỉ có 1 bệnh nhân gốc cho suy tim và 1 cho viêm phổi, nên suy tim đúng 100\% còn viêm phổi chỉ đúng 22\%.
+\item \textbf{Đây là nguyên mẫu nghiên cứu.} Kết luận chỉ áp dụng cho bộ dữ liệu này, chưa dùng được cho bệnh nhân thật.
+\end{enumerate}
+\end{hop}
+
+\begin{table}[H]\centering\small
+\caption{Những con số nên thuộc}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YL{3.0cm}Y@{}}\toprule
+\textbf{Nội dung} & \textbf{Số} & \textbf{Nội dung} & \textbf{Số} \\ \midrule
+Dữ liệu & 2.000 bản ghi từ 478 bệnh nhân gốc, 500 mỗi bệnh & Hiệu chuẩn & $T=1.21$, ECE 0.079 còn 0.077, mục tiêu dưới 0.05 chưa đạt \\
+Train / val / test & 1.425 / 273 / 302 & Kết quả test & Đúng 240/302 (79.5\%), sai 62 \\
+Đầu vào & 13 biến bảng và 1 ghi chú & Truy xuất phác đồ & BM25 MRR 0.935, lai RRF 0.791 \\
+Mô hình & 10 mô hình, 5 seed & Neo bằng chứng & 199/200 tự động, 17/20 chấm tay \\
+AUROC dung hợp & 0.956 $\pm$ 0.008 & Độ trễ trên CPU & Dự đoán 782 ms, giải trình 19 ms \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Kiến thức nền cần có}\label{sec:nen}
+
+\subsection{Bốn bệnh trong bài toán}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.4cm}YYL{3.6cm}@{}}\toprule
+\textbf{Bệnh (nhãn)} & \textbf{Hiểu đơn giản} & \textbf{Xử trí ban đầu} & \textbf{Xét nghiệm quyết định (không cho mô hình thấy)} \\ \midrule
+Hen phế quản (0) & Đường thở viêm mạn tính, co thắt từng cơn, hay gặp ở người trẻ & Giãn phế quản, corticoid & Hô hấp ký \\
+COPD (1) & Tắc nghẽn đường thở kéo dài, thường ở người lớn tuổi có hút thuốc & Giãn phế quản, corticoid khi có đợt cấp & Hô hấp ký FEV1/FVC \\
+Suy tim (2) & Tim bơm máu kém, ứ dịch ở phổi gây khó thở & Lợi tiểu, giãn mạch & Siêu âm tim (EF), BNP \\
+Viêm phổi (3) & Nhiễm trùng phổi mắc ngoài bệnh viện, thường có sốt & Kháng sinh sớm & Cấy đờm \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Vì sao giấu xét nghiệm quyết định? Vì mô hình cần giúp ở \emph{thời điểm tiếp nhận}, lúc các xét nghiệm đó chưa có. Cho mô hình thấy chúng thì gần như đưa sẵn đáp án.
+
+\subsection{Khái niệm học máy hay gặp trong báo cáo}
+\begin{longtable}{@{}L{3.3cm}L{13.1cm}@{}}\toprule
+\textbf{Khái niệm} & \textbf{Hiểu đơn giản} \\ \midrule\endhead
+Train / val / test & Train để học. Val để chọn thời điểm dừng, chọn seed và học hệ số hiệu chuẩn. Test chỉ dùng một lần cuối để báo cáo, giống đề thi chưa ai được xem. \\
+Seed & Số khởi tạo ngẫu nhiên. Chạy 5 seed để biết kết quả tốt do mô hình hay do may mắn. ``Seed đại diện'' là seed có NLL thấp nhất trên val. \\
+Token, embedding & Mỗi mẩu thông tin (một từ, một chỉ số) được đổi thành một vector số để mô hình xử lý. \\
+Attention & Cơ chế cho mô hình tự chọn nên chú ý vào phần nào. Query là câu hỏi, Key là nhãn để so khớp, Value là nội dung lấy ra. \\
+Transformer, [CLS] & Mạng gồm nhiều lớp attention. [CLS] là token đặc biệt gom thông tin của cả chuỗi thành một vector tóm tắt. \\
+Đóng băng, fine-tune & Đóng băng là giữ nguyên trọng số đã học sẵn. Fine-tune là cho học tiếp trên dữ liệu của mình. \\
+Logit, softmax & Logit là điểm thô của 4 lớp trước khi thành xác suất. Softmax đổi chúng thành 4 xác suất có tổng bằng 1. \\
+Dung hợp (fusion) & Ghép hai loại dữ liệu. Concat là nối hai vector, cross-attention là để bảng ``hỏi'' văn bản, ensemble là lấy trung bình xác suất của hai mô hình riêng. \\
+LR, CatBoost, TF-IDF & Ba công cụ cổ điển. LR cộng các biến theo trọng số. CatBoost ghép nhiều cây quyết định, cây sau sửa lỗi cây trước. TF-IDF đếm từ và ưu tiên từ hiếm, không hiểu ngữ cảnh. \\
+Rò rỉ dữ liệu & Mô hình thấy trước thông tin không được phép thấy, ví dụ tên bệnh nằm trong ghi chú, hoặc cùng một bệnh nhân có ở cả train và test. Điểm sẽ cao giả. \\
+Học lối tắt & Mô hình đúng nhờ dấu hiệu tình cờ của bộ dữ liệu chứ không nhờ hiểu bệnh, ví dụ ``khoảng 100 tuổi thì là viêm phổi''. \\
+Hiệu chuẩn & Làm cho xác suất trung thực. Trong các ca mô hình nói ``80\%'' thì nên đúng khoảng 80\%. \\
+Các cách hiệu chuẩn & Temperature scaling chỉ học 1 số $T$. Vector scaling học riêng cho từng lớp. Isotonic học một đường bậc thang. Càng nhiều tham số càng cần nhiều dữ liệu val. \\
+BM25, vector, RRF & BM25 tìm theo từ khóa trùng nhau. Tìm theo vector so độ giống về nghĩa. RRF gộp hai bảng xếp hạng, mỗi đoạn được cộng $\frac{1}{60+\text{hạng}}$ từ mỗi bên. \\
+Kiểm định chéo theo nhóm & Chia dữ liệu thành 5 phần, lần lượt mỗi phần làm test, và không tách một bệnh nhân gốc ra hai phần. Kết quả ít phụ thuộc vào một cách chia hơn. \\
+Post-hoc & Phân tích thêm sau khi đã thấy dữ liệu, nên phải ghi rõ và kết luận nhẹ hơn. \\
+\bottomrule\end{longtable}
+
+\subsection{Cách đọc các chỉ số}
+\begin{longtable}{@{}L{3.1cm}L{9.2cm}L{3.7cm}@{}}\toprule
+\textbf{Chỉ số} & \textbf{Ý nghĩa} & \textbf{Đọc thế nào} \\ \midrule\endhead
+Macro AUROC (chỉ số chính) & Lấy ngẫu nhiên một ca có bệnh và một ca không, AUROC là xác suất mô hình chấm điểm ca có bệnh cao hơn. Tính cho từng bệnh so với ba bệnh còn lại rồi lấy trung bình. & 0.5 là đoán bừa, 1 là hoàn hảo \\
+AUPRC & Giống AUROC nhưng chú trọng lớp đang xét, nhạy hơn khi lớp đó ít ca. & Càng cao càng tốt \\
+Precision, recall, F1 & Precision: đoán có bệnh thì đúng bao nhiêu. Recall: ca bệnh thật bắt được bao nhiêu. F1 cân bằng hai số này, macro-F1 lấy trung bình 4 bệnh. & Càng cao càng tốt \\
+ECE & Độ lệch trung bình giữa xác suất mô hình nói và tỷ lệ đúng thật. & 0 là tốt nhất, nhóm đặt mục tiêu dưới 0.05 \\
+Brier, NLL & Đo sai số của xác suất. NLL phạt nặng khi sai mà rất tự tin. & Càng thấp càng tốt \\
+CI 95\% bootstrap & Lấy mẫu lại tập test 2.000 lần để xem kết quả dao động trong khoảng nào. & Khoảng hẹp là chắc hơn \\
+$p_{\text{Holm}}$ & Giá trị $p$ đã chỉnh vì so sánh nhiều lần (9 cặp). & Dưới 0.05 là khác biệt có ý nghĩa \\
+Lợi ích ròng (NB, DCA) & $\text{NB}=\frac{TP}{N}-\frac{FP}{N}\cdot\frac{p_t}{1-p_t}$. Cộng điểm khi bắt đúng ca bệnh, trừ điểm khi can thiệp thừa. $p_t$ là ngưỡng xác suất mà bác sĩ quyết định can thiệp. & So với ``can thiệp tất cả'' \\
+Cohen's $\kappa$ & Mức đồng thuận của hai người gán nhãn sau khi trừ phần trùng do may rủi. & 1 là đồng thuận hoàn toàn \\
+Recall@$k$, MRR & Recall@$k$: tỷ lệ câu truy vấn có đoạn đúng trong $k$ kết quả đầu. MRR: đoạn đúng đứng hạng 1 được 1 điểm, hạng 2 được 1/2, hạng 3 được 1/3, rồi lấy trung bình. & Càng cao càng tốt \\
+\bottomrule\end{longtable}
+
+\begin{hop}{Ví dụ nhỏ về logit và nhiệt độ $T$}
+Giả sử logit của 4 lớp là $(2,\,1,\,0,\,0)$. Softmax cho $(0.61,\,0.22,\,0.08,\,0.08)$. Chia logit cho $T=1.21$ rồi softmax lại, ta được $(0.55,\,0.24,\,0.11,\,0.11)$. Thứ tự các bệnh giữ nguyên nên nhãn dự đoán không đổi, chỉ có độ tự tin giảm bớt. Đó là toàn bộ ý tưởng của temperature scaling.
+\end{hop}
+
+\begin{hop}{Ví dụ nhỏ về lợi ích ròng}
+Trong test có 106/302 ca suy tim, tức 35.1\%. Nếu can thiệp cho tất cả ở ngưỡng $p_t=0.10$ thì $\text{NB}=0.351-0.649\times\frac{0.1}{0.9}=0.279$. Mô hình dung hợp đạt 0.345. Phần chênh 0.066 đổi ra số lượt can thiệp tránh được trên 100 người là $0.066\times\frac{0.9}{0.1}\times100\approx59.6$.
+\end{hop}
+
+\subsection{Cách đọc bốn hình trong báo cáo}
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{fig_rq1_forest.pdf}
+
+\RaggedRight\small\textbf{(a) So sánh cặp (RQ1).} Mỗi vạch là chênh lệch AUROC giữa dung hợp và một mô hình. Vạch nằm hẳn bên phải số 0 là dung hợp hơn, hẳn bên trái là thua, chạm số 0 là chưa thấy khác biệt.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{fig_dca.pdf}
+
+\RaggedRight\small\textbf{(b) Đường cong quyết định (RQ4).} Đường càng cao càng có lợi. Các mô hình đều nằm trên đường đứt nét ``can thiệp tất cả'', nhưng dải mờ chồng lên nhau nên không nói được mô hình nào hơn.
+\end{minipage}
+
+\vspace{0.8em}
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{fig_rq2_text_decomposition.pdf}
+
+\RaggedRight\small\textbf{(c) Phân rã văn bản (RQ2).} Nhìn cụm cột thứ hai: khi che số, ba mô hình văn bản tụt mạnh, riêng dung hợp vẫn cao. Đường đứt nét là LR chỉ dùng bảng.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[height=4.0cm,trim=0 0 348bp 0,clip]{fig_calibration.pdf}
+
+\RaggedRight\small\textbf{(d) Hiệu chuẩn (RQ4).} Đường chéo là hoàn hảo. Điểm nằm dưới đường chéo nghĩa là mô hình tự tin hơn thực tế. Trái là trước, phải là sau khi chia cho $T$. Sau khi chỉnh vẫn còn điểm nằm dưới, nên chưa đạt mục tiêu.
+\end{minipage}
+\caption{Bốn hình quan trọng nhất, lấy từ báo cáo dung hợp}
+\end{figure}
+% =====================================================================
+\section{Dữ liệu}\label{sec:dulieu}
+
+\subsection{Nguồn và cách ghép}
+Mỗi bản ghi gồm 13 biến bảng, 1 ghi chú tiếng Anh và 1 nhãn bệnh.
+\begin{itemize}
+\item \textbf{Bảng số} lấy từ Synthea, một bộ sinh bệnh nhân ảo có 1.171 người. Có 9 biến số (tuổi, huyết áp tâm thu, huyết áp tâm trương, nhịp tim, nhịp thở, SpO$_2$, thân nhiệt, bạch cầu, CRP) và 4 biến phân loại (giới, hút thuốc, tăng huyết áp, đái tháo đường).
+\item \textbf{Ghi chú} gồm 305 bản (15.2\%) dựa trên MTSamples, một kho bệnh án mẫu công khai, và 1.695 bản sinh theo mẫu câu.
+\item \textbf{Nhãn bệnh} lấy từ mã bệnh của lần khám trong Synthea, không phải do bác sĩ xác nhận.
+\end{itemize}
+
+\begin{luuy}{Ba điểm phải hiểu rõ vì hay bị hỏi}
+\begin{enumerate}
+\item \textbf{Sinh hiệu được chép vào ghi chú.} Khối sinh hiệu trong ghi chú lấy từ chính bảng số, nên hai nguồn bị trùng thông tin.
+\item \textbf{Phần kể bệnh của 305 ghi chú MTSamples là của người khác}, chỉ được ghép với bệnh nhân Synthea vì cùng loại bệnh. Ví dụ PT-0254 có bảng ghi nữ 65 tuổi nhưng ghi chú tả nam 64 tuổi.
+\item \textbf{1.695 ghi chú mẫu dùng cùng một bộ câu cho cả bốn bệnh}: ``cough, shortness of breath, and fatigue'' và ``Inhalers and cardiovascular medications as prescribed''. Khác biệt chính chỉ là tuổi, giới, huyết áp, nhịp tim và SpO$_2$. Vì vậy che hết số thì mô hình văn bản còn rất ít thông tin để dựa vào. (Điểm này lấy từ mã nguồn và các đoạn đã chấm tay, báo cáo chỉ nói là ``sinh theo mẫu''.)
+\end{enumerate}
+\end{luuy}
+
+\subsection{Chia tập và số bệnh nhân gốc}
+\begin{table}[H]\centering\small
+\caption{Số bản ghi, trong ngoặc là số bệnh nhân Synthea gốc}
+\begin{tabular}{@{}lccccc@{}}\toprule
+\textbf{Tập} & \textbf{Hen} & \textbf{COPD} & \textbf{Suy tim} & \textbf{Viêm phổi} & \textbf{Tổng} \\ \midrule
+Train & 358 (41) & 358 (287) & 340 (44) & 369 (6) & 1.425 (345) \\
+Val & 71 (8) & 71 (59) & 54 (12) & 77 (1) & 273 (71) \\
+Test & 71 (8) & 71 (56) & 106 (\textbf{1}) & 54 (\textbf{1}) & 302 (62) \\ \midrule
+Tổng & 500 (57) & 500 (402) & 500 (57) & 500 (8) & 2.000 (478) \\
+\bottomrule\end{tabular}
+\end{table}
+
+Dữ liệu được chia sao cho mọi bản ghi của cùng một bệnh nhân gốc, hoặc dùng cùng một ghi chú nguồn, nằm trọn trong một tập. Cách này chống rò rỉ tốt, nhưng Synthea chỉ có 8 bệnh nhân viêm phổi nên tập test chỉ nhận được một người. Khi đó 54 bản ghi viêm phổi thực chất là một người với 54 bản ghi, không phải 54 người khác nhau. Suy tim cũng vậy với 106 bản ghi.
+
+\subsection{Đặc điểm bất thường}
+\begin{table}[H]\centering\small
+\caption{Trung vị [khoảng tứ phân vị] hoặc tỷ lệ theo từng bệnh}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& \textbf{Hen} & \textbf{COPD} & \textbf{Suy tim} & \textbf{Viêm phổi} \\ \midrule
+Tuổi & 25 [18-41] & \textbf{35} [19-53] & 71 [61-96] & \textbf{100} [97-100] \\
+SpO$_2$ (\%) & 94.2 & 93.8 & \textbf{77.1} & 94.1 \\
+Tăng huyết áp & 16.8\% & 29.2\% & 60.6\% & 22.2\% \\
+Đái tháo đường & 11.6\% & 32.8\% & 75.2\% & 45.0\% \\
+CRP (mg/L) & 13.9 [3.7-20.5] & 13.9 [5.9-19.1] & 13.9 [5.4-19.1] & 13.9 [5.9-20.2] \\
+Thân nhiệt ($^\circ$C) & 37.4 & 37.5 & 37.3 & 37.6 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Đọc bảng này sẽ hiểu được phần lớn kết quả phía sau. COPD ngoài đời thường gặp ở người lớn tuổi nhưng ở đây trung vị chỉ 35. Viêm phổi dồn quanh 100 tuổi do tuổi bị chặn trên ở 100. Suy tim có SpO$_2$ thấp hẳn nên rất dễ nhận ra. Ngược lại CRP và thân nhiệt, vốn quan trọng khi nghĩ tới viêm phổi, lại gần như giống nhau ở cả bốn bệnh.
+
+\subsection{Chống rò rỉ và xử lý dữ liệu}
+\begin{enumerate}
+\item \textbf{Khóa thời gian}: chỉ giữ thông tin có trước lúc chẩn đoán, bỏ các xét nghiệm quyết định (hô hấp ký, EF, cấy đờm).
+\item \textbf{Che tên bệnh} trong ghi chú bằng \texttt{[REDACTED\_DIAGNOSIS]}.
+\item \textbf{Chia theo nhóm} bệnh nhân gốc và ghi chú nguồn như trên.
+\item \textbf{Kiểm toán tự động}: 0 giao nhau giữa các tập, 0\% ghi chú còn tên bệnh, kèm mã băm để phát hiện dữ liệu bị đổi.
+\item \textbf{Điền giá trị thiếu} bằng MICE: đoán giá trị thiếu dựa trên các biến còn lại, chỉ học trên train. Bạch cầu thiếu 20.5\%, CRP thiếu 22.4\%, có thêm cờ báo ``biến này bị thiếu''.
+\end{enumerate}
+
+\textbf{Câu chuyện nên kể:} ngày 18/11/2026 có một bản dữ liệu trung gian vô tình để lọt lại tên bệnh. Mô hình đạt AUROC khoảng 0.97, trông rất hợp lý. Nhờ kiểm toán nội dung ghi chú, nhóm phát hiện và thu hồi bản đó. Bài học là điểm cao chưa chắc đã đúng.
+
+\textbf{Khử định danh.} Nhóm cài sẵn thông tin cá nhân giả vào ghi chú rồi kiểm tra bộ lọc có che hết không. Tỷ lệ còn sót giảm từ khoảng 84\% về 0\% với mã BHYT, từ 72\% về 0\% với tên bác sĩ có học hàm. Sinh hiệu không bị che nhầm. Kết quả này mới đúng với thông tin giả do nhóm cài, chưa kiểm chứng trên bệnh án tiếng Việt thật.
+
+% =====================================================================
+\section{Mô hình và cách huấn luyện}\label{sec:mohinh}
+
+\begin{figure}[H]\centering
+\resizebox{0.97\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,
+ b/.style={draw=chinh,rounded corners=2pt,align=center,minimum height=11mm,text width=25mm,fill=nen},
+ a/.style={-{Stealth[length=2.2mm]},thick,draw=chinh}]
+\node[b,text width=29mm] (tab) at (0,0) {13 biến bảng};
+\node[b,text width=29mm] (txt) at (0,-1.8) {Ghi chú\\(tối đa 512 token)};
+\node[b,text width=30mm] (ftt) at (4.1,0) {FT-Transformer\\4 khối, $d=128$};
+\node[b,text width=30mm] (bert) at (4.1,-1.8) {Bio\_ClinicalBERT\\đóng băng};
+\node[b,fill=canhbao,draw=viencb,text width=29mm] (xa) at (9.0,-0.9) {Cross-attention\\+ cổng $\mathbf{g}$};
+\node[b,text width=22mm] (ts) at (12.6,-0.9) {4 logit, chia\\cho $T=1.21$};
+\node[b,text width=22mm] (out) at (15.8,-0.9) {4 xác suất\\+ giải trình};
+\draw[a] (tab)--(ftt); \draw[a] (txt)--(bert);
+\draw[a] (ftt.east)--node[above,sloped,font=\scriptsize]{Query} (xa.north west);
+\draw[a] (bert.east)--node[below,sloped,font=\scriptsize]{Key, Value} (xa.south west);
+\draw[a] (xa)--(ts); \draw[a] (ts)--(out);
+\end{tikzpicture}}
+\caption{Đường đi của dữ liệu trong mô hình dung hợp}
+\end{figure}
+
+\subsection{Mô hình dung hợp hoạt động ra sao}
+\begin{enumerate}
+\item \textbf{Nhánh bảng.} FT-Transformer biến mỗi biến thành một token 128 chiều, thêm token [CLS] thành 14 token, rồi qua 4 khối Transformer. Token [CLS] trở thành vector tóm tắt $\mathbf{t}$ của bệnh nhân.
+\item \textbf{Nhánh văn bản.} Bio\_ClinicalBERT là BERT đã đọc sẵn rất nhiều ghi chú lâm sàng tiếng Anh. 11 khối đầu luôn đóng băng, khối cuối có thể đóng băng hoặc fine-tune. Đầu ra là một vector cho mỗi token.
+\item \textbf{Cross-attention.} Vector bảng đóng vai câu hỏi: ``với các chỉ số thế này, nên chú ý đoạn nào trong ghi chú?''. Kết quả là vector $\mathbf{c}$ tóm tắt phần văn bản liên quan.
+\item \textbf{Cổng.} $\mathbf{g}=\sigma(\mathbf{W}_g[\mathbf{t};\mathbf{c}])$ và $\mathbf{h}=\mathbf{g}\odot\mathbf{t}+(1-\mathbf{g})\odot\mathbf{c}$. Cổng $\mathbf{g}$ nằm giữa 0 và 1, càng gần 1 thì càng tin bảng, càng gần 0 thì càng tin văn bản.
+\item \textbf{Đầu ra.} $\mathbf{h}$ đổi thành 4 logit, chia cho $T$, qua softmax ra 4 xác suất.
+\end{enumerate}
+
+\subsection{Mười mô hình được so sánh}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}YL{5.6cm}@{}}\toprule
+\textbf{Nhóm} & \textbf{Mô hình} & \textbf{Vai trò} \\ \midrule
+Chỉ bảng & Logistic Regression, CatBoost, FT-Transformer & Đi từ đơn giản đến học sâu \\
+Chỉ văn bản & TF-IDF + LR, BERT đóng băng, BERT fine-tune & TF-IDF chỉ đếm từ, BERT hiểu ngữ cảnh \\
+Dung hợp & Concat, cross-attention đóng băng, cross-attention fine-tune, ensemble CatBoost + BERT fine-tune & Kiểm tra cách ghép phức tạp có đáng không \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\textbf{Huấn luyện.} Dùng AdamW, batch 32, tối đa 12 epoch, dừng sớm nếu NLL trên val không giảm sau 4 epoch. Mô hình có yếu tố ngẫu nhiên chạy 5 seed (7, 13, 42, 101, 2024). Mọi mô hình đều được hiệu chuẩn nhiệt độ trên val.
+
+\textbf{Vì sao đưa cross-attention đóng băng vào phần mềm dù điểm không cao nhất?} Mô hình này được chọn \emph{trước} khi xem kết quả test, vì phù hợp với phần mềm suy luận. Nhóm giữ nguyên lựa chọn đó để không chọn mô hình theo kết quả test.
+
+\textbf{Vì sao gọi là so sánh công bằng?} Cùng cách chia dữ liệu, cùng chế độ BERT giữa mô hình văn bản và dung hợp, nhiều seed, có khoảng tin cậy, có chỉnh $p$ và kế hoạch phân tích được khóa bằng mã băm trước lần chạy đầu tiên.
+% =====================================================================
+\section{Kết quả theo 5 câu hỏi nghiên cứu}\label{sec:ketqua}
+
+\subsection{RQ1 - Dung hợp có tốt hơn không?}
+\begin{table}[H]\centering\small
+\caption{Kết quả trên tập test ($N=302$). Cột $\Delta$ là AUROC của mô hình dung hợp trừ mô hình ở hàng đó, tính trên seed đại diện. Cột cuối là kiểm định chéo 5 phần theo nhóm (post-hoc)}
+\begin{tabular}{@{}lccccc@{}}\toprule
+\textbf{Mô hình} & \textbf{AUROC} & \textbf{Macro-F1} & \textbf{ECE} & $\boldsymbol{\Delta}$ ($p_{\text{Holm}}$) & \textbf{Kiểm định chéo} \\ \midrule
+Logistic Regression & 0.945 & 0.669 & 0.078 & +0.013 (0.456) & 0.909 $\pm$ 0.021 \\
+CatBoost & 0.925 $\pm$ 0.003 & 0.647 & 0.061 & +0.033 (0.010)* & 0.892 $\pm$ 0.036 \\
+FT-Transformer & 0.929 $\pm$ 0.019 & 0.732 & 0.092 & +0.010 (0.516) & - \\ \midrule
+TF-IDF + LR & 0.917 & 0.674 & 0.094 & +0.041 (0.009)* & 0.904 $\pm$ 0.084 \\
+BERT đóng băng & 0.899 $\pm$ 0.027 & 0.592 & 0.116 & +0.054 (0.009)* & 0.833 $\pm$ 0.064 \\
+BERT fine-tune & \textbf{0.975} $\pm$ 0.004 & \textbf{0.843} & 0.072 & -0.020 (0.012)* & 0.894 $\pm$ 0.148 \\ \midrule
+Concat & 0.929 $\pm$ 0.021 & 0.742 & 0.116 & +0.066 (0.009)* & - \\
+\rowcolor{nen}\textbf{Cross-attention đóng băng} & 0.956 $\pm$ 0.008 & 0.691 & 0.081 & tham chiếu & \textbf{0.949 $\pm$ 0.016} \\
+Cross-attention fine-tune & 0.961 $\pm$ 0.015 & 0.726 & 0.106 & +0.000 (0.930) & - \\
+Ensemble & \textbf{0.978} $\pm$ 0.003 & 0.801 & 0.116 & -0.024 (0.009)* & 0.931 $\pm$ 0.066 \\
+\bottomrule\multicolumn{6}{@{}l@{}}{\footnotesize * khác biệt có ý nghĩa thống kê ($p<0.05$). Dấu - ở cột cuối nghĩa là mô hình chưa được đưa vào kiểm định chéo.}
+\end{tabular}
+\end{table}
+
+\textbf{Đọc bảng này thế nào:}
+\begin{itemize}
+\item Mô hình dung hợp \textbf{thua} BERT fine-tune và ensemble. \textbf{Hơn} CatBoost, TF-IDF, BERT đóng băng và concat. \textbf{Chưa thấy khác biệt có ý nghĩa} với Logistic Regression và FT-Transformer. Tức là một mô hình rất đơn giản chỉ dùng bảng đã khá ngang ngửa.
+\item Kiểm định chéo đảo thứ hạng: dung hợp cao và đều nhất, còn BERT fine-tune có phần chỉ đạt 0.633.
+\item Chia theo thời gian lại cho kết quả ngược: CatBoost 0.936, dung hợp chỉ 0.879.
+\item Kết luận đúng mực: \textbf{chưa có bằng chứng dung hợp vượt trội, thứ hạng phụ thuộc cách chia dữ liệu}.
+\end{itemize}
+
+Khoảng tin cậy của mô hình dung hợp là 0.943-0.972. Khoảng này hẹp hơn thực tế vì nhiều bản ghi thuộc cùng một người nên không độc lập với nhau.
+
+\subsection{RQ2 - Mô hình văn bản thật ra học cái gì?}
+Nhóm sửa ghi chú theo bốn cách, huấn luyện lại rồi xem điểm giảm bao nhiêu.
+
+\begin{table}[H]\centering\small
+\caption{Macro AUROC theo từng cách sửa ghi chú (3 seed)}
+\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Ghi chú} & \textbf{TF-IDF + LR} & \textbf{BERT đóng băng} & \textbf{BERT fine-tune} & \textbf{Dung hợp} \\ \midrule
+Bản gốc & 0.917 & 0.895 & 0.974 & 0.954 \\
+Che mọi con số & \textbf{0.541} & \textbf{0.655} & \textbf{0.679} & 0.920 \\
+Bỏ sinh hiệu, giữ tuổi & 0.885 & 0.923 & 0.905 & 0.965 \\
+Chỉ phần kể bệnh (vẫn còn tuổi) & 0.826 & 0.777 & 0.776 & 0.917 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Che hết số thì TF-IDF rơi gần mức đoán bừa (0.5), hai mô hình BERT chỉ còn 0.66-0.68. Bỏ sinh hiệu nhưng giữ tuổi thì BERT vẫn được 0.905, có thể vì riêng tuổi đã tách các bệnh khá rõ. Vậy ``hiểu ngôn ngữ'' không phải lý do chính khiến BERT đạt điểm cao. Mô hình dung hợp vẫn giữ 0.920 vì còn nhánh bảng để dựa vào, nhưng mức này không cao hơn các mô hình chỉ dùng bảng (LR 0.945).
+
+\subsection{RQ3 - Khi nào dung hợp có ích?}
+Đây là \textbf{mô phỏng}. Nhóm che số trong ghi chú rồi chủ động chèn câu triệu chứng đặc trưng của bệnh vào một tỷ lệ $\rho$ bệnh nhân (10\% câu cố tình sai), đồng thời làm nhiễu bảng số ở mức $\sigma$. Giá trị $\Delta$ là dung hợp trừ mô hình đơn tốt hơn.
+
+\begin{table}[H]\centering\small
+\caption{$\Delta$ AUROC trong mô phỏng (2 seed, chưa có khoảng tin cậy)}
+\begin{tabular}{@{}lccccc@{}}\toprule
+& $\rho=0$ & $\rho=0.25$ & $\rho=0.5$ & $\rho=0.75$ & $\rho=1$ \\ \midrule
+Bảng sạch ($\sigma=0$) & -0.005 & -0.005 & -0.005 & +0.019 & +0.037 \\
+Nhiễu vừa ($\sigma=0.5$) & -0.014 & -0.014 & +0.003 & +0.029 & +0.054 \\
+Nhiễu mạnh ($\sigma=1$) & +0.049 & \textbf{+0.060} & \textbf{+0.060} & +0.059 & +0.039 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Dung hợp có lợi khi văn bản mang thông tin riêng ($\rho$ lớn) hoặc khi bảng bị nhiễu mạnh. Khi bảng nhiễu mạnh mà $\rho\le0.5$ thì concat cũng lợi tương tự. Cross-attention chỉ hơn concat rõ rệt khi $\rho\ge0.75$. Kết quả này gợi ý cơ chế, không phải hiệu quả lâm sàng.
+
+\subsection{RQ4 - Xác suất có đáng tin, có ích và có bền không?}
+\textbf{Hiệu chuẩn.} Temperature scaling giảm ECE từ 0.079 xuống 0.077, NLL từ 0.700 xuống 0.653 và Brier từ 0.326 xuống 0.321. ECE gần như không đổi và chưa đạt mục tiêu 0.05. Nếu tính ECE theo cách chia khác thì còn tăng nhẹ (0.111 lên 0.121). Vector scaling (0.098) và isotonic (0.094) còn kém hơn, có thể vì val chỉ có 273 bản ghi nên phương pháp nhiều tham số dễ học quá khớp.
+
+\textbf{Lợi ích ròng (DCA) cho suy tim.} Hành động giả định là cho làm NT-proBNP và siêu âm tim. Ở ngưỡng $p_t=0.10$, mô hình dung hợp có NB 0.345, còn can thiệp tất cả là 0.279, tương đương giảm 59.6 lượt can thiệp thừa trên 100 bệnh nhân. Các mô hình khác cũng ở mức 0.329-0.339 nên chênh nhau không nhiều. Toàn bộ ca suy tim trong test là một người, vì vậy phần này \textbf{chỉ minh họa phương pháp}.
+
+\begin{table}[H]\centering\small
+\caption{Macro AUROC khi thiếu dữ liệu lúc dự đoán}
+\begin{tabular}{@{}lccccc@{}}\toprule
+\textbf{Tình huống} & \textbf{Dung hợp} & \textbf{CatBoost} & \textbf{LR bảng} & \textbf{BERT fine-tune} & \textbf{Ensemble} \\ \midrule
+Đầy đủ & 0.956 & 0.925 & 0.945 & 0.975 & 0.978 \\
+Thiếu 30\% biến số & 0.908 & 0.856 & 0.869 & 0.975 & 0.976 \\
+Thiếu 50\% biến số & 0.888 & 0.823 & 0.822 & 0.975 & 0.977 \\
+Mất toàn bộ bảng & \textbf{0.678} & 0.500 & 0.500 & 0.975 & 0.975 \\
+Mất ghi chú & 0.902 & 0.925 & 0.945 & \textbf{0.501} & 0.925 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Khi thiếu một phần biến số, dung hợp giảm chậm hơn CatBoost và LR. Mất toàn bộ bảng thì rơi mạnh, vì bảng là bên ``đặt câu hỏi'' và mô hình chưa từng được tập với tình huống này. Hướng khắc phục là modality dropout, tức ngẫu nhiên giấu một loại dữ liệu khi huấn luyện. Ensemble bền nhất trong bảng này.
+
+\subsection{Phân tích lỗi}
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\small\centering
+\begin{tabular}{@{}lccccc@{}}\toprule
+\textbf{Thật \textbackslash{} Đoán} & \textbf{Hen} & \textbf{COPD} & \textbf{ST} & \textbf{VP} & \textbf{Recall} \\ \midrule
+Hen (71) & \textbf{61} & 9 & 0 & 1 & 86\% \\
+COPD (71) & 9 & \textbf{61} & 1 & 0 & 86\% \\
+Suy tim (106) & 0 & 0 & \textbf{106} & 0 & 100\% \\
+Viêm phổi (54) & \textbf{35} & 1 & 6 & \textbf{12} & 22\% \\ \midrule
+Precision & 58\% & 86\% & 94\% & 92\% & \\
+\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{0pt}
+\textbf{240 đúng, 62 sai.} Ma trận nhầm lẫn của mô hình triển khai (ST là suy tim, VP là viêm phổi). Đọc theo hàng để biết ca thật bị đoán thành bệnh gì.
+\end{minipage}
+
+\begin{itemize}
+\item \textbf{Viêm phổi chiếm 42/62 lỗi}, tất cả từ một bệnh nhân khoảng 82 tuổi. Phù hợp với giả thuyết lối tắt tuổi: train có viêm phổi quanh 100 tuổi nên người 82 tuổi ``không giống viêm phổi''. Giả thuyết này chưa giải thích được vì sao phần lớn bị đoán thành hen, cần phân tích thêm như SHAP.
+\item \textbf{Suy tim đúng hết} vì SpO$_2$ thấp bất thường và cũng chỉ là một bệnh nhân. Con số 100\% không nói lên năng lực thật.
+\item \textbf{Hen và COPD nhầm qua lại 18 ca.} Đây là nhóm lỗi duy nhất trải trên nhiều bệnh nhân, có thể vì thiếu hô hấp ký.
+\item \textbf{Phân nhóm:} từ 65 tuổi trở lên ($N=65$) AUROC chỉ 0.814, nhưng 53/65 bản ghi là của chính bệnh nhân viêm phổi đó. Nữ có F1 0.855 cao hơn nam 0.621 vì nhóm nữ không có ca suy tim hay viêm phổi nào. Không kết luận được về công bằng.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Ba ca bệnh dùng trong slide}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}YY@{}}\toprule
+\textbf{Ca} & \textbf{Giai đoạn 1 (seed 42)} & \textbf{Mô hình dung hợp} \\ \midrule
+PT-0044, nữ 18 tuổi, \textbf{hen} & CatBoost sai: COPD 78.8\%. FT-T sai: COPD 74.1\%. BERT đúng: hen 85.8\% & Đúng sát nút: hen 58.0\%, COPD 40.7\% \\
+PT-0254, nữ 65 tuổi, \textbf{COPD} & CatBoost đúng 75.2\%. FT-T đúng 71.3\%. BERT sai: suy tim 59.0\% & Đúng: COPD 92.7\% \\
+PT-1062, 83 tuổi, \textbf{viêm phổi} & - & \textbf{Sai mà rất tự tin}: hen 93.0\%, không có cảnh báo \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{RQ5 - Phần giải trình có dẫn chứng đúng không?}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\small\centering
+\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Cách truy xuất} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{MRR} \\ \midrule
+Vector (mpnet) & 0.550 & 0.633 & 0.683 & 0.610 \\
+\textbf{BM25} & \textbf{0.900} & \textbf{0.983} & \textbf{0.983} & \textbf{0.935} \\
+Lai RRF (mặc định) & 0.700 & 0.883 & 0.967 & 0.791 \\
+\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\textbf{Truy xuất phác đồ} thử trên 60 câu truy vấn tiếng Việt, 64 đoạn phác đồ, hai người gán nhãn ($\kappa=0.945$). BM25 tìm theo từ khóa lại tốt nhất, có thể vì bộ mã hóa vector thiên về tiếng Anh.
+\end{minipage}
+
+Kết quả truy xuất mang tính \textbf{thăm dò}, vì bộ đáp án được chỉnh tay ở 7 câu mà chưa ghi lại quy trình, và câu truy vấn dạng từ khóa vốn có lợi cho BM25.
+
+\textbf{Neo bằng chứng}: 199/200 câu trích khớp đúng vị trí trong ghi chú, 50/50 câu bịa bị từ chối. Kết quả này gần như chắc chắn đạt được vì thuật toán chỉ tìm chuỗi giống hệt. Nó cho thấy phần mềm chạy đúng, không cho thấy lập luận y khoa đúng. Khi một thành viên chấm tay 20 đoạn (5 ca, không chọn ngẫu nhiên) thì 17 đoạn đạt. Ba đoạn hỏng đều ở một ghi chú MTSamples: hai đoạn bị cắt câu sai ở chữ ``Mrs.'' và một đoạn nói về bệnh tiêu hóa.
+% =====================================================================
+\section{Phần mềm và luồng giải trình}\label{sec:hethong}
+Hệ thống có ba phần đóng gói bằng Docker: giao diện web (Next.js), máy chủ API (FastAPI) và kho vector phác đồ (Qdrant). Giao diện có ba trang: nhập ca và dự đoán, so sánh mô hình đơn, và trang đánh giá. Theo bản cập nhật ngày 23/12, kết quả so sánh và đánh giá còn mở được dạng hộp thoại ngay trên trang chính.
+
+\textbf{Từ lúc nhập ca đến lúc có giải trình:}
+\begin{enumerate}
+\item \textbf{Kiểm tra đầu vào.} Từ chối giá trị vô lý, ví dụ SpO$_2$ ngoài 60-100\% hay tuổi ngoài 18-110. Ghi chú được khử định danh.
+\item \textbf{Dự đoán.} Mô hình dung hợp trả 4 xác suất đã hiệu chuẩn. Nếu xác suất cao nhất dưới 55\%, giao diện hiện cảnh báo chưa chắc chắn. Giao diện cũng cho xem dự đoán khi chỉ còn bảng số hoặc chỉ còn ghi chú, bằng cách che phần kia trên cùng mô hình.
+\item \textbf{Lấy hai bệnh đứng đầu} (Top-1 và Top-2) làm cặp giả thuyết cần phân biệt.
+\item \textbf{Tìm phác đồ.} Câu truy vấn là mẫu cố định: ``tiêu chuẩn chẩn đoán phân biệt [Top-1] và [Top-2] triệu chứng khó thở ho đờm''. BM25 và Qdrant cùng tìm, RRF gộp hai bảng xếp hạng, lấy 3 đoạn đầu. Nếu máy không có bộ mã hóa mpnet, hệ thống dùng vector băm thay thế, không mang nghĩa ngữ nghĩa. Giao diện có ghi đang dùng cách nào.
+\item \textbf{Neo bằng chứng.} Lấy vài câu đầu có nội dung trong ghi chú, kiểm tra từng câu có nằm nguyên văn trong ghi chú không. Câu nào khớp thì được tô sáng theo vị trí ký tự, câu không khớp bị loại.
+\item \textbf{Hiển thị.} Phần giải trình tự hiện sau mỗi lần dự đoán, gồm một câu lập luận theo mẫu, các câu được tô sáng, đoạn phác đồ kèm nguồn, cờ đỏ và xét nghiệm gợi ý. Bác sĩ là người quyết định.
+\end{enumerate}
+
+\begin{luuy}{Hiểu đúng mức về phần giải trình}
+\begin{itemize}
+\item \textbf{Không dùng LLM.} Câu lập luận là mẫu có sẵn, nên không tự bịa nội dung nhưng cũng chưa lập luận thật.
+\item Phác đồ được tìm theo \textbf{tên hai bệnh}, không theo nội dung ghi chú. Mọi ca có cùng cặp bệnh sẽ nhận cùng đoạn phác đồ. Nếu Top-1 sai thì phác đồ hiện ra cũng của bệnh sai.
+\item Nhãn ``ủng hộ'' hay ``phân biệt'' của câu trích hiện được gán xen kẽ theo thứ tự, chưa phải do hiểu nội dung.
+\item Phần này \textbf{không} cho biết vì sao mô hình dự đoán như vậy. Hai ô ``chỉ bảng và ``chỉ ghi chú chỉ là ước lượng khi che một phần, không phải mô hình đơn huấn luyện riêng. Nhóm chưa làm SHAP hay hiển thị trọng số attention.
+\end{itemize}
+\end{luuy}
+
+\textbf{Độ trễ đo trên CPU} (trung vị, ghi chú 340 ký tự): dự đoán dung hợp 782 ms, giải trình 19 ms. Các số này đo trước bản cập nhật 23/12, chưa đo lại. Con số 203 ms của mô hình cơ sở là khi chạy bộ dự phòng, không phải mô hình thật, nên không dùng để so sánh.
+
+\textbf{Kết quả chạy test phần mềm.} Mình chạy lại toàn bộ test ngày 23/12/2026 trên một bản sao của dự án, sau khi gộp nhánh main: \textbf{124 đạt, 1 lỗi, 1 bỏ qua}. Lỗi còn lại do máy này không có bộ dữ liệu chính thức dùng trong báo cáo, test bị bỏ qua cũng vì thiếu tệp mô hình cơ sở. Cũng vì vậy mình chưa tính lại được các con số ở Mục~\ref{sec:ketqua}, chúng được lấy từ báo cáo. Test phần mềm chỉ cho biết chương trình chạy đúng thiết kế, không liên quan đến độ chính xác chẩn đoán.
+
+% =====================================================================
+\section{Giới hạn, đánh giá nguy cơ sai lệch và hướng phát triển}\label{sec:gioihan}
+\textbf{Sáu giới hạn chính:}
+\begin{enumerate}
+\item Dữ liệu bán tổng hợp, rất ít bệnh nhân gốc ở một số bệnh, nhãn chưa được bác sĩ xác nhận.
+\item Chỉ có một tập test chính. Khoảng tin cậy hẹp hơn thực tế, kiểm định chéo là post-hoc.
+\item Ghi chú phần lớn sinh theo mẫu tiếng Anh, trong khi phác đồ bằng tiếng Việt.
+\item ECE chưa đạt mục tiêu dưới 0.05.
+\item Giải trình chưa dùng LLM, mới có một người chấm 20 đoạn, RRF chưa hơn BM25.
+\item Chưa ngoại kiểm trên dữ liệu bệnh viện và chưa khảo sát bác sĩ.
+\end{enumerate}
+
+\textbf{PROBAST+AI} là bộ câu hỏi đánh giá nguy cơ sai lệch của nghiên cứu mô hình dự đoán. Nhóm tự chấm: đối tượng \textbf{cao}, biến dự báo \textbf{chưa rõ}, kết cục \textbf{cao}, phân tích \textbf{chưa rõ}, tổng thể \textbf{nguy cơ cao}. Tự chấm cao là trung thực, vì dữ liệu bán tổng hợp thì không thể chấm thấp. \textbf{TRIPOD+AI} thì khác, đó là danh sách những gì một bài báo cáo cần ghi rõ. PROBAST hỏi ``nghiên cứu có đáng tin không'', TRIPOD hỏi ``đã viết đủ chưa''.
+
+\textbf{Hướng phát triển:} (1) thử trên bệnh án thật như MIMIC-IV, nơi ghi chú không chép sẵn sinh hiệu, (2) huấn luyện với modality dropout và cải thiện hiệu chuẩn, (3) dùng BM25 làm mặc định hoặc đổi sang bộ mã hóa đa ngữ, thử LLM có ràng buộc dẫn chứng, (4) khảo sát với ít nhất hai bác sĩ.
+% =====================================================================
+\section{Thuyết trình bộ slide cuối kỳ (18 slide)}\label{sec:slidecuoi}
+Mạch kể nên theo: \emph{bài toán} $\rightarrow$ \emph{dữ liệu và chống rò rỉ} $\rightarrow$ \emph{mô hình} $\rightarrow$ \emph{kết quả không như kỳ vọng} $\rightarrow$ \emph{vì sao} $\rightarrow$ \emph{phần mềm} $\rightarrow$ \emph{giới hạn}. Nếu ít thời gian, tập trung vào slide 4, 6, 7, 9, 10, 14 và 17. Cột bên phải là chỗ cần nói khác hoặc sửa để khớp với báo cáo.
+
+{\small
+\begin{longtable}{@{}L{2.5cm}L{7.6cm}L{6.0cm}@{}}\toprule
+\textbf{Slide} & \textbf{Ý cần nói} & \textbf{Lưu ý} \\ \midrule\endhead
+1-2. Mở đầu & Đề tài kết hợp bảng số và ghi chú để hỗ trợ phân biệt 4 bệnh gây khó thở. Giới thiệu nhanh 6 phần. & Nói lướt, dưới 1 phút. \\ \midrule
+3. Khoảng trống và mục tiêu & Tổng quan của Hunik sàng lọc 10.657 bản ghi, giữ 15 nghiên cứu, không nghiên cứu nào có nguy cơ sai lệch thấp. Vì vậy nhóm ưu tiên đánh giá chặt chẽ, không chỉ chạy theo điểm số. & Bài này đăng năm \textbf{2025} (JMIR Medical Informatics). Các số 100\%, 60\%, 40\% chưa kiểm chứng được, nên bỏ qua. Hai ca bệnh chỉ ``gợi ý'' sự bổ trợ, không ``chứng minh''. \\ \midrule
+4. Dữ liệu & 2.000 bản ghi, 500 mỗi bệnh, nhưng chỉ từ 478 bệnh nhân gốc. Test có đúng 1 người cho suy tim và 1 người cho viêm phổi. & Nên nói rõ ngay từ đây, vì nó giải thích slide 10. \\ \midrule
+5. Chống rò rỉ & Bốn bước: khóa thời gian, che tên bệnh, chia theo nhóm, điền thiếu chỉ học trên train. Kể chuyện bản dữ liệu lỗi bị thu hồi. & Không cần đọc tên lớp trong mã nguồn. \\ \midrule
+6. Kiến trúc & Bảng đặt câu hỏi, văn bản trả lời, cổng quyết định tin bên nào, nhiệt độ $T$ chỉnh độ tự tin. & Tiêu đề ghi ``Late Fusion'' chưa chính xác. Nên gọi là cross-attention có cổng. Late fusion đúng nghĩa là ensemble. \\ \midrule
+7. Bảng kết quả & Ensemble 0.978 và BERT fine-tune 0.975 cao nhất. Dung hợp 0.956, hơn CatBoost nhưng chưa khác biệt so với Logistic Regression. & Dòng ``\textbf{vượt trội mọi mô hình bảng}'' là sai. So với LR có $p=0.456$, so với FT-Transformer có $p=0.516$. \\ \midrule
+8. Kiểm định & Bootstrap 2.000 lần cho khoảng tin cậy, Holm chỉnh cho 9 phép so sánh. Khoảng này vẫn hẹp hơn thực tế vì các bản ghi trùng người. & Bổ sung miệng $p$ của LR vì slide không ghi. \\ \midrule
+9. Vì sao BERT cao hơn & Che số thì BERT rơi 0.974 xuống 0.679, còn dung hợp giữ 0.920. Mất ghi chú thì BERT còn 0.501. Kiểm định chéo thì dung hợp đều nhất. & Nói thêm hai điều cho công bằng: mô hình chỉ dùng bảng vẫn cao hơn dung hợp khi mất ghi chú, và chia theo thời gian cho kết quả ngược lại. Nói ``dựa vào con số'', tránh ``học thuộc''. \\ \midrule
+10. Phân tích lỗi & 62 lỗi, 42 lỗi từ một bệnh nhân viêm phổi 82 tuổi. Hen và COPD nhầm nhau 18 ca, có thể vì thiếu hô hấp ký. & Lối tắt tuổi là \textbf{giả thuyết} phù hợp với dữ liệu, chưa chứng minh. \\ \midrule
+11. Ba ca bệnh & Ca 1: đúng sát nút 58\%. Ca 2: đúng 92.7\% dù BERT từng sai. Ca 3: sai với 93\% tự tin, đây là điểm yếu nguy hiểm nhất. & Là ca \textbf{bán tổng hợp}, không phải ``thực tế''. Đừng nói câu ``dùng thuốc hít'' giúp nhận ra hen, vì câu đó có trong ghi chú mẫu của cả 4 bệnh. Một ca đúng chưa phải là ``khắc phục hoàn toàn''. \\ \midrule
+12. Hiệu chuẩn, DCA & NLL và Brier cải thiện, ECE gần như giữ nguyên và chưa đạt 0.05. DCA cho thấy lợi ích ròng cao hơn can thiệp tất cả. & Tránh từ ``vượt trội''. Nhấn mạnh DCA chỉ minh họa vì suy tim là một bệnh nhân. \\ \midrule
+13. Công bằng, chuẩn báo cáo & Nhóm từ 65 tuổi thấp hơn (0.814) do cụm viêm phổi. Nhóm tự chấm PROBAST ở mức nguy cơ cao. & Biến dự báo là \textbf{chưa rõ}, không phải ``Low/Unclear''. TRIPOD là đối chiếu các mục chính, tránh nói đủ 27 mục. \\ \midrule
+14. Giải trình & Lấy 2 bệnh đứng đầu, tìm phác đồ, neo câu trích vào đúng vị trí trong ghi chú. Câu không có thật bị loại. & Đoạn lập luận GINA/GOLD trong ví dụ là câu viết sẵn cho ca mẫu PT-0044. API thật chỉ trả câu mẫu chung. So khớp gần đúng (tầng 4) chỉ gợi ý, không tô sáng. Cờ đỏ dò cụm chữ trong ghi chú, chưa so trị số SpO$_2$. \\ \midrule
+15. Số liệu RAG & BM25 tốt nhất, MRR 0.935. Bản lai đạt R@5 0.967 và MRR 0.791. Chấm tay đạt 17/20. & Slide dùng \textbf{số cũ} (R@5 1.0, MRR 0.9319, vector băm, ``chưa chấm''). Cần thay bằng số ở cột bên. \\ \midrule
+16. Demo & Nạp ca mẫu, bấm dự đoán, giải trình tự hiện bên dưới. Sau đó mở hộp thoại Baselines và Đánh giá mô hình. & Khởi động máy chủ trước vài phút để nạp mô hình, máy cần có sẵn BERT và mpnet. \textbf{Số trên demo khác slide 11}: ca 1 ra hen 55.4\%, ca 2 ra COPD 53.9\% kèm cảnh báo dưới 55\%, vì ghi chú mẫu trên giao diện không giống hệt ghi chú trong tập test. Nút ``Đối chứng 3 baseline'' chỉ có kết quả nếu đã xuất các mô hình này. \\ \midrule
+17. Tổng kết & Đã xong: dữ liệu, 10 mô hình, kiểm định, phần mềm. Làm một phần: công bằng, giải trình. Chưa làm: SHAP, LLM, khảo sát bác sĩ. & ``20 mẫu chưa chấm tay'' đã cũ, nay là 17/20. PhoBERT là bộ mã hóa, không phải LLM sinh văn bản. \\ \midrule
+18. Tài liệu, y đức & Nguyên mẫu nghiên cứu, không thay bác sĩ. & Sửa Hunik thành 2025. Hướng dẫn COPD của Bộ Y tế trong báo cáo là QĐ 2767 năm 2023. \\
+\bottomrule\end{longtable}}
+
+\subsection{Lời nói mẫu cho các slide trọng tâm}
+Không cần học thuộc, chỉ cần nắm ý rồi nói bằng lời của mình.
+
+\textbf{Slide 4 - Dữ liệu.} ``Bộ dữ liệu có 2.000 bản ghi, chia đều cho bốn bệnh. Nhưng nhóm em muốn nói rõ một điều: 2.000 bản ghi này chỉ đến từ 478 bệnh nhân gốc. Trong tập test, toàn bộ ca suy tim là một người và toàn bộ ca viêm phổi cũng là một người. Điều này ảnh hưởng rất nhiều đến kết quả phía sau.''
+
+\textbf{Slide 6 - Kiến trúc.} ``Mô hình có hai nhánh. Nhánh bảng tóm tắt các chỉ số thành một vector. Vector này đóng vai câu hỏi để tìm phần liên quan trong ghi chú. Sau đó có một cổng quyết định nên tin bảng hay tin văn bản nhiều hơn. Cuối cùng xác suất được chỉnh bằng một hệ số nhiệt độ để bớt tự tin quá mức.''
+
+\textbf{Slide 7 - Kết quả.} ``Kết quả không như nhóm kỳ vọng. Ensemble và BERT fine-tune cao nhất, khoảng 0.98 và 0.975. Mô hình dung hợp đạt 0.956, hơn CatBoost nhưng chưa khác biệt có ý nghĩa so với Logistic Regression. Vì vậy nhóm không kết luận dung hợp tốt hơn, mà đi tìm xem vì sao.''
+
+\textbf{Slide 9 - Vì sao.} ``Ghi chú trong bộ dữ liệu có chép lại sinh hiệu và tuổi. Nhóm thử che hết con số. BERT rơi từ 0.974 xuống 0.679, còn dung hợp vẫn giữ 0.920 nhờ nhánh bảng. Như vậy điểm cao của BERT chủ yếu đến từ các con số, không hẳn từ phần mô tả bệnh. Khi kiểm định chéo thì dung hợp ổn định nhất, nhưng khi chia theo thời gian thì lại thấp hơn CatBoost, nên thứ hạng chưa chắc chắn.''
+
+\textbf{Slide 10 - Lỗi.} ``Mô hình sai 62 ca, trong đó 42 ca là của cùng một bệnh nhân viêm phổi 82 tuổi. Trong tập train, viêm phổi hầu hết quanh 100 tuổi, nên có thể mô hình đã học lối tắt theo tuổi. Ngược lại, suy tim đúng 100\% cũng chỉ là một bệnh nhân, nên nhóm không xem đó là thành tích.''
+
+\textbf{Slide 14 - Giải trình.} ``Sau khi dự đoán, hệ thống lấy hai bệnh có xác suất cao nhất, tìm đoạn phác đồ liên quan và tô sáng các câu có thật trong ghi chú. Câu nào không tìm thấy nguyên văn thì bị loại. Phần này dùng mẫu cố định, chưa dùng mô hình ngôn ngữ lớn. Nó giúp kiểm tra nguồn, chưa đảm bảo lập luận y khoa là đúng.''
+
+\begin{hop}{Đoạn chốt có thể nói ở slide 17}
+``Nhóm em bắt đầu với kỳ vọng dung hợp sẽ thắng. Kết quả lại cho thấy trên tập test, mô hình văn bản và cách lấy trung bình đơn giản tốt hơn, còn dung hợp chỉ ổn định hơn khi kiểm định chéo. Khi tìm nguyên nhân, nhóm phát hiện ghi chú chép lại sinh hiệu và một số bệnh có quá ít bệnh nhân gốc. Vì vậy đóng góp chính của nhóm là quy trình đánh giá có kiểm soát rò rỉ, cách phát hiện lối tắt, và một nguyên mẫu có dẫn chứng kiểm tra được. Bước tiếp theo là thử trên dữ liệu bệnh viện thật.''
+\end{hop}
+
+% =====================================================================
+\section{Thuyết trình bộ slide giữa kỳ (18 slide, Giai đoạn 1)}\label{sec:slidegiua}
+Bộ này chỉ nói về ba mô hình đơn, chạy một seed (42), rồi giới thiệu ý tưởng dung hợp. Số liệu vì thế \textbf{khác} bảng 5 seed trong báo cáo, không phải mâu thuẫn. Thời lượng khoảng 12-14 phút.
+
+\begin{table}[H]\centering\small
+\caption{Kết quả Giai đoạn 1 trên test ($N=302$, seed 42)}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+& \textbf{AUROC} & \textbf{AUPRC} & \textbf{Macro-F1} & \textbf{Accuracy} & \textbf{Brier} & \textbf{ECE} \\ \midrule
+CatBoost (bảng) & 0.922 & 0.787 & 0.608 & 68.5\% & 0.384 & 6.63\% \\
+FT-Transformer (bảng) & 0.898 & 0.702 & 0.579 & 65.9\% & 0.473 & 11.52\% \\
+Bio\_ClinicalBERT (văn bản) & \textbf{0.974} & \textbf{0.931} & \textbf{0.842} & \textbf{85.4\%} & \textbf{0.233} & \textbf{3.73\%} \\
+\bottomrule\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{@{}L{2.8cm}L{6.8cm}L{6.5cm}@{}}\toprule
+\textbf{Slide} & \textbf{Ý cần nói} & \textbf{Lưu ý} \\ \midrule\endhead
+1-2. Mở đầu & Tên đề tài, thành viên, nội dung chính. & Ngày đang ghi ``Hà Nội, 0'', cần sửa. \\
+3-4. Khoảng trống & Ít nghiên cứu đạt chuẩn, không có nghiên cứu nào nguy cơ sai lệch thấp. & Hunik 2025. Tránh các tỷ lệ 100/60/40\%. \\
+5-6. Mục tiêu & Nguyên mẫu hỗ trợ phân biệt 4 bệnh. Giai đoạn 1 làm dữ liệu và 3 mô hình đơn. & Nêu rõ tên 4 bệnh vì slide 5 chưa ghi. \\
+7. Dữ liệu & Synthea cho bảng, MTSamples cho ghi chú, 2.000 hồ sơ cân bằng. & Chỉ 305 ghi chú dựa trên MTSamples, còn lại sinh theo mẫu. Nói thêm về chia nhóm chống rò rỉ. \\
+8. Ba mô hình & CatBoost được chọn thay XGBoost theo AUROC trên val (0.908 so với 0.890). & Không nói chọn theo kết quả test. \\
+9. Kết quả & BERT cao nhất. Hai mô hình bảng hay nhầm hen với COPD. & Không có ``chuẩn y tế ECE dưới 5\%'', đó là mục tiêu của nhóm. BERT trên val chỉ 72.5\% nên chưa ổn định. \\
+10-12. Hai ca bệnh & PT-0044: bảng sai, văn bản đúng. PT-0254: bảng đúng, văn bản sai. Gợi ý hai nguồn có thể bù cho nhau. & Slide 10 còn lộ tên và ngày trong ghi chú, cần che. Lý do đúng ở PT-0044 nhiều khả năng là \textbf{tuổi 18}, không phải câu ``thuốc hít''. \\
+13. Kiến trúc & Ý tưởng cross-attention, cổng và nhiệt độ. & Nói là \emph{định hướng}, ECE dưới 0.05 là \emph{mục tiêu}. \\
+14. Giải trình & Mỗi khuyến nghị cần dẫn chứng từ bệnh án và phác đồ. & ``Loại bỏ hoàn toàn hallucination'' là quá lời. Bản hiện tại không dùng LLM. \\
+15. Cách đánh giá & DCA, bootstrap, công bằng, TRIPOD+AI. & Bản làm thật dùng 2.000 lần bootstrap, không phải 1.000. \\
+16-18. Giới hạn, kết thúc & Dữ liệu bán tổng hợp, cần thử ở bệnh viện, không thay bác sĩ. & Test \textbf{không} chia đều: 71/71/106/54. \\
+\bottomrule\end{longtable}}
+
+% =====================================================================
+\section{Những chỗ các nguồn ghi khác nhau}\label{sec:lech}
+{\small
+\begin{longtable}{@{}L{3.0cm}L{4.9cm}L{8.2cm}@{}}\toprule
+\textbf{Nội dung} & \textbf{Slide hoặc mã nguồn ghi} & \textbf{Dùng theo báo cáo} \\ \midrule\endhead
+Dung hợp so với mô hình bảng & Slide cuối kỳ: vượt trội mọi mô hình bảng & Hơn CatBoost, chưa khác biệt có ý nghĩa với LR và FT-Transformer \\
+Truy xuất phác đồ & Slide: R@5 1.0, MRR 0.932, vector băm & Lai RRF 0.967 và 0.791 với bộ mã hóa mpnet. BM25 tốt nhất \\
+Chấm tay 20 đoạn & Slide: chưa chấm & Đã chấm, đạt 17/20 \\
+PROBAST, biến dự báo & Slide: Low/Unclear & Chưa rõ \\
+Hunik & Slide: 2024, JMIR Preprints & JMIR Medical Informatics 2025, 13:e62862 \\
+Hướng dẫn COPD của Bộ Y tế & Slide: QĐ 1856 (2020) & QĐ 2767 (2023) theo danh mục tài liệu của báo cáo dung hợp \\
+Số lần bootstrap & Slide giữa kỳ: 1.000 & 2.000 \\
+Kết quả BERT, CatBoost, FT-T & Slide giữa kỳ dùng seed 42 & Trung bình 5 seed khi nói về báo cáo, nêu rõ ``Giai đoạn 1'' khi dùng số cũ \\
+Mức hơn CatBoost & Slide 7: +0.0302 & +0.033. Slide trừ hai số trung bình 5 seed, báo cáo tính trên seed đại diện. Cả hai đều đúng cách tính của mình \\
+\bottomrule\end{longtable}}
+
+Báo cáo nhóm 6 viết rằng khi thiếu bộ mã hóa ngữ nghĩa thì hệ thống chỉ dùng BM25. Mã nguồn mới trên main lại chuyển sang vector băm, nên câu này cần nhóm thống nhất lại. Các số truy xuất trong báo cáo không đổi vì được đo với mpnet.
+
+Hai báo cáo hiện thống nhất với nhau về số liệu chính. Báo cáo nhóm 6 chỉ dài và chi tiết hơn.
+
+% =====================================================================
+\section{Câu hỏi hay gặp và trả lời ngắn}\label{sec:hoidap}
+\hoi{Dung hợp thua BERT fine-tune thì đề tài có ý nghĩa gì?}
+Kết quả này cho thấy so sánh công bằng là cần thiết. BERT cao điểm chủ yếu nhờ đọc lại con số trong ghi chú, che số đi thì rơi còn 0.679. Dung hợp ổn định hơn khi kiểm định chéo và vẫn chạy được khi mất ghi chú. Nhóm không khẳng định dung hợp tốt hơn, chỉ chỉ ra khi nào nó có thể có ích.
+
+\hoi{Logistic Regression đã ngang dung hợp, cần học sâu làm gì?}
+Trên bộ dữ liệu này đúng là chưa thấy lợi ích rõ, và nhóm báo cáo thẳng điều đó. Lý do có thể là tuổi và SpO$_2$ đã đủ tách phần lớn ca. Khi thiếu 50\% biến số, dung hợp còn 0.888 trong khi LR còn 0.822. Muốn biết học sâu có đáng không thì cần dữ liệu thật, nơi ghi chú có thông tin riêng.
+
+\hoi{$p=0.456$ có nghĩa là hai mô hình bằng nhau?}
+Không. Nó chỉ nghĩa là dữ liệu hiện có chưa đủ để nói hai mô hình khác nhau.
+
+\hoi{Sao không dùng luôn ensemble vì điểm cao nhất?}
+Mô hình triển khai được chọn trước khi xem test. Nếu đổi theo kết quả test thì con số báo cáo sẽ lạc quan giả. Ensemble là đối chứng tốt và là ứng viên đáng thử ở bản sau.
+
+\hoi{Vì sao suy tim đúng 100\% còn viêm phổi chỉ 22\%?}
+Mỗi bệnh này trong test chỉ có một bệnh nhân gốc. Người suy tim có SpO$_2$ rất thấp nên dễ nhận ra. Người viêm phổi 82 tuổi, trong khi train có viêm phổi quanh 100 tuổi nên mô hình không nhận ra. Cả hai con số đều chưa phản ánh năng lực thật.
+
+\hoi{Vì sao test chỉ có một bệnh nhân viêm phổi?}
+Synthea chỉ sinh được 8 bệnh nhân viêm phổi phù hợp. Nhóm buộc giữ trọn mỗi người trong một tập để không rò rỉ, nên test chỉ nhận một người. Cách khắc phục là lấy thêm dữ liệu, không phải tách người đó ra.
+
+\hoi{Dữ liệu cân bằng 25\% mỗi bệnh, ngoài đời đâu có vậy?}
+Đúng. Cân bằng giúp mô hình học đủ cả bốn bệnh, nhưng xác suất trả ra không phản ánh tỷ lệ bệnh ngoài đời. Muốn dùng thật phải hiệu chuẩn lại theo tỷ lệ mắc tại nơi sử dụng.
+
+\hoi{Bảng và ghi chú có phải của cùng một người không?}
+Sinh hiệu trong ghi chú được chép từ bảng nên khớp. Phần kể bệnh của 305 ghi chú MTSamples là của người khác, ghép theo loại bệnh. Đây là giới hạn của dữ liệu bán tổng hợp.
+
+\hoi{Bệnh nhân mắc nhiều bệnh cùng lúc thì sao?}
+Mô hình chỉ chọn một trong bốn nhãn nên có thể bỏ sót bệnh đi kèm. Giao diện có hiện bệnh đứng thứ hai để bác sĩ cân nhắc. Hướng tiếp theo là cho phép nhiều nhãn.
+
+\hoi{Mô hình đoán sai thì phần giải trình có nguy hiểm không?}
+Có rủi ro. Câu trích vẫn có thật trong ghi chú, nhưng phác đồ sẽ theo bệnh đoán sai. Cảnh báo dưới 55\% cũng không bắt được ca sai mà tự tin như PT-1062. Vì vậy bác sĩ phải là người quyết định.
+
+\hoi{ECE chưa đạt 5\% thì hiệu chuẩn có ích gì?}
+NLL và Brier có giảm nhưng ECE gần như không đổi. Nguyên nhân có thể do val nhỏ (273 bản ghi) và test khác train. Mức 5\% là mục tiêu nhóm tự đặt, không phải chuẩn y tế.
+
+\hoi{Đã có 20 câu chấm tay đạt 85\%, vậy giải trình đáng tin chưa?}
+Chưa. Chỉ một người trong nhóm chấm, trên 5 ca đầu, và phần lớn là câu mẫu lặp lại. Cần bác sĩ độc lập chấm trên mẫu chọn ngẫu nhiên.
+
+\hoi{Vì sao BM25 đơn giản lại hơn tìm kiếm vector?}
+Phác đồ và câu truy vấn là tiếng Việt, còn bộ mã hóa vector học chủ yếu trên tiếng Anh. Câu truy vấn ngắn dạng từ khóa cũng có lợi cho BM25. Gộp hai bên bằng RRF với trọng số như nhau nên bị kéo xuống.
+
+\hoi{Hệ thống có dùng được với bệnh án tiếng Việt không?}
+Chưa đánh giá. Ghi chú để huấn luyện là tiếng Anh và BERT đang dùng cũng học trên tiếng Anh. Phác đồ và giao diện là tiếng Việt, còn mô hình thì cần huấn luyện và kiểm tra lại.
+
+\hoi{Dữ liệu có vi phạm quyền riêng tư không?}
+Synthea là bệnh nhân ảo, MTSamples là bệnh án mẫu công khai, thông tin cá nhân trong ghi chú là do nhóm cài giả để thử bộ lọc. Khi dùng dữ liệu thật như MIMIC-IV thì cần chứng chỉ đạo đức và ký thỏa thuận sử dụng dữ liệu.
+
+% =====================================================================
+\section{Bản đồ đọc báo cáo}\label{sec:bando}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm}L{3.4cm}YL{1.9cm}@{}}\toprule
+\textbf{Báo cáo nhóm 6} & \textbf{Báo cáo dung hợp} & \textbf{Khi đọc cần để ý} & \textbf{Xem lại} \\ \midrule
+Ch. 1 Mở đầu & Mục I & Năm câu hỏi RQ1-RQ5 & Mục \ref{sec:mottrang} \\
+Ch. 2 Tập dữ liệu & Mục II & Bảng đặc điểm: tuổi và SpO$_2$ theo bệnh & Mục \ref{sec:dulieu} \\
+Ch. 3 Phương pháp & Mục III & Công thức cổng $\mathbf{g}$, cách chọn seed & Mục \ref{sec:mohinh} \\
+Ch. 4-5 Hệ thống, giải trình & Mục IV & Bốn bước giải trình, bảng truy xuất & Mục \ref{sec:hethong} \\
+Ch. 6 Kết quả & Mục V & Cột $\Delta$ và $p_{\text{Holm}}$, đừng chỉ nhìn AUROC & Mục \ref{sec:ketqua} \\
+Ch. 7 Thảo luận & Mục VI & Sáu giới hạn, bảng PROBAST & Mục \ref{sec:gioihan} \\
+Ch. 8 Kết luận, phụ lục & Mục VII & Phụ lục A là TRIPOD, B là 20 câu PROBAST & Mục \ref{sec:gioihan} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{hop}{Tự kiểm tra trước khi thuyết trình}
+Bạn đã sẵn sàng nếu trả lời được trong 30 giây mỗi câu: (1) Vì sao không nói dung hợp vượt trội? (2) Che số trong ghi chú để làm gì, kết quả ra sao? (3) Vì sao 478 quan trọng hơn 2.000? (4) Nhiệt độ $T$ thay đổi gì và không thay đổi gì? (5) 199/200 có nghĩa gì và không có nghĩa gì? (6) Vì sao nhóm tự chấm nguy cơ sai lệch cao?
+\end{hop}
+\end{document}

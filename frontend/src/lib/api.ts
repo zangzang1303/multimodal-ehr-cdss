@@ -112,6 +112,8 @@ export interface PatientInferenceRequest {
   patient_id?: string;
   tabular_features: TabularFeatures;
   clinical_notes?: string;
+  /** RQ4 demo: the server masks this modality and ignores the values sent for it. */
+  missing_modality?: "text" | "tabular";
 }
 
 export interface BaselineInferenceResponse {
@@ -180,90 +182,16 @@ export interface BenchmarkResultsResponse {
   };
 }
 
-export const FALLBACK_BENCHMARK_RESULTS: BenchmarkResultsResponse = {
-  benchmark_metadata: {
-    evaluation_date: '2026-10-20T14:25:12Z',
-    test_samples: 286,
-    num_classes: 4,
-    classes: [
-      'ASTHMA',
-      'COPD',
-      'HEART_FAILURE',
-      'PNEUMONIA'
-    ]
-  },
-  results: {
-    baseline_1_classical_tabular: {
-      model_type: 'CatBoost',
-      data_modality: 'Structured Tabular Only',
-      macro_auroc: 0.998766,
-      macro_auprc: 0.996335,
-      macro_f1: 0.975568,
-      accuracy: 0.975524,
-      brier_score: 0.044971,
-      ece: 0.026451
-    },
-    baseline_2_tabular_deep: {
-      model_type: 'FT-Transformer (Tabular DL)',
-      data_modality: 'Structured Tabular Only',
-      macro_auroc: 0.990263,
-      macro_auprc: 0.972376,
-      macro_f1: 0.943586,
-      accuracy: 0.944056,
-      brier_score: 0.087843,
-      ece: 0.022285
-    },
-    baseline_3_text_only: {
-      model_type: 'Bio_ClinicalBERT',
-      data_modality: 'Unstructured Clinical Notes Only',
-      macro_auroc: 0.996036,
-      macro_auprc: 0.989071,
-      macro_f1: 0.936311,
-      accuracy: 0.937063,
-      brier_score: 0.078930,
-      ece: 0.018085
-    }
-  },
-  summary_findings: {
-    highest_auroc_model: 'CatBoost',
-    highest_macro_auroc: 0.998766,
-    calibration_finding: 'Cả ba ECE đều dưới 0.05 trên tập hold-out tổng hợp.',
-    clinical_blindspot: 'Mô hình bảng và văn bản quan sát các nguồn bằng chứng bổ sung cho nhau.',
-    external_validity_warning: 'Cần thẩm định trên dữ liệu bệnh viện độc lập.'
-  }
-};
-
-/**
- * allowFallback=false: throw instead of returning the hard-coded FALLBACK_* numbers,
- * which come from a superseded pipeline and must not be shown as current results.
- */
-export interface FetchOptions {
-  allowFallback?: boolean;
+/** Throws when the backend is unavailable: stale numbers must never be shown as results. */
+export async function getBaselineBenchmarks(): Promise<BenchmarkResultsResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/baselines`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`Baseline benchmark unavailable (${response.status})`);
+  return response.json();
 }
-
-export async function getBaselineBenchmarks(
-  { allowFallback = true }: FetchOptions = {}
-): Promise<BenchmarkResultsResponse> {
-  try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/baselines`, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-      },
-      cache: 'no-store',
-    });
-    if (!response.ok) {
-      if (!allowFallback) throw new Error(`Baseline benchmark unavailable (${response.status})`);
-      return FALLBACK_BENCHMARK_RESULTS;
-    }
-    const data = await response.json();
-    return data;
-  } catch (err) {
-    if (!allowFallback) throw err;
-    return FALLBACK_BENCHMARK_RESULTS;
-  }
-}
-
 
 export interface TopKPrediction {
   disease: string;
@@ -381,99 +309,16 @@ export interface AblationStudyResponse {
   };
 }
 
-export const FALLBACK_ABLATION_RESULTS: AblationStudyResponse = {
-  experiment_metadata: {
-    evaluation_date: "2026-11-05T08:28:03.150032+00:00",
-    test_samples: 302,
-    num_classes: 4,
-    split_strategy: "Strict group split",
-    classes: ["ASTHMA", "COPD", "HEART_FAILURE", "PNEUMONIA"],
-  },
-  models: {
-    tabular_only: {
-      id: "tabular_only",
-      name: "FT-Transformer (Tabular-only)",
-      modality: "Structured Tabular Only",
-      macro_auroc: 0.8987648505679356,
-      macro_auprc: 0.699662654972183,
-      macro_f1: 0.5386303167338636,
-      accuracy: 0.6556291390728477,
-      brier_score: 0.47632452825211136,
-      ece: 0.10129639901072772,
-      net_gain_auroc: 0.0,
-      description: "Học sâu dạng bảng đơn thuần, nhạy với sinh hiệu tức thời nhưng thiếu ngữ cảnh bệnh sử.",
-    },
-    text_only: {
-      id: "text_only",
-      name: "Bio_ClinicalBERT (Text-only)",
-      modality: "Unstructured Clinical Notes Only",
-      macro_auroc: 0.6605452038124725,
-      macro_auprc: 0.40144397350597044,
-      macro_f1: 0.1483843537414966,
-      accuracy: 0.2152317880794702,
-      brier_score: 0.7674891804251837,
-      ece: 0.07728824621399505,
-      net_gain_auroc: -0.2382196467554631,
-      description: "Mô hình ngôn ngữ y sinh nắm bắt sâu sắc bệnh sử nhưng dễ bị nhiễu ngữ nghĩa ở ca phức tạp.",
-    },
-    concat_fusion: {
-      id: "concat_fusion",
-      name: "Concat Late Fusion",
-      modality: "Tabular + Text (Concatenation)",
-      macro_auroc: 0.9119578375795265,
-      macro_auprc: 0.7416809525442074,
-      macro_f1: 0.6379864068410037,
-      accuracy: 0.7152317880794702,
-      brier_score: 0.41475167988102635,
-      ece: 0.10494911463450121,
-      net_gain_auroc: 0.0131929870115909,
-      description: "Ghép nối đơn giản h_tab || h_text, không có tương tác ngữ nghĩa chéo giữa chỉ số và từ khóa.",
-    },
-    cross_attention_fusion: {
-      id: "cross_attention_fusion",
-      name: "Cross-Attention Gated Fusion (Ours)",
-      modality: "Multimodal Late Fusion (Q_tab -> KV_text)",
-      macro_auroc: 0.9594141527959706,
-      macro_auprc: 0.8536225677057602,
-      macro_f1: 0.6503384600981267,
-      accuracy: 0.7748344370860927,
-      brier_score: 0.34959917250530276,
-      ece: 0.097339602594344,
-      net_gain_auroc: 0.060649302228035,
-      description: "Dung hợp tương tác chú ý liên phương thức có cổng thích ứng và hiệu chuẩn Temperature Scaling.",
-    },
-  },
-  key_findings: {
-    auroc_gain_over_tabular: 0.060649302228035,
-    ece_reduction: "ECE: 0.1013 → 0.0973 (strict test)",
-    best_configuration: "Cross-Attention Gated Fusion",
-    conclusion: "Kết quả chỉ áp dụng cho tập kiểm thử strict split hiện hành.",
-  },
-};
-
-export async function getAblationBenchmarks(
-  { allowFallback = true }: FetchOptions = {}
-): Promise<AblationStudyResponse> {
-  try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/ablation`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      if (!allowFallback) throw new Error(`Ablation results unavailable (${response.status})`);
-      return FALLBACK_ABLATION_RESULTS;
-    }
-    return response.json();
-  } catch (err) {
-    if (!allowFallback) throw err;
-    return FALLBACK_ABLATION_RESULTS;
-  }
+/** Throws when the backend is unavailable: stale numbers must never be shown as results. */
+export async function getAblationBenchmarks(): Promise<AblationStudyResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/benchmarks/ablation`, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`Ablation results unavailable (${response.status})`);
+  return response.json();
 }
-
-
 
 export interface EvidenceSpan {
   start_char: number;
@@ -509,9 +354,19 @@ export interface AgentExplainRequest {
   calibrated_probabilities?: Record<string, number>;
 }
 
+/** One executed node of the agent graph (what ran and what it found, not LLM reasoning) */
+export interface AgentStep {
+  node: "triage" | "retrieve" | "reason" | "ground" | "safety";
+  detail: string;
+  duration_ms: number;
+}
+
 export interface AgentExplainResponse {
   status?: string;
+  /** Mode that produced this answer: deterministic_template | llm */
   reasoning_mode?: string;
+  llm_model?: string | null;
+  agent_trace?: AgentStep[];
   /** hybrid_rrf | bm25_only | bm25_fallback_on_error */
   retrieval_mode?: string | null;
   /** Dense encoder behind Qdrant vectors, e.g. all-mpnet-base-v2 or hashed_fallback */
@@ -593,7 +448,7 @@ export interface EvaluationBenchmarkResponse {
   >;
   decision_curve_analysis: {
     threshold_points: DCAPoint[];
-    optimal_clinical_threshold_range: [number, number];
+    analysis_threshold_range: [number, number];
     dca_conclusion: string;
   };
   probast_compliance_summary: {
@@ -655,6 +510,10 @@ export interface ResultsRegistryResponse {
       clinical_bert: number;
       cross_attention: number;
     }>;
+  };
+  rq4_calibration?: {
+    temperature: number;
+    methods: Record<string, { ece_10_equal_width: number }>;
   };
   rq4_missing_modality?: {
     is_mock?: boolean;

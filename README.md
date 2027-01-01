@@ -49,7 +49,7 @@ Tổng quan hệ thống của **Hunik và cộng sự** (*JMIR Medical Informat
 ### 1.2. Mục Tiêu và Phát Hiện Chính của M-CDSS
 - **Nguyên mẫu đa phương thức:** FT-Transformer (dữ liệu bảng) + Bio_ClinicalBERT (ghi chú) dung hợp bằng cross-attention, hiệu chuẩn temperature scaling, giải trình bằng truy xuất phác đồ và neo bằng chứng vào vị trí ký tự trong ghi chú.
 - **Phát hiện chính (Phase 3, số liệu trong `results/registry.json`):** trên đoàn hệ bán tổng hợp này, dung hợp **không vượt** mô hình văn bản fine-tune và ensemble đơn giản; tín hiệu văn bản chủ yếu đến từ các con số sinh hiệu nằm trong ghi chú; dữ liệu có rất ít bệnh nhân gốc ở một số lớp.
-- **Giới hạn:** lớp giải trình dùng suy luận theo template tất định (chưa có LLM); khớp vị trí ký tự **không** đồng nghĩa với đúng về ngữ nghĩa lâm sàng; chưa ngoại kiểm, chưa khảo sát bác sĩ.
+- **Giới hạn:** lớp giải trình mặc định dùng template tất định; chế độ LLM là tuỳ chọn (xem [docs/04](docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md#6-hiện-thực-trong-mã-nguồn)) và mới được kiểm tra sơ bộ trên 34 ca do AI gán nhãn; khớp vị trí ký tự **không** đồng nghĩa với đúng về ngữ nghĩa lâm sàng; chưa ngoại kiểm, chưa khảo sát bác sĩ.
 
 ---
 

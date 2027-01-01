@@ -31,7 +31,7 @@
     + `red_flags`: Cảnh báo dấu hiệu suy hô hấp, hội chứng vành cấp hoặc đe dọa tính mạng.
   - Mỗi claim có `source_type`, `source_id`, đoạn trích và trạng thái kiểm chứng; nếu thiếu nguồn, trả `unverified` hoặc từ chối. Không trình bày suy luận nội bộ của LLM như bằng chứng lâm sàng.
 * **Đầu ra (Deliverable):** Module logic prompt trong `src/agent/diagnostic_agent.py`.
-* **Trạng thái:** `[ ] TODO`
+* **Trạng thái:** `[x]` Xong 2027-01-01 (`src/agent/diagnostic_agent.py`, test: `tests/test_agent_llm.py`)
 
 ---
 

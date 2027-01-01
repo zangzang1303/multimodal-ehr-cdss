@@ -1,18 +1,79 @@
 """
 Baseline Benchmarks API Endpoints
 Multimodal EHR CDSS - Phase 1 / Backlog 03 (Task 3.2)
+
+Every metric is the mean over seeds stored in results/registry.json, the same source the
+paper tables use, so the UI and the report cannot drift apart.
 """
 
 import json
 from pathlib import Path
+from typing import Any, Dict
+
 from fastapi import APIRouter, HTTPException
 
 router = APIRouter(prefix="/benchmarks")
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-STRICT_JSON_PATH = PROJECT_ROOT / "data" / "rebuilt_strict_results_2026-10-28.json"
-BASELINE_JSON_PATH = PROJECT_ROOT / "data" / "baseline_results.json"
-ABLATION_JSON_PATH = PROJECT_ROOT / "data" / "ablation_results.json"
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+REGISTRY_PATH = PROJECT_ROOT / "results" / "registry.json"
+
+CLASSES = ["ASTHMA", "COPD", "HEART_FAILURE", "PNEUMONIA"]
+
+# response key -> (registry model key, display name, modality)
+BASELINE_MODELS = {
+    "baseline_1_classical_tabular": ("catboost", "CatBoost", "Structured Tabular Only"),
+    "baseline_2_tabular_deep": (
+        "ft_transformer",
+        "FT-Transformer (Tabular DL)",
+        "Structured Tabular Only",
+    ),
+    "baseline_3_text_only": (
+        "bert_ft",
+        "Bio_ClinicalBERT fine-tune",
+        "Unstructured Clinical Notes Only",
+    ),
+}
+ABLATION_MODELS = {
+    "tabular_only": ("ft_transformer", "FT-Transformer (Tabular-only)", "Structured Tabular"),
+    "text_only": ("bert_frozen", "Frozen Bio_ClinicalBERT (Text-only)", "Clinical notes"),
+    "concat_fusion": ("concat_frozen", "Concat Late Fusion", "Tabular + text"),
+    "cross_attention_fusion": (
+        "xattn_frozen",
+        "Cross-Attention Gated Fusion",
+        "Tabular + text",
+    ),
+}
+
+
+def _load_registry() -> Dict[str, Any]:
+    try:
+        return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="results/registry.json not found. Run scripts/build_results_registry.py first.",
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=500, detail=f"Error reading results/registry.json: {exc}"
+        ) from exc
+
+
+def _rows(registry: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    return {row["model"]: row for row in registry["rq1_multiseed_comparison"]["models"]}
+
+
+def _metrics(row: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "macro_auroc": row["auroc_mean"],
+        "macro_auroc_sd": row["auroc_sd"],
+        "macro_auprc": row["auprc_mean"],
+        "macro_f1": row["f1_mean"],
+        "accuracy": row["accuracy_mean"],
+        "brier_score": row["brier_score_mean"],
+        "ece": row["ece_mean"],
+        "n_seeds": row["n_seeds"],
+    }
 
 
 @router.options("/baselines")
@@ -22,27 +83,36 @@ async def options_baselines():
 
 
 @router.get("/baselines")
-async def get_baseline_benchmarks():
-    """
-    Returns baseline model benchmark results from data/rebuilt_strict_results_2026-10-28.json or baseline_results.json.
-    Includes validation metadata and calibration warnings.
-    """
-    target_path = STRICT_JSON_PATH if STRICT_JSON_PATH.exists() else BASELINE_JSON_PATH
-    if target_path.exists():
-        try:
-            with open(target_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            return data
-        except Exception as e:
-            raise HTTPException(
-                status_code=500,
-                detail=f"Error reading baseline_results.json: {str(e)}",
-            )
-
-    raise HTTPException(
-        status_code=503,
-        detail="Baseline results are unavailable. Run scripts/run_baselines.py first.",
-    )
+def get_baseline_benchmarks() -> Dict[str, Any]:
+    """Test metrics of the three single-modality baselines (mean over seeds)."""
+    registry = _load_registry()
+    rows = _rows(registry)
+    results = {
+        key: {"model_type": name, "data_modality": modality, **_metrics(rows[model])}
+        for key, (model, name, modality) in BASELINE_MODELS.items()
+    }
+    best = max(results.values(), key=lambda item: item["macro_auroc"])
+    return {
+        "benchmark_metadata": {
+            "evaluation_date": registry["metadata"]["generated_at"],
+            "test_samples": registry["rq1_multiseed_comparison"]["test_n"],
+            "num_classes": len(CLASSES),
+            "classes": CLASSES,
+            "source": "results/registry.json",
+        },
+        "results": results,
+        "summary_findings": {
+            "highest_auroc_model": best["model_type"],
+            "highest_macro_auroc": best["macro_auroc"],
+            "clinical_blindspot": (
+                "Mô hình bảng không đọc được bệnh sử, còn mô hình văn bản không dùng trực tiếp "
+                "các chỉ số dạng bảng."
+            ),
+            "external_validity_warning": (
+                "Dữ liệu bán tổng hợp, cần thẩm định trên dữ liệu bệnh viện độc lập."
+            ),
+        },
+    }
 
 
 @router.options("/ablation")
@@ -52,64 +122,37 @@ async def options_ablation():
 
 
 @router.get("/ablation")
-async def get_ablation_benchmarks():
-    """
-    Returns ablation study benchmark results comparing Tabular-only, Text-only,
-    Concat Fusion, and Cross-Attention Fusion from data/ablation_results.json.
-    """
-    if ABLATION_JSON_PATH.exists():
-        try:
-            with open(ABLATION_JSON_PATH, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            # The training pipeline writes the canonical `variants` format.  Keep
-            # that artifact intact and adapt it for the evaluation dashboard.
-            if "variants" not in data:
-                return data
-            names = {
-                "tabular": ("tabular_only", "FT-Transformer (Tabular-only)", "Structured Tabular"),
-                "text": ("text_only", "Frozen Bio_ClinicalBERT (Text-only)", "Clinical notes"),
-                "concat": ("concat_fusion", "Concat Late Fusion", "Tabular + text"),
-                "cross_attention": (
-                    "cross_attention_fusion", "Cross-Attention Gated Fusion", "Tabular + text"
-                ),
-            }
-            tabular_auroc = data["variants"]["tabular"]["test"]["macro_auroc"]
-            models = {}
-            for variant, (key, name, modality) in names.items():
-                metrics = data["variants"][variant]["test"]
-                models[key] = {
-                    "id": key, "name": name, "modality": modality,
-                    **metrics,
-                    "net_gain_auroc": metrics["macro_auroc"] - tabular_auroc,
-                    "description": "Kết quả trên tập kiểm thử strict split của đợt huấn luyện hiện hành.",
-                }
-            cross = models["cross_attention_fusion"]
-            tabular = models["tabular_only"]
-            return {
-                "experiment_metadata": {
-                    "evaluation_date": data["metadata"]["generated_at"],
-                    "test_samples": data["metadata"]["split_rows"]["test"],
-                    "num_classes": 4,
-                    "split_strategy": "Strict group split",
-                    "classes": ["ASTHMA", "COPD", "HEART_FAILURE", "PNEUMONIA"],
-                },
-                "models": models,
-                "key_findings": {
-                    "auroc_gain_over_tabular": cross["net_gain_auroc"],
-                    "ece_reduction": (
-                        f"ECE: {tabular['ece']:.4f} → {cross['ece']:.4f}"
-                    ),
-                    "best_configuration": max(models.values(), key=lambda m: m["macro_auroc"])["name"],
-                    "conclusion": "Kết quả chỉ áp dụng cho tập kiểm thử strict split hiện hành.",
-                },
-            }
-        except Exception as e:
-            raise HTTPException(
-                status_code=500,
-                detail=f"Error reading ablation_results.json: {str(e)}",
-            )
-
-    raise HTTPException(
-        status_code=503,
-        detail="Ablation results are unavailable. data/ablation_results.json not found.",
-    )
+def get_ablation_benchmarks() -> Dict[str, Any]:
+    """Tabular-only, text-only, concat and cross-attention fusion (mean over seeds)."""
+    registry = _load_registry()
+    rows = _rows(registry)
+    tabular_auroc = rows["ft_transformer"]["auroc_mean"]
+    models = {
+        key: {
+            "id": key,
+            "name": name,
+            "modality": modality,
+            **_metrics(rows[model]),
+            "net_gain_auroc": round(rows[model]["auroc_mean"] - tabular_auroc, 4),
+            "description": f"Trung bình {rows[model]['n_seeds']} seed trên tập kiểm thử.",
+        }
+        for key, (model, name, modality) in ABLATION_MODELS.items()
+    }
+    cross, tabular = models["cross_attention_fusion"], models["tabular_only"]
+    return {
+        "experiment_metadata": {
+            "evaluation_date": registry["metadata"]["generated_at"],
+            "test_samples": registry["rq1_multiseed_comparison"]["test_n"],
+            "num_classes": len(CLASSES),
+            "split_strategy": "Strict group split",
+            "classes": CLASSES,
+            "source": "results/registry.json",
+        },
+        "models": models,
+        "key_findings": {
+            "auroc_gain_over_tabular": cross["net_gain_auroc"],
+            "ece_reduction": f"ECE: {tabular['ece']:.4f} → {cross['ece']:.4f}",
+            "best_configuration": max(models.values(), key=lambda m: m["macro_auroc"])["name"],
+            "conclusion": "Số liệu là trung bình nhiều seed, chỉ áp dụng cho tập kiểm thử hiện hành.",
+        },
+    }

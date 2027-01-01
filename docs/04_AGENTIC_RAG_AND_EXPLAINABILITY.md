@@ -283,3 +283,77 @@ Trả về kết quả dưới định dạng JSON duy nhất:
             "guideline_sources": [c["source"] for c in guideline_chunks]
         }
 ```
+
+---
+
+## 6. HIỆN THỰC TRONG MÃ NGUỒN
+
+Mục 1–5 là thiết kế ban đầu. Phần này mô tả những gì đang chạy sau `POST /api/v1/agent/explain`.
+
+```
+triage ──> retrieve ──> reason ──> ground ──> safety
+              ▲           ▲          │
+              │           └──────────┤ có lỗi kiểm chứng: LLM sửa bản nháp
+              └──────────────────────┘ LLM xin tra thêm phác đồ (tối đa 1 lần)
+```
+
+| Bước | Mã nguồn | Việc làm |
+| :--- | :--- | :--- |
+| `triage` | `diagnostic_agent.select_hypotheses` | Khử định danh, chọn H1/H2 từ xác suất đã hiệu chuẩn. LLM không được đổi H1/H2. |
+| `retrieve` | `retriever.py` | Truy xuất lai BM25 + Qdrant. |
+| `reason` | `diagnostic_agent.DiagnosticAgent` | LLM trả JSON theo khuôn `ReasonerOutput`, hoặc template tất định. |
+| `ground` | `DiagnosticAgent.verify` | Kiểm chứng từng mục (bảng dưới). |
+| `safety` | `safety_auditor.py` | Cờ đỏ theo luật, luôn chạy. LLM chỉ được thêm, không được bớt. |
+
+**LLM trả về gì.** Một danh sách `evidence`; mỗi mục viết theo thứ tự `quote` (trích câu) → `reading` (giải thích) → `source_id` (mã phác đồ) → `supports` (mã bệnh được ủng hộ, hoặc `NEITHER`). Model chọn phía *sau khi* đã giải thích, vì khi phải xếp thẳng vào hai danh sách ủng hộ/đối trọng, model 4B hay xếp nhầm câu phủ định. Tên khóa được đặt theo thứ tự bảng chữ cái do Ollama bắt model viết khóa theo thứ tự đó; đổi tên khóa phải giữ tính chất này (có test).
+
+**Kiểm chứng đầu ra LLM**
+
+| Nội dung LLM viết | Điều kiện giữ lại |
+| :--- | :--- |
+| Trích dẫn bệnh án | Có nguyên văn trong ghi chú đã khử định danh, không phải dòng hành chính, không gộp nhiều câu, không bị cắt khỏi câu phủ định, không dùng cho cả H1 lẫn H2, lời giải thích không mâu thuẫn với phía được chọn |
+| Mã phác đồ | Nằm trong các đoạn vừa truy xuất |
+| Xét nghiệm đề nghị | Dẫn được mã phác đồ hợp lệ |
+| Diễn giải, biện luận | Mọi con số đều có trong bệnh án, phác đồ hoặc xác suất mô hình; không nêu triệu chứng mà bệnh án phủ định (danh sách 12 triệu chứng phân biệt `_FINDINGS`); không bị cụt giữa câu |
+| Cờ đỏ LLM gợi ý | Trích dẫn hợp lệ và có nêu mối nguy |
+
+Mục bị loại được gửi lại cho LLM để sửa. Mỗi yêu cầu có tối đa 3 lượt gọi LLM và một quỹ thời gian chung; dừng sớm khi bản sửa không tốt hơn. Nếu LLM lỗi, hết giờ hoặc không có trích dẫn nào hợp lệ, hệ thống trả kết quả `deterministic_template` và ghi lý do vào `warning`. Nếu LLM đọc được bệnh án nhưng không thấy dữ kiện nào phân biệt H1 với H2, đó là câu trả lời hợp lệ: `status = "insufficient_evidence"`, giữ nguyên phần biện luận.
+
+**Bật chế độ LLM** (mặc định tắt), ví dụ với Ollama:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
+ollama pull qwen3:4b-instruct
+MCDSS_LLM_BASE_URL=http://localhost:11434/v1 MCDSS_LLM_MODEL=qwen3:4b-instruct uvicorn src.api.main:app --port 8000
+```
+
+Dùng đúng tag `qwen3:4b-instruct`: trên Ollama, `qwen3:4b` là bản *thinking*, viết phần suy nghĩ dài trước khi trả lời và chưa được thử với hệ thống này.
+
+Máy chủ nào theo chuẩn OpenAI `/chat/completions` cũng dùng được (vLLM, LM Studio, `transformers serve`). Địa chỉ ngoài mạng nội bộ bị từ chối, trừ khi đặt `MCDSS_LLM_ALLOW_REMOTE=1`. Các biến còn lại nằm trong `.env.example`.
+
+**Giới hạn:** các phép kiểm chỉ chứng minh nguồn gốc của trích dẫn, số liệu, mã phác đồ, và lời giải thích không mâu thuẫn với phía được chọn. Chúng không phát hiện được suy luận y khoa sai. Các số liệu RAG, neo bằng chứng và độ trễ đã công bố đều đo ở `deterministic_template`.
+
+**Kiểm tra sơ bộ chế độ LLM** (2027-01-01, `scripts/eval_agent_llm.py`, kết quả ở `results/agent_llm/`)
+
+Bộ thử `data/agent_llm_vignettes.json` gồm 34 ca ngắn tự soạn. Mỗi câu được gán nhãn trước khi chạy model: ủng hộ H1, ủng hộ H2 hay không phân biệt được. 20 ca `dev` đã dùng khi chỉnh tác tử. Bảng dưới chỉ tính 14 ca `test`, gán nhãn trước lần sửa cuối và không dùng để chỉnh. **Nhãn do AI gán, chưa có bác sĩ duyệt.**
+
+| 14 ca `test` | Mẫu tất định | Qwen3-0.6B | Qwen3-4B, trước khi sửa (`096424b`) | Qwen3-4B, hiện tại |
+| :--- | :--- | :--- | :--- | :--- |
+| Câu được xếp đúng phía | 25/52 (48,1%) | 27/37 (73,0%) | 19/27 (70,4%) | 52/52 |
+| Dữ kiện phân biệt được dùng tới | 89,7% | 63,8% | 56,3% | 89,7% |
+| Ca phải lùi về mẫu | – | 1/14 | 3/14 | 0/14 |
+| Trích dẫn không có trong bệnh án ở bản nháp đầu (đều bị lọc) | – | 6/55 | 0/50 | 0/60 |
+| Cờ đỏ LLM gợi ý: đúng / thừa | – | 0 / 4 | 2 / 11 | 2 / 4 |
+| Thời gian trung vị mỗi ca | < 0,1 s | 6,9 s | 33,4 s | 27,2 s |
+
+Tỷ lệ đúng phía và dữ kiện dùng tới chỉ tính trên các ca LLM trả lời được. Mẫu tất định liệt kê câu luân phiên hai cột nên khoảng 50% là mức ngẫu nhiên. 52/52 không có nghĩa là không sai: bộ thử nhỏ, câu ngắn và rõ nghĩa (với cỡ mẫu này, tỷ lệ sai thật vẫn có thể tới khoảng 6%). Đo bằng Ollama 0.40.26, model nén Q4_K_M, GPU RTX 3050 Ti Laptop 4 GB (bản 4B chạy 36% trên CPU).
+
+Trên 24 ghi chú hold-out dài nhất, bản 4B trả lời được cả 24 ca, trung vị 63 s, lâu nhất 76 s. Phần lớn ghi chú này nói về bệnh khác. AI đọc lại thấy ít nhất 7/24 câu trả lời có một ý sai rõ ràng. Các kiểu sai còn lại:
+
+- Hiểu sai thuật ngữ hoặc kiến thức: gọi tràn dịch màng phổi là "phù màng phế quản"; gọi song cầu Gram dương trong đờm là liên cầu nhóm A.
+- Suy diễn quá mức: coi SpO2 càng thấp thì càng nghiêng về suy tim; coi giảm khả năng đi bộ không phải đặc điểm của COPD.
+- Thêm chi tiết không có trong bệnh án: "khởi phát sau sinh" ở một bệnh nhân đang mang thai.
+- Báo động thừa: coi sốt cao hay NT-proBNP cao là cờ đỏ.
+- Lời văn: có ca vẫn trả lời bằng tiếng Anh, một ca lẫn chữ Hán, đôi khi đề nghị lại xét nghiệm đã có.
+
+Vì vậy chế độ LLM chỉ phù hợp để trình diễn và nghiên cứu. Chưa dùng kết quả này làm bằng chứng về độ đúng lâm sàng; bước còn thiếu là bác sĩ gán nhãn và chấm phần diễn giải.

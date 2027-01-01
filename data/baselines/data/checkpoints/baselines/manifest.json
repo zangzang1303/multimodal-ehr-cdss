@@ -1,0 +1,82 @@
+{
+  "source": "scripts/run_research_experiments.py rq1, seed 42 (data/processed_rebuilt_strict)",
+  "preprocessing": {
+    "numerical_features": [
+      "age",
+      "systolic_bp",
+      "diastolic_bp",
+      "heart_rate",
+      "respiratory_rate",
+      "spo2",
+      "temperature",
+      "wbc_count",
+      "crp"
+    ],
+    "categorical_features": [
+      "gender",
+      "smoking_status",
+      "history_hypertension",
+      "history_diabetes"
+    ],
+    "category_values": {
+      "gender": [
+        "M",
+        "F",
+        "OTHER"
+      ],
+      "smoking_status": [
+        "NEVER",
+        "FORMER",
+        "CURRENT"
+      ],
+      "history_hypertension": [
+        "0",
+        "1"
+      ],
+      "history_diabetes": [
+        "0",
+        "1"
+      ]
+    },
+    "scaler_mean": [
+      62.88280701754386,
+      118.99319294176604,
+      80.16856137459739,
+      80.14708771555047,
+      14.362315795630739,
+      89.64912284717225,
+      37.38842100979989,
+      7.153855700409204,
+      13.902670981225215
+    ],
+    "scaler_scale": [
+      31.844792780113547,
+      12.897034195776722,
+      6.307577762131029,
+      11.019960529880922,
+      1.3696065149096928,
+      8.5048807985516,
+      0.6586316841239346,
+      1.7734939386047062,
+      10.968470729482823
+    ]
+  },
+  "classical_tabular": {
+    "file": "catboost_seed42.joblib",
+    "model": "catboost",
+    "temperature": 0.9270161390304565,
+    "sha256": "27764cbd9c3a94f3392a9285b8c251d730e6ee23aded00175f151583594c6ebe"
+  },
+  "tabular_deep": {
+    "file": "ft_transformer_seed42.pt",
+    "model": "ft_transformer",
+    "temperature": 1.4241572618484497,
+    "sha256": "9ca34d60bae85f443a9692cd0a0e24ada3bab11d6f7558aeca0f8b28d08762b1"
+  },
+  "text_only": {
+    "file": "bert_ft_seed42.pt",
+    "model": "bert_ft",
+    "temperature": 1.2761154174804688,
+    "sha256": "8f7da75c500a4e24a7c2ae3e2e3dd29ae8943b2d05ca4504353b838baff59a48"
+  }
+}

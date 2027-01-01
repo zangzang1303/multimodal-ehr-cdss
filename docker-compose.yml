@@ -47,6 +47,14 @@ services:
       - QDRANT_PORT=6333
       - QDRANT_URL=http://qdrant:6333
       - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://frontend:3000}
+      # Optional LLM reasoner for /agent/explain (see .env.example); empty = deterministic template
+      - MCDSS_LLM_BASE_URL=${MCDSS_LLM_BASE_URL:-}
+      - MCDSS_LLM_MODEL=${MCDSS_LLM_MODEL:-}
+      - MCDSS_LLM_API_KEY=${MCDSS_LLM_API_KEY:-}
+      - MCDSS_LLM_ALLOW_REMOTE=${MCDSS_LLM_ALLOW_REMOTE:-0}
+      - MCDSS_LLM_TIMEOUT_S=${MCDSS_LLM_TIMEOUT_S:-90}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/app/data:ro
       - ./configs:/app/configs:ro

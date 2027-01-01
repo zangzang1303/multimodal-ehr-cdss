@@ -35,7 +35,7 @@ async def get_clinical_evaluation_benchmark() -> Dict[str, Any]:
             "prevalence_per_class": 0.25,
             "validation_standard": "TRIPOD-AI reporting framework; PROBAST not independently assessed",
         },
-        # Filled exclusively from results/registry.json and data/ablation_results.json below;
+        # Filled exclusively from results/registry.json below;
         # no metric is hard-coded in source (Phase 3 rule: one source of truth).
         "model_benchmarks": {},
         "decision_curve_analysis": {
@@ -52,7 +52,7 @@ async def get_clinical_evaluation_benchmark() -> Dict[str, Any]:
         },
     }
 
-    ablation = await get_ablation_benchmarks()
+    ablation = get_ablation_benchmarks()
     models = ablation["models"]
     result["evaluation_metadata"]["test_samples"] = ablation["experiment_metadata"]["test_samples"]
     dca = evaluate_holdout_dca()

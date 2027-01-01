@@ -165,7 +165,7 @@ def tab_robustness(reg) -> None:
              "Kịch bản & " + " & ".join(m[1] for m in models) + r" \\ \midrule"]
     for s in rob["scenarios"]:
         row = rob["by_model"][s["scenario"]]
-        lines.append(s["label"] + " & " + " & ".join(f3(row.get(m, {}).get("mean")) for m, _ in models) + r" \\")
+        lines.append(s["label"].replace("%", r"\%") + " & " + " & ".join(f3(row.get(m, {}).get("mean")) for m, _ in models) + r" \\")
     lines += [r"\bottomrule\end{tabular}\end{table}", ""]
     write("tab_robustness.tex", "\n".join(lines))
 
@@ -267,7 +267,23 @@ def macros(reg) -> None:
     if prov:
         add("testSourcePatients", str(prov["test"]["distinct_source_patients"]))
         add("allSourcePatients", str(sum(prov[s]["distinct_source_patients"] for s in ("train", "val", "test"))))
-    rag = reg.get("rag", {}).get("grounding_audit_50_cases", {})
+    rag_all = reg.get("rag", {})
+    modes = rag_all.get("modes", {})
+    for mode, tag in (("hybrid_rrf", ""), ("dense_only", "Dense"), ("bm25_only", "Bm")):
+        m = modes.get(mode)
+        if m:
+            add(f"rag{tag}RecallOne", f"{m['recall_at_1']:.3f}")
+            add(f"rag{tag}RecallThree", f"{m['recall_at_3']:.3f}")
+            add(f"rag{tag}RecallFive", f"{m['recall_at_5']:.3f}")
+            add(f"rag{tag}MRR", f"{m['mrr']:.3f}")
+            add(f"rag{tag}NDCG", f"{m['ndcg_at_5']:.3f}")
+    if rag_all.get("query_count") is not None:
+        add("ragQueries", str(rag_all["query_count"]))
+    if rag_all.get("cohens_kappa") is not None:
+        add("ragKappa", f"{rag_all['cohens_kappa']:.3f}")
+    if rag_all.get("corpus_size_chunks") is not None:
+        add("ragChunks", str(rag_all["corpus_size_chunks"]))
+    rag = rag_all.get("grounding_audit_50_cases", {})
     if rag:
         add("ragCases", str(rag.get("cases_tested")))
         add("ragClaims", str(rag.get("total_genuine_claims")))
@@ -275,6 +291,17 @@ def macros(reg) -> None:
         add("ragSpanMatch", f"{rag.get('span_substring_match_rate', 0):.2f}")
         add("ragProbes", f"{rag.get('rejected_out_of_note_probes')}/{rag.get('injected_out_of_note_probes')}")
         add("ragNotesSource", str(rag.get("notes_source_path", "")).replace("_", "\\_"))
+        if rag.get("manual_semantic_precision_20_spans") is not None:
+            checked_n = int(rag.get("sampled_20_spans_checked", 20))
+            verified_n = int(
+                rag.get(
+                    "manual_semantic_verified_count",
+                    round(rag["manual_semantic_precision_20_spans"] * checked_n),
+                )
+            )
+            add("ragManualChecked", str(checked_n))
+            add("ragManualVerified", str(verified_n))
+            add("ragManualPrecision", f"{rag['manual_semantic_precision_20_spans'] * 100:.1f}\\%")
     lat = reg.get("latency", {}).get("endpoints", {})
     for ep, tag in (("/api/v1/predict/multimodal", "Multimodal"), ("/api/v1/predict/baseline", "Baseline"),
                     ("/api/v1/agent/explain", "Explain")):

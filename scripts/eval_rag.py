@@ -22,14 +22,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
-import pandas as pd
 from qdrant_client import QdrantClient
 
-from src.agent.evidence_grounder import EvidenceGrounder
 from src.agent.knowledge_ingest import ClinicalKnowledgeIngestor
 from src.agent.retriever import HybridGuidelineRetriever, _hashed_dense_fallback, load_extended_guideline_corpus
-from src.api.routes.agent_chat import explain_clinical_case
-from src.api.schemas import AgentExplainRequest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -59,15 +55,26 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _cosine_similarity(u: List[float], v: List[float]) -> float:
+    nu = math.sqrt(sum(x * x for x in u))
+    nv = math.sqrt(sum(y * y for y in v))
+    if nu <= 0 or nv <= 0 or len(u) != len(v):
+        return 0.0
+    return sum(x * y for x, y in zip(u, v)) / (nu * nv)
+
+
 def verify_qdrant_collection_sync(
     qdrant_client: QdrantClient,
     collection_name: str,
     corpus: List[Dict[str, Any]],
+    semantic_embedding_fn: Any = None,
+    dense_model_name: str | None = None,
 ) -> Dict[str, Any]:
     """
     Read-only verification of collection dim (768), chunk_id set parity,
-    text_content SHA-256 parity, and 8 provenance metadata fields against data/guidelines/*.json.
-    Does NOT verify semantic embedding quality when deterministic hashed fallback vectors are active.
+    text_content SHA-256 parity, 8 provenance metadata fields, and (when
+    semantic_embedding_fn is provided) exact 768-D vector parity (cos >= 0.999)
+    against data/guidelines/*.json.
     """
     info = qdrant_client.get_collection(collection_name)
     vec_dim = getattr(getattr(getattr(info, "config", None), "params", None), "vectors", None)
@@ -80,6 +87,7 @@ def verify_qdrant_collection_sync(
 
     qdrant_by_id: Dict[str, str] = {}
     qdrant_payloads: Dict[str, Dict[str, Any]] = {}
+    qdrant_vectors: Dict[str, List[float]] = {}
     next_offset = None
     while True:
         records, next_offset = qdrant_client.scroll(
@@ -87,7 +95,7 @@ def verify_qdrant_collection_sync(
             limit=100,
             offset=next_offset,
             with_payload=True,
-            with_vectors=False,
+            with_vectors=bool(semantic_embedding_fn is not None),
         )
         for rec in records:
             payload = rec.payload or {}
@@ -96,6 +104,8 @@ def verify_qdrant_collection_sync(
                 cid_str = str(cid)
                 qdrant_by_id[cid_str] = _sha256_text(str(payload.get("text_content", "")))
                 qdrant_payloads[cid_str] = payload
+                if semantic_embedding_fn is not None and isinstance(rec.vector, list):
+                    qdrant_vectors[cid_str] = [float(x) for x in rec.vector]
         if next_offset is None:
             break
 
@@ -137,7 +147,37 @@ def verify_qdrant_collection_sync(
             "eval_rag.py is strictly read-only on remote Qdrant; run `python src/agent/knowledge_ingest.py` explicitly."
         )
 
+    semantics_verified = False
+    if semantic_embedding_fn is not None:
+        vector_mismatches = []
+        for c in corpus:
+            cid = str(c["chunk_id"])
+            stored_vec = qdrant_vectors.get(cid)
+            expected_vec = semantic_embedding_fn(str(c.get("text_content", "")))
+            cos = _cosine_similarity(stored_vec or [], expected_vec)
+            if cos < 0.999:
+                vector_mismatches.append((cid, round(cos, 6)))
+        if vector_mismatches:
+            raise RuntimeError(
+                f"Qdrant vectors do NOT match semantic encoder '{dense_model_name}': "
+                f"mismatches={vector_mismatches[:5]}. Run `MCDSS_USE_ST_ENCODER=1 python src/agent/knowledge_ingest.py`."
+            )
+        semantics_verified = True
+
     metadata_matched_chunks = len(set(disk_payloads).intersection(qdrant_payloads))
+    model_label = dense_model_name or "sentence-transformers/all-mpnet-base-v2"
+    scope_note = (
+        f"Read-only check verified 768-D vector dimension, {len(disk_by_id)}/{len(disk_by_id)} chunk_id set, "
+        f"text_content SHA-256, 8 provenance metadata fields, and exact vector parity (cos >= 0.999) "
+        f"against {model_label}."
+        if semantics_verified
+        else (
+            "Read-only check verified 768-D vector dimension, chunk_id set, text_content SHA-256, "
+            "and 8 provenance metadata fields against data/guidelines/*.json; it does NOT verify "
+            "semantic embedding quality because offline deterministic 768-D hashed fallback vectors "
+            "are active instead of all-mpnet-base-v2."
+        )
+    )
     return {
         "qdrant_points_count": info.points_count,
         "qdrant_vector_dim": actual_dim,
@@ -147,13 +187,8 @@ def verify_qdrant_collection_sync(
         "qdrant_content_sha256_match_count": len(disk_by_id) - len(content_mismatches),
         "qdrant_metadata_match_count": metadata_matched_chunks,
         "qdrant_checked_metadata_fields": CHECKED_METADATA_FIELDS,
-        "qdrant_vector_semantics_verified": False,
-        "qdrant_sync_scope_note": (
-            "Read-only check verified 768-D vector dimension, chunk_id set, text_content SHA-256, "
-            "and 8 provenance metadata fields against data/guidelines/*.json; it does NOT verify "
-            "semantic embedding quality because offline deterministic 768-D hashed fallback vectors "
-            "are active instead of all-mpnet-base-v2."
-        ),
+        "qdrant_vector_semantics_verified": semantics_verified,
+        "qdrant_sync_scope_note": scope_note,
     }
 
 
@@ -250,6 +285,12 @@ def evaluate_grounding_on_test_notes(
     string probe rejection via EvidenceGrounder. Records exact hold-out dataset provenance and
     never silently pads with synthetic template notes unless --allow-synthetic-note-fallback is set.
     """
+    import pandas as pd
+
+    from src.agent.evidence_grounder import EvidenceGrounder
+    from src.api.routes.agent_chat import explain_clinical_case
+    from src.api.schemas import AgentExplainRequest
+
     grounder = EvidenceGrounder(fuzzy_threshold=0.88)
     strict_parquet = REPO_ROOT / "data" / "processed_rebuilt_strict" / "test.parquet"
     legacy_parquet = REPO_ROOT / "data" / "processed" / "test.parquet"
@@ -382,9 +423,39 @@ def evaluate_grounding_on_test_notes(
     return audit_summary, manual_audit_samples
 
 
+def _load_existing_grounding_audit(results_dir: Path) -> Dict[str, Any]:
+    for candidate in (results_dir / "rag_evaluation_report.json", results_dir / "registry.json"):
+        if candidate.exists():
+            data = json.loads(candidate.read_text(encoding="utf-8"))
+            rag_block = data.get("rag", data)
+            existing = rag_block.get("grounding_audit_50_cases")
+            if isinstance(existing, dict) and existing:
+                return existing
+    raise FileNotFoundError(
+        "--retrieval-only requires an existing grounding_audit_50_cases block in "
+        "results/rag_evaluation_report.json or results/registry.json."
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Read-only evaluation of Agentic RAG & Grounding (RQ5).")
     parser.add_argument("--qdrant-url", default=None, help="Live Qdrant HTTP URL (defaults to QDRANT_URL env).")
+    parser.add_argument("--qdrant-path", default=None, help="Persistent local embedded Qdrant directory.")
+    parser.add_argument(
+        "--use-st-encoder",
+        action="store_true",
+        help="Use cached SentenceTransformer semantic encoder instead of deterministic hashed fallback.",
+    )
+    parser.add_argument(
+        "--dense-model",
+        default="sentence-transformers/all-mpnet-base-v2",
+        help="SentenceTransformer model name when --use-st-encoder is set.",
+    )
+    parser.add_argument(
+        "--retrieval-only",
+        action="store_true",
+        help="Re-run Qdrant/BM25/RRF retrieval evaluation while preserving existing grounding_audit_50_cases and manual audit.",
+    )
     parser.add_argument(
         "--allow-synthetic-note-fallback",
         action="store_true",
@@ -392,26 +463,64 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    os.environ.pop("MCDSS_USE_ST_ENCODER", None)
+    if not args.use_st_encoder:
+        os.environ.pop("MCDSS_USE_ST_ENCODER", None)
     queries_path = REPO_ROOT / "data" / "retrieval_queries_member3.json"
     queries = json.loads(queries_path.read_text(encoding="utf-8"))
 
     corpus = load_extended_guideline_corpus()
     all_chunk_ids = [c["chunk_id"] for c in corpus]
 
+    if args.use_st_encoder:
+        from sentence_transformers import SentenceTransformer
+
+        st_encoder = SentenceTransformer(args.dense_model, local_files_only=True)
+        dense_fn = lambda txt: st_encoder.encode(txt, normalize_embeddings=True).tolist()
+        semantic_fn = dense_fn
+        dense_encoder_label = args.dense_model
+        dense_is_semantic = True
+    else:
+        dense_fn = lambda txt: _hashed_dense_fallback(txt, dim=768)
+        semantic_fn = None
+        dense_encoder_label = "768d_hashed_deterministic_cpu_fallback (all-mpnet-base-v2 offline unavailable)"
+        dense_is_semantic = False
+
     resolved_url = args.qdrant_url or os.getenv("QDRANT_URL")
     if resolved_url:
         qdrant_client = QdrantClient(url=resolved_url, timeout=5)
         qdrant_target = resolved_url
-        sync_info = verify_qdrant_collection_sync(qdrant_client, "clinical_guidelines", corpus)
+        sync_info = verify_qdrant_collection_sync(
+            qdrant_client,
+            "clinical_guidelines",
+            corpus,
+            semantic_embedding_fn=semantic_fn,
+            dense_model_name=args.dense_model if args.use_st_encoder else None,
+        )
+    elif args.qdrant_path:
+        qdrant_client = QdrantClient(path=args.qdrant_path)
+        qdrant_target = f"local_embedded:{args.qdrant_path}"
+        sync_info = verify_qdrant_collection_sync(
+            qdrant_client,
+            "clinical_guidelines",
+            corpus,
+            semantic_embedding_fn=semantic_fn,
+            dense_model_name=args.dense_model if args.use_st_encoder else None,
+        )
     else:
         qdrant_client = QdrantClient(":memory:")
         qdrant_target = "in_memory_ephemeral"
-        ingestor = ClinicalKnowledgeIngestor(qdrant_client=qdrant_client)
+        if args.use_st_encoder:
+            os.environ["MCDSS_USE_ST_ENCODER"] = "1"
+        ingestor = ClinicalKnowledgeIngestor(qdrant_client=qdrant_client, embedding_model_name=args.dense_model)
         ingestor.ingest(guidelines_dir="data/guidelines", recreate_collection=True)
-        sync_info = verify_qdrant_collection_sync(qdrant_client, "clinical_guidelines", corpus)
+        sync_info = verify_qdrant_collection_sync(
+            qdrant_client,
+            "clinical_guidelines",
+            corpus,
+            semantic_embedding_fn=semantic_fn,
+            dense_model_name=args.dense_model if args.use_st_encoder else None,
+        )
 
-    dense_fn = lambda txt: _hashed_dense_fallback(txt, dim=768)
     dense_lists = [
         dense_only_retrieve(qdrant_client, "clinical_guidelines", q["query"], dense_fn, top_k=10)
         for q in queries
@@ -439,28 +548,40 @@ def main() -> None:
 
     gt_sets = [set(q["relevant_chunk_ids"]) for q in queries]
     kappa = compute_cohens_kappa(queries, all_chunk_ids)
-    grounding_audit, manual_samples = evaluate_grounding_on_test_notes(
-        n_cases=50,
-        allow_synthetic_note_fallback=args.allow_synthetic_note_fallback,
-    )
 
     results_dir = REPO_ROOT / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
-    manual_audit_path = results_dir / "grounding_manual_audit_20_samples.json"
-    manual_audit_path.write_text(
-        json.dumps(
-            {
-                "instructions": (
-                    "Review each grounded span from explain_clinical_case() against note_excerpt and "
-                    "set human_verified=true/false manually before reporting manual semantic precision."
-                ),
-                "samples": manual_samples,
-            },
-            ensure_ascii=False,
-            indent=2,
+    if args.retrieval_only:
+        grounding_audit = _load_existing_grounding_audit(results_dir)
+    else:
+        grounding_audit, manual_samples = evaluate_grounding_on_test_notes(
+            n_cases=50,
+            allow_synthetic_note_fallback=args.allow_synthetic_note_fallback,
         )
-        + "\n",
-        encoding="utf-8",
+        manual_audit_path = results_dir / "grounding_manual_audit_20_samples.json"
+        manual_audit_path.write_text(
+            json.dumps(
+                {
+                    "instructions": (
+                        "Review each grounded span from explain_clinical_case() against note_excerpt and "
+                        "set human_verified=true/false manually before reporting manual semantic precision."
+                    ),
+                    "samples": manual_samples,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    retrieval_scope_note = (
+        f"Recall/MRR/nDCG metrics reflect Qdrant RRF ({qdrant_target}) using cached semantic encoder {args.dense_model}."
+        if args.use_st_encoder
+        else (
+            "Recall/MRR/nDCG metrics reflect live Qdrant RRF using deterministic 768-D hashed "
+            "fallback vectors (all-mpnet-base-v2 offline unavailable), NOT a real semantic encoder."
+        )
     )
 
     rag_report = {
@@ -478,12 +599,9 @@ def main() -> None:
         "qdrant_sync_scope_note": sync_info["qdrant_sync_scope_note"],
         "corpus_size_chunks": len(corpus),
         "ingested_guideline_json_chunks": sync_info["qdrant_points_count"],
-        "dense_encoder": "768d_hashed_deterministic_cpu_fallback (all-mpnet-base-v2 offline unavailable)",
-        "dense_encoder_is_semantic_model": False,
-        "retrieval_scope_note": (
-            "Recall/MRR/nDCG metrics reflect live Qdrant RRF using deterministic 768-D hashed "
-            "fallback vectors (all-mpnet-base-v2 offline unavailable), NOT a real semantic encoder."
-        ),
+        "dense_encoder": dense_encoder_label,
+        "dense_encoder_is_semantic_model": dense_is_semantic,
+        "retrieval_scope_note": retrieval_scope_note,
         "query_count": len(queries),
         "cohens_kappa": kappa,
         "modes": {
