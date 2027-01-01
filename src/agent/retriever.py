@@ -243,6 +243,11 @@ class HybridGuidelineRetriever:
             self.embedding_fn = _hashed_dense_fallback
             self.embedding_mode = "hashed_fallback"
 
+    @property
+    def dense_encoder(self) -> Optional[str]:
+        """Label of the encoder behind the dense branch (None when there is no dense branch)."""
+        return None if self.embedding_mode == "none" else self.embedding_mode
+
     def _tokenize(self, text: str) -> List[str]:
         """Simple lower-case word tokenizer."""
         return re.findall(r"\w+", text.lower())
@@ -335,6 +340,7 @@ class HybridGuidelineRetriever:
 
         self.last_retrieval_metadata = {
             "mode": "hybrid_rrf" if dense else ("bm25_fallback_on_error" if dense_error else "bm25_only"),
+            "dense_encoder": self.dense_encoder,
             "qdrant_configured": self.qdrant_client is not None,
             "dense_hit_count": len(dense),
             "dense_error": dense_error,

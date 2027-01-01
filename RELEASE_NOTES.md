@@ -30,5 +30,5 @@
 ## Việc còn mở trước khi gắn tag
 - [ ] Nhóm duyệt phạm vi phát hành (dữ liệu xử lý có công khai hay không).
 - [ ] Docker clean-run trên máy thứ hai với `MCDSS_INSTALL_ML=1` (strict smoke test `/predict/multimodal` = 200).
-- [ ] Chấm thủ công 20 đoạn grounding (`results/grounding_manual_audit_20_samples.json`).
+- [x] Chấm thủ công 20 đoạn grounding (`results/grounding_manual_audit_20_samples.json` — đạt **17/20 (85,0%)** theo rubric cân bằng; loại 3 đoạn lỗi tách câu `Mrs.` / nhiễu ghi chú tiêu hóa MTSamples ở `PT-AUDIT-003`).
 - [ ] Biên dịch PDF bài báo trên máy có TeX (Overleaf) và kiểm tra lỗi.

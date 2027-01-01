@@ -91,7 +91,7 @@ export default function DiagnosticCard({
         setExplainData(null);
         setExplainError(null);
         if (!notes || notes.trim().length < 5) {
-            setExplainError("Cần nhập ghi chú bệnh án trước khi đối chiếu chứng cứ.");
+            setExplainError("Lần dự đoán này không dùng ghi chú nên không có chứng cứ để đối chiếu.");
             return;
         }
 
@@ -375,7 +375,14 @@ export default function DiagnosticCard({
                         )}
                     </button>
 
-                    {showStreamDetails && (
+                    {showStreamDetails && !result.modality_streams.multimodal_fusion && (
+                        <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                            Đang che một phương thức: kết quả trên chỉ dựa vào{" "}
+                            {result.modality_streams.text_stream ? "ghi chú lâm sàng" : "bảng số"}, nên
+                            không có so sánh giữa các phương thức.
+                        </p>
+                    )}
+                    {showStreamDetails && result.modality_streams.multimodal_fusion && (
                         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 animate-in fade-in duration-200">
                             {/* Tabular Stream */}
                             <div className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">

@@ -237,6 +237,13 @@ class PatientInferenceRequest(BaseModel):
         description="Unstructured clinical notes / free text",
         examples=["Patient presents with cough and dyspnea..."],
     )
+    missing_modality: Optional[Literal["text", "tabular"]] = Field(
+        default=None,
+        description=(
+            "RQ4 demo: modality to mask on the server. The masked input is replaced by a neutral "
+            "representation, so the values sent for it are ignored."
+        ),
+    )
 
 
 class PatientInferenceResponse(BaseModel):

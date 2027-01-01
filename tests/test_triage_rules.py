@@ -2,6 +2,7 @@
 
 import pytest
 
+from src.agent.diagnostic_agent import SENTENCE_BOUNDARY
 from src.agent.triage_rules import build_guideline_query, detect_red_flags
 
 
@@ -27,3 +28,8 @@ def test_guideline_query_uses_vietnamese_disease_names():
 )
 def test_red_flags(note, expected):
     assert len(detect_red_flags(note)) == expected
+
+
+def test_sentence_boundary_keeps_titles_and_decimals():
+    parts = [p.strip() for p in SENTENCE_BOUNDARY.split("Seen by Mrs. Lan. Temp 37.5 C. Stable")]
+    assert parts == ["Seen by Mrs. Lan", "Temp 37.5 C", "Stable"]

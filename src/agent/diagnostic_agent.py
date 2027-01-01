@@ -37,9 +37,12 @@ DISEASE_DISPLAY_NAMES: Dict[str, str] = {
     "COMMUNITY_ACQUIRED_PNEUMONIA": "Viêm phổi mắc phải cộng đồng (CAP)",
 }
 
-# The grounding audit in results/registry.json was measured with this split; changing it means
-# rerunning scripts/eval_rag.py.
-_SENTENCE_BOUNDARY = re.compile(r"\r?\n|(?<!\d)\.(?!\d)")
+# Sentence ends: newline, or a full stop that is neither inside a number nor after a title.
+# The grounding audit in results/registry.json (199/200) predates the title rule. A rerun gives 198/200:
+# one note repeats a sentence, and the grounder keeps a repeated quote once.
+SENTENCE_BOUNDARY = re.compile(
+    r"\r?\n|(?<!\d)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bBS)(?<!\bThS)(?<!\bTS)\.(?!\d)"
+)
 _ADMIN_TOKENS = (
     "CLINICAL ENCOUNTER NOTE",
     "ELECTRONIC HEALTH RECORD",
@@ -162,7 +165,7 @@ def is_admin_line(line: str) -> bool:
 
 def template_claims(note: str) -> List[Dict[str, Any]]:
     """First clinical sentences of the note, alternately listed under each hypothesis."""
-    sentences = [part.strip() for part in _SENTENCE_BOUNDARY.split(note)]
+    sentences = [part.strip() for part in SENTENCE_BOUNDARY.split(note)]
     chosen = [s for s in sentences if len(s) >= 15 and not is_admin_line(s)]
     if not chosen:
         chosen = [s for s in sentences if len(s) > 10]
@@ -476,7 +479,7 @@ class DiagnosticAgent:
             problem = None
             if span is None:
                 problem = "không có nguyên văn trong bệnh án"
-            elif sum(bool(s.strip()) for s in _SENTENCE_BOUNDARY.split(quote)) > MAX_SENTENCES_PER_QUOTE:
+            elif sum(bool(s.strip()) for s in SENTENCE_BOUNDARY.split(quote)) > MAX_SENTENCES_PER_QUOTE:
                 problem = "gộp nhiều câu; mỗi trích dẫn chỉ gồm một câu"
             elif is_admin_line(quote):
                 problem = "là dòng hành chính, không phải dữ kiện lâm sàng"

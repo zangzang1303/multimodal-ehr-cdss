@@ -3469,8 +3469,8 @@
   },
   "rag": {
     "is_mock": false,
-    "evaluated_at": "2026-11-23T10:48:08.373260+00:00",
-    "qdrant_target": "in_memory_ephemeral",
+    "evaluated_at": "2026-11-28T13:00:31.283180+00:00",
+    "qdrant_target": "local_embedded:data/vector_store/qdrant",
     "qdrant_points_count": 64,
     "qdrant_vector_dim_verified": 768,
     "qdrant_corpus_sync_verified": true,
@@ -3487,22 +3487,22 @@
       "evidence_level",
       "source_verified"
     ],
-    "qdrant_vector_semantics_verified": false,
-    "qdrant_sync_scope_note": "Read-only check verified 768-D vector dimension, chunk_id set, text_content SHA-256, and 8 provenance metadata fields against data/guidelines/*.json; it does NOT verify semantic embedding quality because offline deterministic 768-D hashed fallback vectors are active instead of all-mpnet-base-v2.",
+    "qdrant_vector_semantics_verified": true,
+    "qdrant_sync_scope_note": "Read-only check verified 768-D vector dimension, 64/64 chunk_id set, text_content SHA-256, 8 provenance metadata fields, and exact vector parity (cos >= 0.999) against sentence-transformers/all-mpnet-base-v2.",
     "corpus_size_chunks": 64,
     "ingested_guideline_json_chunks": 64,
-    "dense_encoder": "768d_hashed_deterministic_cpu_fallback (all-mpnet-base-v2 offline unavailable)",
-    "dense_encoder_is_semantic_model": false,
-    "retrieval_scope_note": "Recall/MRR/nDCG metrics reflect live Qdrant RRF using deterministic 768-D hashed fallback vectors (all-mpnet-base-v2 offline unavailable), NOT a real semantic encoder.",
+    "dense_encoder": "sentence-transformers/all-mpnet-base-v2",
+    "dense_encoder_is_semantic_model": true,
+    "retrieval_scope_note": "Recall/MRR/nDCG metrics reflect Qdrant RRF (local_embedded:data/vector_store/qdrant) using cached semantic encoder sentence-transformers/all-mpnet-base-v2.",
     "query_count": 60,
     "cohens_kappa": 0.9449,
     "modes": {
       "dense_only": {
-        "recall_at_1": 0.7833,
-        "recall_at_3": 0.9167,
-        "recall_at_5": 0.9833,
-        "mrr": 0.8688,
-        "ndcg_at_5": 0.8729
+        "recall_at_1": 0.55,
+        "recall_at_3": 0.6333,
+        "recall_at_5": 0.6833,
+        "mrr": 0.6103,
+        "ndcg_at_5": 0.5878
       },
       "bm25_only": {
         "recall_at_1": 0.9,
@@ -3512,11 +3512,11 @@
         "ndcg_at_5": 0.9367
       },
       "hybrid_rrf": {
-        "recall_at_1": 0.9,
-        "recall_at_3": 0.95,
-        "recall_at_5": 1.0,
-        "mrr": 0.9319,
-        "ndcg_at_5": 0.9354
+        "recall_at_1": 0.7,
+        "recall_at_3": 0.8833,
+        "recall_at_5": 0.9667,
+        "mrr": 0.7914,
+        "ndcg_at_5": 0.8016
       }
     },
     "grounding_audit_50_cases": {
@@ -3536,10 +3536,11 @@
       "rejected_out_of_note_probes": 50,
       "out_of_note_probe_rejection_rate": 1.0,
       "span_substring_match_rate": 1.0,
-      "manual_semantic_precision_20_spans": null,
-      "manual_semantic_audit_status": "pending_human_review",
+      "manual_semantic_precision_20_spans": 0.85,
+      "manual_semantic_audit_status": "completed",
       "manual_audit_sample_file": "results/grounding_manual_audit_20_samples.json",
-      "sampled_20_spans_checked": 0,
+      "sampled_20_spans_checked": 20,
+      "manual_semantic_verified_count": 17,
       "exported_samples_for_review": 20
     }
   },

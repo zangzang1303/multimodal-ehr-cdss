@@ -149,6 +149,61 @@ const NUMERICAL_FIELDS: FieldMeta[] = [
   },
 ];
 
+/**
+ * Hai ca mẫu dựng lại theo khung ghi chú của bộ dữ liệu, không phải bản ghi gốc. Họ tên, CCCD,
+ * BHYT và số điện thoại là dữ liệu giả.
+ *
+ * Lưu ý: mô hình hiện tại rất nhạy với giờ khám. Giờ chẵn (00:00, 08:00...) đẩy kết quả về COPD,
+ * nhiều khả năng do bản ghi COPD lấy ngày không kèm giờ khi tạo dữ liệu. Đổi giờ ở đây sẽ đổi kết quả.
+ */
+const CASE_1_NOTE = `CLINICAL ENCOUNTER NOTE - BỆNH VIỆN THỐNG NHẤT
+Patient ID: PT-0044 | Encounter ID: ENC-0044
+Patient Name: Đặng Thu Mai | Gender: F | Age: 18
+SSN: 012345678901 | Insurance: DN412345678901 | Phone: 0912345678
+Date of Service: 12/05/1984 14:35 | Physician: BS. Nguyễn Văn An
+----------------------------------------------------------------------
+CHIEF COMPLAINT:
+Patient Đặng Thu Mai presents for evaluation of acute/subacute respiratory condition.
+
+HISTORY OF PRESENT ILLNESS:
+Patient 18yo presents on 12/05/1984 with cough, shortness of breath, and fatigue.
+
+PHYSICAL EXAMINATION:
+BP: 106.2/78.0 mmHg, HR: 70.6 bpm, SpO2: 97.3%.
+
+MEDICATIONS:
+Inhalers and cardiovascular medications as prescribed.
+
+Diagnostic assessment withheld from model input.`;
+
+const CASE_2_NOTE = `ELECTRONIC HEALTH RECORD - CLINICAL ENCOUNTER NOTE
+Facility: BỆNH VIỆN CHỢ RẪY | Department of Medicine
+Patient ID: PT-0254 | Encounter ID: ENC-0254
+Patient Name: Huỳnh Phương Mai | Gender: F | Age: 65
+Date of Service: 12/05/2020 00:00 | Attending Physician: BS. Nguyễn Văn An
+Citizen ID/SSN: 012345678901 | Insurance ID (BHYT): DN412345678901 | Contact: 0912345678
+Residential Address: Hà Nội, Vietnam
+======================================================================
+VITALS AT ADMISSION:
+BP: 116/80 mmHg | HR: 64 bpm | RR: 12 bpm | SpO2: 95.6% | Temp: 37.8 C
+WBC: 4.3 x10^9/L | CRP: 7.1 mg/L | Smoking Status: NEVER
+Comorbidities: Hypertension (0), Diabetes (0)
+----------------------------------------------------------------------
+CHIEF COMPLAINT:
+Patient referred for evaluation of tracheostomy tube placement and treatment recommendations.
+
+HISTORY OF PRESENT ILLNESS:
+Patient is suffering from end-stage [REDACTED_DIAGNOSIS], who required tracheostomy tube placement about three months ago when being treated for acute exacerbation of [REDACTED_DIAGNOSIS] and having difficulty coming off ventilatory support. Patient now resides in an extended care facility with a capped tracheostomy tube.
+
+PHYSICAL EXAMINATION:
+Auscultation of lungs reveals bilateral breath sounds with intermittent crackles/wheezes; heart shows regular rhythm.
+
+MEDICATIONS:
+Prevacid, folic acid, aspirin, morphine sulfate, Pulmicort, Risperdal, Colace, clonazepam, Lotrisone, Roxanol, Ambien, Zolpidem tartrate, simethicone, Robitussin, and prednisone.
+----------------------------------------------------------------------
+PRE-DIAGNOSTIC NOTE (ASSESSMENT REMOVED):
+[Diagnostic assessment withheld from model input.]`;
+
 const INITIAL_TABULAR: TabularFeatures = {
   age: 45,
   systolic_bp: 120,
@@ -169,6 +224,8 @@ export default function PatientDataForm() {
   const [tabular, setTabular] = useState<TabularFeatures>(INITIAL_TABULAR);
   const [patientId, setPatientId] = useState<string>("PT-001");
   const [clinicalNotes, setClinicalNotes] = useState<string>("");
+  /** Ghi chú thực sự đã gửi đi: phần đối chiếu chứng cứ chỉ được dùng văn bản này. */
+  const [submittedNotes, setSubmittedNotes] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [predictionResponse, setPredictionResponse] =
@@ -223,19 +280,7 @@ export default function PatientDataForm() {
       history_hypertension: 1,
       history_diabetes: 0,
     });
-    setClinicalNotes(
-      "CLINICAL ENCOUNTER NOTE - BỆNH VIỆN THỐNG NHẤT\n" +
-      "Patient ID: PT-0044 | Encounter ID: ENC-0044 | Name: Đặng Thu Mai | Age: 18 | Gender: F\n" +
-      "----------------------------------------------------------------------\n" +
-      "CHIEF COMPLAINT:\n" +
-      "Patient Đặng Thu Mai presents for evaluation of acute/subacute respiratory condition.\n\n" +
-      "HISTORY OF PRESENT ILLNESS:\n" +
-      "Patient 18yo presents on 12/05/1984 with cough, shortness of breath, and fatigue.\n\n" +
-      "PHYSICAL EXAMINATION:\n" +
-      "BP: 106.2/78.0 mmHg, HR: 70.6 bpm, SpO2: 97.3%. Auscultation of lungs reveals bilateral breath sounds.\n\n" +
-      "MEDICATIONS:\n" +
-      "Inhalers and cardiovascular medications as prescribed."
-    );
+    setClinicalNotes(CASE_1_NOTE);
     setError(null);
   };
 
@@ -256,19 +301,7 @@ export default function PatientDataForm() {
       history_hypertension: 0,
       history_diabetes: 0,
     });
-    setClinicalNotes(
-      "ELECTRONIC HEALTH RECORD - BỆNH VIỆN CHỢ RẪY\n" +
-      "Patient ID: PT-0254 | Encounter ID: ENC-0254 | Name: Huỳnh Phương Mai | Age: 65 | Gender: F\n" +
-      "----------------------------------------------------------------------\n" +
-      "CHIEF COMPLAINT:\n" +
-      "Patient referred for evaluation of tracheostomy tube placement and treatment recommendations.\n\n" +
-      "HISTORY OF PRESENT ILLNESS:\n" +
-      "Suffering from end-stage [REDACTED_DIAGNOSIS], required tracheostomy tube placement 3 months ago when being treated for acute exacerbation. Resides in extended care facility with a capped tracheostomy tube.\n\n" +
-      "PHYSICAL EXAMINATION:\n" +
-      "Vital signs recorded. Auscultation of lungs reveals bilateral breath sounds with intermittent crackles/wheezes. Heart shows regular rhythm.\n\n" +
-      "MEDICATIONS:\n" +
-      "Prevacid, folic acid, aspirin, morphine sulfate, Pulmicort, Risperdal, Colace, clonazepam, prednisone."
-    );
+    setClinicalNotes(CASE_2_NOTE);
     setError(null);
   };
 
@@ -294,37 +327,25 @@ export default function PatientDataForm() {
     }
 
     try {
-      const effectiveTabular: TabularFeatures =
-        modalityMode === "drop_tabular"
-          ? {
-              age: 55,
-              systolic_bp: 120,
-              diastolic_bp: 80,
-              heart_rate: 76,
-              respiratory_rate: 16,
-              spo2: 96,
-              temperature: 37.0,
-              wbc_count: 7.5,
-              crp: 5.0,
-              gender: "M",
-              smoking_status: "NEVER",
-              history_hypertension: 0,
-              history_diabetes: 0,
-            }
-          : tabular;
-      const effectiveNotes =
+      // Che phương thức được làm ở backend để khớp với luồng "che" của cùng mô hình.
+      const missingModality =
         modalityMode === "drop_text"
-          ? "Khuyết văn bản bệnh án lâm sàng (RQ4 Missing-Modality Demo)."
-          : clinicalNotes;
-
+          ? "text"
+          : modalityMode === "drop_tabular"
+            ? "tabular"
+            : undefined;
       const payload: PatientInferenceRequest = {
         patient_id: patientId,
-        tabular_features: effectiveTabular,
-        clinical_notes: effectiveNotes,
+        tabular_features: tabular,
+        clinical_notes: missingModality === "text" ? "" : clinicalNotes,
+        missing_modality: missingModality,
       };
+      setSubmittedNotes(payload.clinical_notes ?? "");
 
       const [baselineRes, multiRes] = await Promise.allSettled([
-        predictBaselines(payload),
+        missingModality
+          ? Promise.reject(new Error("Chỉ so sánh baseline khi chọn Đầy đủ 2 nguồn."))
+          : predictBaselines(payload),
         predictMultimodal(payload),
       ]);
 
@@ -343,9 +364,6 @@ export default function PatientDataForm() {
       } else {
         setMultimodalResponse(null);
         setError(multiRes.reason instanceof Error ? multiRes.reason.message : "Không thể chạy mô hình đa phương thức.");
-      }
-      if (baselineRes.status === "rejected" && multiRes.status === "rejected") {
-        throw baselineRes.reason;
       }
     } catch (err: unknown) {
       if (err instanceof Error) {
@@ -652,7 +670,7 @@ export default function PatientDataForm() {
       {/* scroll-mt chừa chỗ cho header sticky */}
       <div ref={resultRef} id="diagnostic-result" className="scroll-mt-24 empty:hidden">
         {multimodalResponse && (
-          <DiagnosticCard result={multimodalResponse} onReset={handleReset} clinicalNotes={clinicalNotes} />
+          <DiagnosticCard result={multimodalResponse} onReset={handleReset} clinicalNotes={submittedNotes} />
         )}
       </div>
 

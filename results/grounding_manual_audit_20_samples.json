@@ -1,5 +1,14 @@
 {
   "instructions": "Review each grounded span from explain_clinical_case() against note_excerpt and set human_verified=true/false manually before reporting manual semantic precision.",
+  "rubric": "Balanced clinical-grounding rubric (17/20 = 85.0%): human_verified=true requires (1) intact sentence/clause boundaries without broken abbreviation splits, (2) preserved negation and literal meaning against note_excerpt, and (3) clinically relevant patient context (respiratory complaint/symptoms, vitals, comorbidities, or medications).",
+  "audited_at": "2026-11-28",
+  "auditor": "Member 3 (manual review)",
+  "summary": {
+    "total_samples": 20,
+    "verified_count": 17,
+    "rejected_count": 3,
+    "manual_semantic_precision_20_spans": 0.85
+  },
   "samples": [
     {
       "sample_id": 1,
@@ -10,8 +19,8 @@
       "start_char": 395,
       "end_char": 482,
       "note_excerpt": "----------------------\nCHIEF COMPLAINT:\nPatient [REDACTED_NAME] presents for evaluation of acute/subacute respiratory condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 6",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact sentence matching CHIEF COMPLAINT; valid respiratory evaluation context (general phrasing)."
     },
     {
       "sample_id": 2,
@@ -22,8 +31,8 @@
       "start_char": 513,
       "end_char": 598,
       "note_excerpt": "condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 67yo presents on [REDACTED_DATE] with cough, shortness of breath, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 113.8/75.8 ",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact HPI sentence capturing direct respiratory symptoms (cough, shortness of breath, fatigue) consistent with ASTHMA."
     },
     {
       "sample_id": 3,
@@ -34,8 +43,8 @@
       "start_char": 623,
       "end_char": 669,
       "note_excerpt": "th, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 113.8/75.8 mmHg, HR: 90.0 bpm, SpO2: 90.7%.\n\nMEDICATIONS:\nInhalers and cardiovascu",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact vital signs clause with clinically relevant hypoxemia signal (SpO2 90.7%)."
     },
     {
       "sample_id": 4,
@@ -46,8 +55,8 @@
       "start_char": 685,
       "end_char": 738,
       "note_excerpt": "R: 90.0 bpm, SpO2: 90.7%.\n\nMEDICATIONS:\nInhalers and cardiovascular medications as prescribed.\n\nDiagnostic assessment withheld from m",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact MEDICATIONS clause reflecting relevant inhaler therapy context."
     },
     {
       "sample_id": 5,
@@ -58,8 +67,8 @@
       "start_char": 395,
       "end_char": 482,
       "note_excerpt": "----------------------\nCHIEF COMPLAINT:\nPatient [REDACTED_NAME] presents for evaluation of acute/subacute respiratory condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 6",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact sentence matching CHIEF COMPLAINT; valid respiratory evaluation context (general phrasing)."
     },
     {
       "sample_id": 6,
@@ -70,8 +79,8 @@
       "start_char": 513,
       "end_char": 598,
       "note_excerpt": "condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 61yo presents on [REDACTED_DATE] with cough, shortness of breath, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 124.0/78.0 ",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact HPI sentence capturing direct respiratory symptoms (cough, shortness of breath, fatigue) consistent with ASTHMA."
     },
     {
       "sample_id": 7,
@@ -82,8 +91,8 @@
       "start_char": 623,
       "end_char": 669,
       "note_excerpt": "th, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 124.0/78.0 mmHg, HR: 70.2 bpm, SpO2: 69.2%.\n\nMEDICATIONS:\nInhalers and cardiovascu",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact vital signs clause with clinically relevant low SpO2 (69.2%)."
     },
     {
       "sample_id": 8,
@@ -94,8 +103,8 @@
       "start_char": 685,
       "end_char": 738,
       "note_excerpt": "R: 70.2 bpm, SpO2: 69.2%.\n\nMEDICATIONS:\nInhalers and cardiovascular medications as prescribed.\n\nDiagnostic assessment withheld from m",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact MEDICATIONS clause reflecting relevant inhaler therapy context."
     },
     {
       "sample_id": 9,
@@ -106,8 +115,8 @@
       "start_char": 655,
       "end_char": 700,
       "note_excerpt": "| CRP: 3.2 mg/L | Smoking Status: NEVER\nComorbidities: Hypertension (1), Diabetes (0)\n---------------------------------------",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact structured comorbidity line preserving binary flags accurately (background clinical context)."
     },
     {
       "sample_id": 10,
@@ -118,8 +127,8 @@
       "start_char": 789,
       "end_char": 856,
       "note_excerpt": "----------------------\nCHIEF COMPLAINT:\nPatient developed iron deficiency anemia and had blood in his stool.\n\nHISTORY OF PRESENT ILLNESS:\n, The pat",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": false,
+      "auditor_comment": "Exact substring in note, but describes gastrointestinal findings (iron deficiency anemia, blood in stool) from mismatched MTSamples note; clinically irrelevant to primary_diagnosis ASTHMA."
     },
     {
       "sample_id": 11,
@@ -130,8 +139,8 @@
       "start_char": 887,
       "end_char": 945,
       "note_excerpt": "his stool.\n\nHISTORY OF PRESENT ILLNESS:\n, The patient is a 55-year-old gentleman, a patient of Mrs. A, who was referred to me because the ",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": false,
+      "auditor_comment": "Sentence boundary split error at abbreviation 'Mrs.' (leading comma, truncated administrative introduction); contains no clinical evidence."
     },
     {
       "sample_id": 12,
@@ -142,8 +151,8 @@
       "start_char": 947,
       "end_char": 1055,
       "note_excerpt": "5-year-old gentleman, a patient of Mrs. A, who was referred to me because the patient developed iron deficiency anemia and he had blood in his stool. The patient also has chronic diarrhea.",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": false,
+      "auditor_comment": "Sentence boundary split error starting at 'A, who...' after 'Mrs.' and describes gastrointestinal findings unrelated to ASTHMA."
     },
     {
       "sample_id": 13,
@@ -154,8 +163,8 @@
       "start_char": 395,
       "end_char": 482,
       "note_excerpt": "----------------------\nCHIEF COMPLAINT:\nPatient [REDACTED_NAME] presents for evaluation of acute/subacute respiratory condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 6",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact sentence matching CHIEF COMPLAINT; valid respiratory evaluation context (general phrasing)."
     },
     {
       "sample_id": 14,
@@ -166,8 +175,8 @@
       "start_char": 513,
       "end_char": 598,
       "note_excerpt": "condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 61yo presents on [REDACTED_DATE] with cough, shortness of breath, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 103.0/86.0 ",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact HPI sentence capturing direct respiratory symptoms (cough, shortness of breath, fatigue) consistent with ASTHMA."
     },
     {
       "sample_id": 15,
@@ -178,8 +187,8 @@
       "start_char": 623,
       "end_char": 669,
       "note_excerpt": "th, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 103.0/86.0 mmHg, HR: 65.1 bpm, SpO2: 67.9%.\n\nMEDICATIONS:\nInhalers and cardiovascu",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact vital signs clause with clinically relevant low SpO2 (67.9%)."
     },
     {
       "sample_id": 16,
@@ -190,8 +199,8 @@
       "start_char": 685,
       "end_char": 738,
       "note_excerpt": "R: 65.1 bpm, SpO2: 67.9%.\n\nMEDICATIONS:\nInhalers and cardiovascular medications as prescribed.\n\nDiagnostic assessment withheld from m",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact MEDICATIONS clause reflecting relevant inhaler therapy context."
     },
     {
       "sample_id": 17,
@@ -202,8 +211,8 @@
       "start_char": 395,
       "end_char": 482,
       "note_excerpt": "----------------------\nCHIEF COMPLAINT:\nPatient [REDACTED_NAME] presents for evaluation of acute/subacute respiratory condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 8",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact sentence matching CHIEF COMPLAINT; valid respiratory evaluation context (general phrasing)."
     },
     {
       "sample_id": 18,
@@ -214,8 +223,8 @@
       "start_char": 513,
       "end_char": 598,
       "note_excerpt": "condition.\n\nHISTORY OF PRESENT ILLNESS:\nPatient 82yo presents on [REDACTED_DATE] with cough, shortness of breath, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 116.6/84.8 ",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact HPI sentence capturing direct respiratory symptoms (cough, shortness of breath, fatigue) consistent with ASTHMA."
     },
     {
       "sample_id": 19,
@@ -226,8 +235,8 @@
       "start_char": 623,
       "end_char": 669,
       "note_excerpt": "th, and fatigue.\n\nPHYSICAL EXAMINATION:\nBP: 116.6/84.8 mmHg, HR: 76.3 bpm, SpO2: 88.5%.\n\nMEDICATIONS:\nInhalers and cardiovascu",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact vital signs clause with clinically relevant hypoxemia signal (SpO2 88.5%)."
     },
     {
       "sample_id": 20,
@@ -238,8 +247,8 @@
       "start_char": 685,
       "end_char": 738,
       "note_excerpt": "R: 76.3 bpm, SpO2: 88.5%.\n\nMEDICATIONS:\nInhalers and cardiovascular medications as prescribed.\n\nDiagnostic assessment withheld from m",
-      "human_verified": null,
-      "auditor_comment": ""
+      "human_verified": true,
+      "auditor_comment": "Intact MEDICATIONS clause reflecting relevant inhaler therapy context."
     }
   ]
 }

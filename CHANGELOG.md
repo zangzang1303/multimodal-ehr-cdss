@@ -18,6 +18,7 @@ Tất cả các thay đổi quan trọng trong dự án M-CDSS (Multimodal Clini
 - Cờ đỏ không còn che mất bằng chứng trùng câu; ngừng gọi lại LLM khi bản sửa không tốt hơn.
 - `/agent/explain` nay chạy qua `DiagnosticStateGraph`; trước đó route tự cài lại luồng riêng, còn graph không được dùng, gán cứng `PT-0044`/`PT-0254` và tự chèn claim giả để bộ lọc loại bỏ.
 - Cờ đỏ SpO2 và huyết áp đọc giá trị số trong ghi chú (`triage_rules.py`, lấy từ nhánh `cuong-baocao`). Trước đó chỉ khớp chuỗi cố định `spo2 < 88` nên bỏ sót ghi chú như `SpO2: 68.9%`.
+- Tách câu không còn cắt tại `Mrs.`, `Dr.`, `BS.` (lấy từ nhánh `cuong-baocao`). Số neo bằng chứng 199/200 và chấm tay 17/20 trong `results/registry.json` đo **trước** lần sửa này; chạy lại cho 198/200 vì một ghi chú lặp lại nguyên một câu. Chạy `scripts/eval_rag.py` không kèm `--retrieval-only` sẽ ghi đè phần chấm tay trong `results/grounding_manual_audit_20_samples.json`.
 
 ---
 

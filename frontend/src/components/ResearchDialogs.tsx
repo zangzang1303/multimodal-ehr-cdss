@@ -44,14 +44,14 @@ function LoadState({ loading, error }: { loading: boolean; error: string | null 
   if (error) {
     return (
       <p className="text-sm text-amber-700 dark:text-amber-300">
-        Không tải được số liệu từ backend ({error}). Không hiển thị số liệu dự phòng cũ.
+        Không tải được số liệu từ backend ({error}).
       </p>
     );
   }
   return null;
 }
 
-/** Fetch once per opening, never falling back to the superseded hard-coded numbers. */
+/** Fetch once per opening; a failure is shown as an error, never as stale numbers. */
 function useStrictFetch<T>(isOpen: boolean, fetcher: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +81,7 @@ interface OpenProps {
 
 export function BaselinesDialog({ isOpen, onClose }: OpenProps) {
   const { data, error, loading } = useStrictFetch<BenchmarkResultsResponse>(isOpen, () =>
-    getBaselineBenchmarks({ allowFallback: false })
+    getBaselineBenchmarks()
   );
   const rows = data ? Object.values(data.results) : [];
   const eceOver = rows.filter((r) => r.ece > 0.05).map((r) => r.model_type);
@@ -142,7 +142,7 @@ export function BaselinesDialog({ isOpen, onClose }: OpenProps) {
 
 export function AblationDialog({ isOpen, onClose }: OpenProps) {
   const { data, error, loading } = useStrictFetch<AblationStudyResponse>(isOpen, () =>
-    getAblationBenchmarks({ allowFallback: false })
+    getAblationBenchmarks()
   );
   const rows = data ? Object.values(data.models) : [];
 
@@ -242,11 +242,11 @@ export function PatientBaselinesDialog({ isOpen, onClose, response, error }: Pat
         <div className="text-sm text-amber-700 dark:text-amber-300 space-y-2">
           <p>Chưa có kết quả baseline cho bệnh nhân này.</p>
           {error && <p className="text-xs font-mono text-slate-500 dark:text-slate-400">{error}</p>}
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          {error?.includes("(503)") && <p className="text-xs text-slate-600 dark:text-slate-400">
             Mô hình baseline chưa được export. Chạy{" "}
             <code className="font-mono">python scripts/export_baseline_artifacts.py</code> (cần bộ dữ
             liệu canonical) rồi khởi động lại API.
-          </p>
+          </p>}
         </div>
       )}
     </Dialog>
