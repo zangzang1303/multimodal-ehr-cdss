@@ -141,6 +141,12 @@ class DiagnosticStateGraph:
             return "reason"
         if state.best is not None and state.best.spans:
             return "safety"
+        if state.best is not None and state.best.is_undecided:
+            state.warnings.append(
+                "Theo LLM, bệnh án không có dữ kiện nào giúp phân biệt "
+                f"{state.primary_diagnosis} với {state.differential_diagnosis}."
+            )
+            return "safety"
 
         reason = state.llm_error or "không có trích dẫn nào của LLM khớp với bệnh án"
         state.warnings.append(f"Chế độ LLM không dùng được ({reason}); đã chuyển sang {TEMPLATE_MODE}.")
@@ -215,11 +221,14 @@ class DiagnosticStateGraph:
             return "Không có bản nháp để kiểm chứng"
         analysis = self.agent.verify(self._case(state), state.draft)
         state.feedback = list(analysis.issues)
-        if not analysis.spans:
+        if not analysis.spans and not analysis.is_undecided:
             state.feedback.append("Chưa có trích dẫn hợp lệ nào; hãy chép nguyên văn từ BỆNH ÁN.")
         if not state.followup_done:
             state.followup_query = state.draft.guideline_query.strip()[:MAX_QUERY_CHARS]
-        # A revision replaces the earlier draft only if it verifies at least as well.
+        # A revision replaces the earlier draft only if it verifies at least as well. One that fixed
+        # nothing ends the loop: at temperature 0 another round only costs the user time.
+        if state.best is not None and analysis.quality <= state.best.quality:
+            state.can_retry = False
         if state.best is None or analysis.quality >= state.best.quality:
             state.best = analysis
         return (

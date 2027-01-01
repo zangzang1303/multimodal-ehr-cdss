@@ -9,9 +9,13 @@ Tất cả các thay đổi quan trọng trong dự án M-CDSS (Multimodal Clini
 ### Thêm
 - Chế độ `reasoning_mode = "llm"` cho `/agent/explain` (mặc định tắt): JSON có cấu trúc, kiểm chứng trích dẫn/số liệu/mã phác đồ, vòng tự sửa, LLM tự xin tra thêm phác đồ, tự lùi về template khi lỗi. Chi tiết: `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6.
 - Phản hồi có thêm `llm_model`, `agent_trace`; `claim_audits` có thêm `category`, `source_type`, `guideline_chunk_id`. Giao diện hiển thị `warning` và các bước tác tử.
+- `scripts/eval_agent_llm.py`, `data/agent_llm_vignettes.json`, `results/agent_llm/`: kiểm tra sơ bộ chế độ LLM trên 34 ca do AI gán nhãn. Trên 14 ca không dùng để chỉnh, Qwen3-4B-Instruct xếp đúng phía 52/52 câu (trước khi sửa: 19/27; mẫu tất định: 25/52). Bảng và các kiểu sai còn lại ở `docs/04` mục 6.
 - `src/agent/safety_auditor.py`: cờ đỏ về nhịp thở, phù phổi cấp, hội chứng vành cấp, ý thức.
 
 ### Đã sửa
+- Hợp đồng JSON với LLM: model giải thích từng câu rồi mới chọn bệnh được ủng hộ; tên khóa theo thứ tự bảng chữ cái do Ollama sắp lại khóa, trước đó kết luận bị viết trước bằng chứng.
+- Bộ kiểm chứng loại thêm câu có lời giải thích trái với phía được chọn, trích dẫn gộp nhiều câu, câu bị cụt, cờ đỏ không nêu lý do; không còn coi "thiếu tiền sử dị ứng" là khẳng định có dị ứng. Trả lời "không đủ dữ kiện" được chấp nhận thay vì lùi về mẫu.
+- Cờ đỏ không còn che mất bằng chứng trùng câu; ngừng gọi lại LLM khi bản sửa không tốt hơn.
 - `/agent/explain` nay chạy qua `DiagnosticStateGraph`; trước đó route tự cài lại luồng riêng, còn graph không được dùng, gán cứng `PT-0044`/`PT-0254` và tự chèn claim giả để bộ lọc loại bỏ.
 - Cờ đỏ SpO2 và huyết áp đọc giá trị số trong ghi chú (`triage_rules.py`, lấy từ nhánh `cuong-baocao`). Trước đó chỉ khớp chuỗi cố định `spo2 < 88` nên bỏ sót ghi chú như `SpO2: 68.9%`.
 

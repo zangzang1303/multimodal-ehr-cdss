@@ -11,6 +11,7 @@ from src.agent.diagnostic_agent import (
     Case,
     DiagnosticAgent,
     ReasonerOutput,
+    response_schema,
     select_hypotheses,
 )
 from src.agent.diagnostic_graph import MAX_LLM_CALLS, DiagnosticGraphState, DiagnosticStateGraph
@@ -42,14 +43,14 @@ GUIDELINE = {
     "text_content": "Tiêu chuẩn vàng: FEV1/FVC < 0.70 sau giãn phế quản.",
 }
 GOOD = {
-    "pro_evidence_claims": [
+    "evidence": [
         {
             "quote": "Tiền sử hút thuốc lá 35 bao-năm",
             "interpretation": "Yếu tố nguy cơ chính của COPD.",
             "guideline_chunk_id": None,
+            "supports": "COPD",
         }
     ],
-    "counter_evidence_claims": [],
     "red_flags": [{"quote": "SpO2: 85% khí trời", "concern": "Giảm oxy máu nặng"}],
     "recommended_investigations": [],
     "differential_reasoning": "Hút thuốc 35 bao-năm và FEV1/FVC 0.58 nghiêng về COPD.",
@@ -61,8 +62,8 @@ def reply(**changes):
     return {**copy.deepcopy(GOOD), **changes}
 
 
-def claim(quote, **extra):
-    return {"quote": quote, **extra}
+def claim(quote, supports="COPD", **extra):
+    return {"quote": quote, "supports": supports, **extra}
 
 
 class FakeLLM:
@@ -99,7 +100,7 @@ def verify(output):
 def test_verified_claims_keep_exact_offsets_and_citation():
     result = verify(
         reply(
-            pro_evidence_claims=[
+            evidence=[
                 claim("FEV1/FVC = 0.58", interpretation="Dưới ngưỡng 0.70", guideline_chunk_id="[GOLD_2024_DIAG_01]")
             ],
             recommended_investigations=[{"test": "Đo hô hấp ký", "guideline_chunk_id": "GOLD_2024_DIAG_01"}],
@@ -120,10 +121,12 @@ def test_verified_claims_keep_exact_offsets_and_citation():
         ("Troponin tăng gấp 20 lần", "không có nguyên văn"),
         ("Patient ID: PT-9 | Name", "dòng hành chính"),
         ("khó thở kịch phát về đêm", "phủ định"),
+        # Seen with a real 4B model: the whole note returned as one quote.
+        (NOTE[NOTE.index("Bệnh nhân nam") :], "gộp nhiều câu"),
     ],
 )
 def test_bad_quotes_are_rejected_and_reported(quote, problem):
-    result = verify(reply(pro_evidence_claims=[claim(quote)], red_flags=[]))
+    result = verify(reply(evidence=[claim(quote)], red_flags=[]))
     assert result.spans == []
     assert result.rejected_count == 1
     assert problem in result.issues[0]
@@ -132,19 +135,31 @@ def test_bad_quotes_are_rejected_and_reported(quote, problem):
 
 def test_full_negated_sentence_is_accepted():
     quote = "Không có dấu hiệu phù chân hay khó thở kịch phát về đêm"
-    assert len(verify(reply(pro_evidence_claims=[claim(quote)], red_flags=[])).spans) == 1
+    assert len(verify(reply(evidence=[claim(quote)], red_flags=[])).spans) == 1
 
 
 def test_same_quote_for_both_hypotheses_is_rejected():
-    both = [claim("Tiền sử hút thuốc lá 35 bao-năm")]
-    result = verify(reply(pro_evidence_claims=both, counter_evidence_claims=both, red_flags=[]))
+    quote = "Tiền sử hút thuốc lá 35 bao-năm"
+    result = verify(reply(evidence=[claim(quote), claim(quote, "ASTHMA")], red_flags=[]))
     assert result.spans == [] and result.rejected_count == 2
+
+
+def test_evidence_is_filed_under_the_disease_it_supports():
+    evidence = [
+        claim("Tiền sử hút thuốc lá 35 bao-năm"),
+        claim("khó thở tiến triển dai dẳng khi gắng sức", "ASTHMA"),
+        claim("FEV1/FVC = 0.58 sau thuốc giãn phế quản", "NEITHER"),
+        claim("SpO2: 85% khí trời", "LUPUS"),
+    ]
+    result = verify(reply(evidence=evidence, red_flags=[]))
+    assert [s["category"] for s in result.spans] == ["counter", "supporting"]  # in note order
+    assert len(result.issues) == 1 and "LUPUS" in result.issues[0]
 
 
 def test_invented_numbers_and_citations_are_removed():
     result = verify(
         reply(
-            pro_evidence_claims=[
+            evidence=[
                 claim("Tiền sử hút thuốc lá 35 bao-năm", interpretation="BNP 1500 pg/mL", guideline_chunk_id="FAKE_01")
             ],
             recommended_investigations=[{"test": "CT ngực", "guideline_chunk_id": "FAKE_02"}],
@@ -166,6 +181,10 @@ def test_invented_numbers_and_citations_are_removed():
         ("Bệnh nhân có dị ứng nên nghiêng về hen.", "dị ứng (bệnh án không nhắc tới)"),
         ("Không phù chân nên ít nghĩ suy tim.", None),
         ("Thiếu thông tin về dị ứng.", None),
+        ("Thiếu phù và khó thở kịch phát về đêm, ít nghĩ suy tim.", None),
+        ("Thiếu máu, phù chân gợi ý suy tim.", "phù (bệnh án ghi là không có)"),
+        ("Không đạt tiêu chuẩn COPD (cần < ", "bị cụt"),
+        ("Loại trừ viêm phổi (PNEUMON", "bị cụt"),
         ("Hút thuốc lá nhiều năm phù hợp với COPD.", None),
     ],
 )
@@ -183,6 +202,65 @@ def test_prose_copied_from_the_prompt_example_is_removed():
     leaked = SYSTEM_PROMPT[start : SYSTEM_PROMPT.index('"', start)]
     result = verify(reply(differential_reasoning=leaked))
     assert result.reasoning == "" and "ví dụ mẫu" in result.issues[0]
+
+
+@pytest.mark.parametrize(
+    "reading, contradiction",
+    [
+        # Wrong sides seen with a real 4B model: the explanation was right, the side was not.
+        ("Không có dấu hiệu hen, làm giảm khả năng H2.", True),
+        ("Thiếu cơn kịch phát, loại trừ hen phế quản.", True),
+        ("Kết quả bình thường nên hen phế quản ít khả thi.", True),
+        ("Reduces the likelihood of asthma.", True),
+        ("Phù hợp với hen, làm giảm khả năng COPD.", False),
+        ("Gợi ý hen phế quản, không phù hợp với COPD.", False),
+        ("Không phù hợp với hen, cũng không phù hợp với COPD.", False),
+        ("Triệu chứng điển hình của hen phế quản.", False),
+    ],
+)
+def test_explanation_must_agree_with_the_chosen_side(reading, contradiction):
+    evidence = [claim("Tiền sử hút thuốc lá 35 bao-năm", "ASTHMA", interpretation=reading)]
+    result = verify(reply(evidence=evidence, red_flags=[]))
+    assert (result.rejected_count == 1) is contradiction
+    assert any("supports lại là ASTHMA" in issue for issue in result.issues) is contradiction
+
+
+def test_red_flag_does_not_hide_the_same_sentence_as_evidence():
+    quote = "SpO2: 85% khí trời"
+    result = verify(reply(evidence=[claim(quote)], red_flags=[claim(quote, concern="Suy hô hấp")]))
+    assert [s["category"] for s in result.spans] == ["supporting"]
+    assert quote in result.red_flags[0]
+
+
+def test_red_flag_without_a_stated_danger_is_dropped():
+    result = verify(reply(red_flags=[claim("SpO2: 85% khí trời", concern=" ")]))
+    assert result.red_flags == [] and result.issues == []
+
+
+def test_stray_json_delimiter_is_trimmed_from_prose():
+    result = verify(reply(differential_reasoning="Nghiêng về COPD.”, "))
+    assert result.reasoning == "Nghiêng về COPD."
+
+
+def test_llm_keys_are_declared_in_alphabetical_order():
+    """Ollama writes keys alphabetically, other servers as declared; both must give the same order."""
+    schema = response_schema("COPD", "ASTHMA", ["GOLD_2024_DIAG_01"])
+    for definition in [schema, *schema["$defs"].values()]:
+        keys = list(definition["properties"])
+        assert keys == sorted(keys) == definition["required"]
+    assert list(schema["properties"]).index("evidence") < list(schema["properties"]).index("reasoning")
+    assert list(schema["$defs"]["EvidenceItem"]["properties"]) == ["quote", "reading", "source_id", "supports"]
+
+
+def test_schema_fixes_the_codes_and_prompt_example_matches_it():
+    schema = response_schema("COPD", "ASTHMA", ["GOLD_2024_DIAG_01"])
+    supports = schema["$defs"]["EvidenceItem"]["properties"]["supports"]
+    assert supports["enum"] == ["COPD", "ASTHMA", "NEITHER"]
+    for name in ("EvidenceItem", "InvestigationItem"):
+        assert schema["$defs"][name]["properties"]["source_id"]["enum"] == ["", "GOLD_2024_DIAG_01"]
+    example = json.loads(SYSTEM_PROMPT[SYSTEM_PROMPT.index('{"evidence"') :])
+    assert list(example) == list(schema["properties"])
+    assert ReasonerOutput.model_validate(example).model_dump(by_alias=True) == example
 
 
 # ------------------------------------------------------------------ graph
@@ -209,7 +287,7 @@ def test_llm_only_sees_the_deidentified_note():
 
 
 def test_self_correction_replaces_hallucinated_quote():
-    llm = FakeLLM(reply(pro_evidence_claims=[claim("Troponin tăng gấp 20 lần")]), reply())
+    llm = FakeLLM(reply(evidence=[claim("Troponin tăng gấp 20 lần")]), reply())
     state = run_graph(llm)
     assert len(llm.calls) == 2
     assert "Troponin tăng gấp 20 lần" in llm.calls[1][-1]["content"]
@@ -219,9 +297,9 @@ def test_self_correction_replaces_hallucinated_quote():
 
 def test_worse_revision_does_not_replace_better_draft():
     first = reply(recommended_investigations=[{"test": "CT", "guideline_chunk_id": "FAKE"}])
-    worse = reply(pro_evidence_claims=[claim("bịa đặt một"), claim("bịa đặt hai")], red_flags=[])
+    worse = reply(evidence=[claim("bịa đặt một"), claim("bịa đặt hai")], red_flags=[])
     state = run_graph(FakeLLM(first, worse))
-    assert state.llm_calls == MAX_LLM_CALLS
+    assert state.llm_calls == 2  # the revision was no better, so there is no third call
     assert any("35 bao-năm" in s["text"] for s in state.grounded_spans)
 
 
@@ -241,7 +319,8 @@ def test_llm_can_request_more_guidelines_once():
         (LLMError("không kết nối được máy chủ LLM"), 1),
         (LLMOutputError("LLM không trả về JSON"), MAX_LLM_CALLS),
         ({"unexpected": "shape"}, MAX_LLM_CALLS),
-        (reply(pro_evidence_claims=[claim("bịa đặt hoàn toàn")], red_flags=[]), MAX_LLM_CALLS),
+        (reply(evidence=[claim("bịa đặt hoàn toàn")], red_flags=[]), 2),
+        (reply(evidence=[claim("bịa đặt hoàn toàn", "NEITHER")], red_flags=[]), 2),
     ],
 )
 def test_unusable_llm_falls_back_to_template_and_says_so(failure, calls):
@@ -252,6 +331,20 @@ def test_unusable_llm_falls_back_to_template_and_says_so(failure, calls):
     assert "đã chuyển sang deterministic_template" in state.warnings[0]
     assert "deterministic_template" in state.differential_reasoning
     assert state.grounded_spans
+
+
+def test_finding_nothing_decisive_is_an_answer_not_a_failure():
+    llm = FakeLLM(
+        reply(
+            evidence=[claim("Bệnh nhân nam 65 tuổi", "NEITHER")],
+            red_flags=[],
+            differential_reasoning="Thiếu dữ kiện để phân biệt hai bệnh.",
+        )
+    )
+    state = run_graph(llm)
+    assert len(llm.calls) == 1 and state.reasoning_mode == "llm"
+    assert state.grounded_spans == []
+    assert "không có dữ kiện nào giúp phân biệt COPD với ASTHMA" in state.warnings[0]
 
 
 def test_connection_loss_after_a_good_draft_keeps_that_draft():

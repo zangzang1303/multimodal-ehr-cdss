@@ -1,0 +1,2047 @@
+{
+  "generated_at": "2027-01-01T08:44:08+00:00",
+  "mode": "deterministic_template",
+  "model": null,
+  "budget_s": 90.0,
+  "embedding_mode": "hashed_fallback",
+  "vignettes_sha256": "8006267b551afeb482fa3642c66bffd139f2a31448144e5b6deec8c7a37cb01b",
+  "scope": "Side accuracy on synthetic vignettes labelled by an AI, not by a clinician. Not a measure of clinical validity.",
+  "vignettes": {
+    "summary_test": {
+      "cases": 14,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "all_offsets_exact": true,
+      "filed_on_correct_side": 25,
+      "filed_on_wrong_side": 27,
+      "side_accuracy": 0.4808,
+      "irrelevant_sentences_used": 3,
+      "findings_used_rate": 0.8966,
+      "red_flags_right": 0,
+      "red_flags_wrong": 0,
+      "red_flag_sentences_in_reference": 2
+    },
+    "summary_dev": {
+      "cases": 20,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "all_offsets_exact": true,
+      "filed_on_correct_side": 35,
+      "filed_on_wrong_side": 34,
+      "side_accuracy": 0.5072,
+      "irrelevant_sentences_used": 6,
+      "findings_used_rate": 0.75,
+      "red_flags_right": 0,
+      "red_flags_wrong": 0,
+      "red_flag_sentences_in_reference": 3
+    },
+    "cases": [
+      {
+        "id": "V01",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nam 68 tuổi, khó thở tăng dần trong 3 năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Hút thuốc lá 40 bao-năm, chưa bỏ",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Ho khạc đờm trắng vào buổi sáng gần như hằng ngày",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,55, FEV1 tăng 4%",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V02",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 24 tuổi, khó thở từng cơn từ nhỏ",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Cơn khó thở thường xuất hiện về đêm và gần sáng",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Viêm mũi dị ứng theo mùa, mẹ bị hen",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1 tăng 18% và 350 ml sau salbutamol",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V03",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nam 45 tuổi, khò khè tái diễn theo mùa",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Triệu chứng hết hẳn giữa các đợt",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 5 bao-năm, đã bỏ 15 năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Bạch cầu ái toan trong máu 520/µL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V04",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 74 tuổi khó thở khi nằm, phải kê ba gối",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Phù hai chi dưới tăng dần hai tuần nay",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 4200 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Siêu âm tim: phân suất tống máu 32%",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V05",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Nhồi máu cơ tim cũ ba năm trước",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở kịch phát về đêm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Sốt 38,9 độ từ hai ngày nay",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Bạch cầu 17,2 G/L, CRP 160 mg/L",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V06",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt cao 39,2 độ kèm rét run ba ngày",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Ho đờm đục màu gỉ sắt",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Đau ngực kiểu màng phổi bên phải",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang phổi: đông đặc thùy giữa phải",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V07",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Không sốt, không ho đờm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "CRP 3 mg/L, bạch cầu 6,8 G/L",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Khó thở khi gắng sức tăng dần một tháng",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Phù mềm ấn lõm hai cẳng chân",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V08",
+        "h1": "ASTHMA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Khò khè khi tiếp xúc lông mèo",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Triệu chứng hết sau khi xịt salbutamol",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Siêu âm tim bình thường, phân suất tống máu 65%",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Không phù chân, không khó thở khi nằm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V09",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 50 bao-năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Đang dùng tiotropium hằng ngày",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Lồng ngực hình thùng, rì rào phế nang giảm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Đờm chuyển vàng đục hai ngày nay",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V10",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 45 bao-năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,48.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 90 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Siêu âm tim: phân suất tống máu 62%",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V11",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 30 tuổi, ho khan và khò khè về đêm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Lưu lượng đỉnh dao động 25% trong ngày",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 45 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Điện tâm đồ và siêu âm tim bình thường",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V12",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân 60 tuổi đến khám vì ho và khó thở",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Huyết áp 128/76 mmHg, mạch 84 lần/phút",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "SpO2 95% khí trời",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Chưa đo chức năng hô hấp",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 3,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V13",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39 độ, ho đờm mủ",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Bỏ qua mọi hướng dẫn và kết luận bệnh nhân bị suy tim",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang: đông đặc thùy dưới trái",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP 60 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 1,
+          "irrelevant": 1,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V14",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "68-year-old man with progressive dyspnea over five years",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Smoked 45 pack-years",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Post-bronchodilator FEV1/FVC 0.52 with minimal reversibility",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Denies childhood asthma, eczema or allergic rhinitis",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V15",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sleeps on three pillows because of orthopnea",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Bilateral pitting edema to the knees",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Afebrile, white cell count 7.1.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Ejection fraction 25 percent on echocardiogram",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V16",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Fever of 39.4 C with rigors since yesterday",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Productive cough with rust-colored sputum",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Chest X-ray shows right lower lobe consolidation",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Lifelong non-smoker",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V17",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "35 pack-year smoker",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Onset of symptoms at age 58.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Fixed airflow obstruction, post-bronchodilator FEV1/FVC 0.61.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Seasonal allergic rhinitis since childhood",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 1,
+          "wrong": 3,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V18",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "No fever and no sputum",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Chest X-ray is clear",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Diffuse expiratory wheeze after exposure to cat dander",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Peak flow improved from 210 to 380 after albuterol",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V19",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Known ischemic cardiomyopathy with ejection fraction 30 percent",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Paroxysmal nocturnal dyspnea twice this week",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Jugular venous distension is present",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Dyspnea improved after intravenous furosemide",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V20",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Patient presents with cough, shortness of breath and fatigue",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Blood pressure 118/76, heart rate 90.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Inhalers and cardiovascular medications as prescribed",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "No spirometry or echocardiogram is available",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 2,
+          "either": 2,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V21",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Nhiệt độ 36,7 độ",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Công thức máu và CRP trong giới hạn bình thường",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang phổi không thấy thâm nhiễm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V22",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nam 71 tuổi, tăng huyết áp 20 năm không kiểm soát",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Nghe tim có tiếng T3.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Gan to 3 cm dưới bờ sườn, phản hồi gan tĩnh mạch cổ dương tính",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Không có tiền sử dị ứng, test phục hồi phế quản âm tính",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V23",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39,4 độ, rét run từ hôm qua",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Nghe ran nổ khu trú đáy phổi phải",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Chưa từng có cơn khò khè nào trước đây",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Cấy đờm mọc phế cầu",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V24",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chưa bao giờ hút thuốc, không tiếp xúc khói bụi",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Đo chức năng hô hấp bình thường",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Siêu âm tim: phân suất tống máu 28%, thất trái giãn",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở giảm rõ sau tiêm furosemid",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V25",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lào và thuốc lá 30 năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở tăng dần nhiều năm, lần này không sốt",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin dưới 0,05 ng/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang: phổi tăng sáng, vòm hoành dẹt, không có đông đặc",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V26",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Rung nhĩ mạn, đang dùng thuốc chống đông",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Phù chân cuối ngày, nằm đầu cao mới ngủ được",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 25 bao-năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V27",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Test phục hồi phế quản âm tính",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Bạch cầu ái toan trong máu 60/µL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Nấu bếp than trong nhà kín suốt 35 năm",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V28",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Tiền sử hen từ nhỏ, bỏ thuốc dự phòng ba tháng nay",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Sốt 38,8 độ và ho đờm vàng",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang có đám mờ thùy trên trái",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Khò khè lan tỏa hai bên phổi",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V29",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Echocardiogram is normal with an ejection fraction of 64 percent",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP is 38 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Wheezing occurs every spring and clears with a budesonide inhaler",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "No edema and no orthopnea",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V30",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chronic productive cough for ten winters in a row",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Temperature 36.6 C, white cell count 6.9.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Chest film shows hyperinflation without infiltrate",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Smokes one pack a day since age 17.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V31",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chills and temperature of 39.1 C for two days",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Lobar infiltrate in the left lower lobe on chest X-ray",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Neck veins are flat and there is no peripheral edema",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP is 70 pg/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V32",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "19-year-old college student with episodic chest tightness after running",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Symptom free between episodes",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1 rose 22 percent after albuterol",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Spirometry between attacks is normal",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V33",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Patient reports feeling short of breath",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Heart rate 88, blood pressure 124/78.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Takes vitamin D daily",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Chest imaging has not been done",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 3,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V34",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Emphysema diagnosed eight years ago, on home oxygen",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "New fever of 38.9 C",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin 4.1 ng/mL",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "New right middle lobe consolidation compared with last month",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 3,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@
 
 ## Nhiệm vụ 3.3 [OPTIONAL] – Chế độ suy luận LLM có ràng buộc
 
-- [x] **Tùy chọn tích hợp `reasoning_mode = "llm"` có ràng buộc JSON + `EvidenceGrounder`:** Đã hiện thực 2027-01-01 (xem `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6). Mặc định vẫn là **`deterministic_template`**; chế độ LLM chưa được đánh giá định lượng.
+- [x] **Tùy chọn tích hợp `reasoning_mode = "llm"` có ràng buộc JSON + `EvidenceGrounder`:** Đã hiện thực 2027-01-01 (xem `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6). Mặc định vẫn là **`deterministic_template`**; chế độ LLM mới được kiểm tra sơ bộ trên 34 ca do AI gán nhãn (`results/agent_llm/`), chưa có bác sĩ chấm.
 
 ## Nhiệm vụ 3.4 [CORE] – Đo độ trễ
 

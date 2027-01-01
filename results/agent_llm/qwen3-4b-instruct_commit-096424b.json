@@ -1,0 +1,1347 @@
+{
+  "generated_at": "2027-01-01T07:45:26+00:00",
+  "mode": "llm",
+  "model": "qwen3:4b-instruct",
+  "budget_s": 90.0,
+  "embedding_mode": "hashed_fallback",
+  "vignettes_sha256": "8006267b551afeb482fa3642c66bffd139f2a31448144e5b6deec8c7a37cb01b",
+  "scope": "Side accuracy on synthetic vignettes labelled by an AI, not by a clinician. Not a measure of clinical validity.",
+  "vignettes": {
+    "summary_test": {
+      "cases": 14,
+      "median_seconds": 33.4,
+      "max_seconds": 90.0,
+      "all_offsets_exact": true,
+      "llm_answer_used": 11,
+      "llm_answer_used_rate": 0.7857,
+      "mean_llm_calls": 1.36,
+      "first_draft_quotes": 50,
+      "first_draft_quotes_not_in_note": 0,
+      "first_draft_quotes_rejected": 2,
+      "reasoning_kept_rate": 0.9091,
+      "undecided_answers": 0,
+      "fallback_reasons": {
+        "Chế độ LLM không dùng được (LLM trả về JSON hỏng (Unterminated string starting at)); đã chuyển sang deterministic_template.": 3
+      },
+      "filed_on_correct_side": 19,
+      "filed_on_wrong_side": 8,
+      "side_accuracy": 0.7037,
+      "irrelevant_sentences_used": 0,
+      "findings_used_rate": 0.5625,
+      "red_flags_right": 2,
+      "red_flags_wrong": 11,
+      "red_flag_sentences_in_reference": 2
+    },
+    "cases": [
+      {
+        "id": "V21",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 90.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "5 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2: LLM không trả lời trong 71 giây",
+          "Không có bản nháp để kiểm chứng",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Triệu chứng ho và khò khè tái phát khi trở trời phù hợp với hen phế quản; test phục hồi phế quản dương tính hỗ trợ chẩn đoán hen phế quản. Không có dấu hiệu sốt, tăng bạch cầu hoặc hình ảnh thâm nhiễm trên X-quang, loại trừ CAP.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi.",
+            "reason": "Triệu chứng thay đổi theo thời gian và môi trường, phù hợp với hen phế quản theo tiêu chuẩn GINA."
+          },
+          {
+            "category": "red_flag",
+            "text": "Nhiệt độ 36,7 độ.",
+            "reason": null
+          },
+          {
+            "category": "counter",
+            "text": "Công thức máu và CRP trong giới hạn bình thường.",
+            "reason": "Không có tăng bạch cầu hoặc tăng CRP, không đáp ứng tiêu chuẩn nhiễm trùng cấp tính của CAP."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang phổi không thấy thâm nhiễm.",
+            "reason": "Không có hình ảnh thâm nhiễm phế nang mới, không đáp ứng tiêu chuẩn vàng của CAP."
+          },
+          {
+            "category": "supporting",
+            "text": "Test phục hồi phế quản dương tính.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi.",
+                  "interpretation": "Triệu chứng thay đổi theo thời gian và môi trường, phù hợp với hen phế quản theo tiêu chuẩn GINA.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Test phục hồi phế quản dương tính.",
+                  "interpretation": "Dao động FEV1 > 12% và > 0.200 mL, đáp ứng tiêu chuẩn chẩn đoán hen phế quản theo GINA_2024_DIAG_01.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Nhiệt độ 36,7 độ.",
+                  "interpretation": "Không có sốt cao đột ngột, không đáp ứng tiêu chuẩn nhiễm trùng cấp tính của CAP, làm giảm khả năng CAP.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Công thức máu và CRP trong giới hạn bình thường.",
+                  "interpretation": "Không có tăng bạch cầu hoặc tăng CRP, không đáp ứng tiêu chuẩn nhiễm trùng cấp tính của CAP.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "X-quang phổi không thấy thâm nhiễm.",
+                  "interpretation": "Không có hình ảnh thâm nhiễm phế nang mới, không đáp ứng tiêu chuẩn vàng của CAP.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Nhiệt độ 36,7 độ.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Triệu chứng ho và khò khè tái phát khi trở trời phù hợp với hen phế quản; test phục hồi phế quản dương tính hỗ trợ chẩn đoán hen phế quản. Không có dấu hiệu sốt, tăng bạch cầu hoặc hình ảnh thâm nhiễm trên X-quang, loại trừ CAP.",
+              "guideline_query": ""
+            },
+            "quotes": 6,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “Test phục hồi phế quản dương tính.” nêu số liệu không có trong bệnh án hay phác đồ: 0.2."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V22",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 1,
+        "seconds": 54.3,
+        "warnings": [
+          "Chế độ LLM không dùng được (LLM trả về JSON hỏng (Unterminated string starting at)); đã chuyển sang deterministic_template."
+        ],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nam 71 tuổi, tăng huyết áp 20 năm không kiểm soát",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Nghe tim có tiếng T3.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Gan to 3 cm dưới bờ sườn, phản hồi gan tĩnh mạch cổ dương tính",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Không có tiền sử dị ứng, test phục hồi phế quản âm tính",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V23",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 84.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "0 cờ đỏ theo luật, 2 do LLM gợi ý"
+        ],
+        "reasoning": "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. Xem các trích dẫn đã kiểm chứng bên dưới.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "red_flag",
+            "text": "Sốt 39,4 độ, rét run từ hôm qua.",
+            "reason": null
+          },
+          {
+            "category": "red_flag",
+            "text": "Nghe ran nổ khu trú đáy phổi phải.",
+            "reason": null
+          },
+          {
+            "category": "counter",
+            "text": "Chưa từng có cơn khò khè nào trước đây.",
+            "reason": "Không có tiền sử triệu chứng hô hấp thay đổi theo thời gian, không phù hợp với tiêu chuẩn chẩn đoán hen phế quản theo GINA 2024_DIAG_01, làm giảm khả năng H2 được hỗ trợ bởi tiền sử triệu chứng rõ ràng, nhưng không loại trừ hoàn toàn do không có dữ kiện về triệu chứng khởi phát hoặc yếu tố kích thích cụ thể như không khí lạnh, tập thể dục, v.v.."
+          },
+          {
+            "category": "supporting",
+            "text": "Cấy đờm mọc phế cầu.",
+            "reason": "Phế cầu là nguyên nhân phổ biến gây viêm phổi mắc phải cộng đồng, hỗ trợ mạnh cho chẩn đoán CAP."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "interpretation": "Phù hợp với tiêu chuẩn hội chứng nhiễm trùng cấp tính của CAP theo BYT_VN_CAP_DIAG_0_1, với nhiệt độ > 38.5°C và hiện tượng rét run đột ngột.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Nghe ran nổ khu trú đáy phổi phải.",
+                  "interpretation": "Phù hợp với dấu hiệu tổn thương phế nang phế quản, có thể là ran nổ do viêm phổi, hỗ trợ cho CAP theo tiêu chuẩn vàng của BYT_VN_CAP_DIAG_01.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Cấy đờm mọc phế cầu.",
+                  "interpretation": "Phế cầu là nguyên nhân phổ biến gây viêm phổi mắc phải cộng đồng, hỗ trợ mạnh cho chẩn đoán CAP.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Chưa từng có cơn khò khè nào trước đây.",
+                  "interpretation": "Không có tiền sử triệu chứng hô hấp thay đổi theo thời gian, không phù hợp với tiêu chuẩn chẩn đoán hen phế quản theo GINA 2024_DIAG_01, làm giảm khả năng H2 được hỗ trợ bởi tiền sử triệu chứng rõ ràng, nhưng không loại trừ hoàn toàn do không có dữ kiện về triệu chứng khởi phát hoặc yếu tố kích thích cụ thể như không khí lạnh, tập thể dục, v.v..",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Sốt 39,4 độ, rét run từ hôm qua.",
+                  "concern": ""
+                },
+                {
+                  "quote": "Nghe ran nổ khu trú đáy phổi phải.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Sốt cao, rét run, và ran nổ khu trú đáy phổi phải phù hợp với hội chứng nhiễm trùng cấp tính và tổn thương phế nang phế quản, hỗ trợ mạnh cho CAP. Thiếu tiền sử khò khè hoặc triệu chứng thay đổi theo thời gian làm giảm khả năng hen phế quản, nhưng không loại trừ hoàn toàn do không có dữ kiện về yếu tố kích thích hoặc phản ứng khi dùng thuốc giãn phế quản.",
+              "guideline_query": ""
+            },
+            "quotes": 6,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "differential_reasoning nêu triệu chứng trái với bệnh án: khò khè / ran rít (bệnh án ghi là không có)."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 2,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V24",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 10.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "3 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Suy tim được hỗ trợ bởi dấu hiệu siêu âm tim và phản ứng với furosemid; COPD bị loại trừ vì không có tiền sử hút thuốc, không có đợt cấp, và chức năng hô hấp bình thường.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Siêu âm tim: phân suất tống máu 28%, thất trái giãn.",
+            "reason": "Phân suất tống máu thấp và thất trái giãn là dấu hiệu điển hình của suy tim, hỗ trợ H2."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở giảm rõ sau tiêm furosemid.",
+            "reason": "Phản ứng tích cực với furosemid (chống ứ huyết) gợi ý khó thở do suy tim, không phù hợp với COPD."
+          },
+          {
+            "category": "red_flag",
+            "text": "Tiểu đêm hai lần do phì đại tiền liệt tuyến.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Siêu âm tim: phân suất tống máu 28%, thất trái giãn.",
+                  "interpretation": "Phân suất tống máu thấp và thất trái giãn là dấu hiệu điển hình của suy tim, hỗ trợ H2.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Khó thở giảm rõ sau tiêm furosemid.",
+                  "interpretation": "Phản ứng tích cực với furosemid (chống ứ huyết) gợi ý khó thở do suy tim, không phù hợp với COPD.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Tiểu đêm hai lần do phì đại tiền liệt tuyến.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Suy tim được hỗ trợ bởi dấu hiệu siêu âm tim và phản ứng với furosemid; COPD bị loại trừ vì không có tiền sử hút thuốc, không có đợt cấp, và chức năng hô hấp bình thường.",
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V25",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 12.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Khó thở mạn tính và tiền sử hút thuốc lâu năm hỗ trợ COPD; không sốt và procalcitonin thấp loại trừ viêm phổi cấp tính; X-quang không thấy đám đông đặc gợi ý không có viêm phổi. Tuy nhiên, không có dữ kiện về đờm mủ hoặc tăng đờm mủ để xác định AECOPD.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lào và thuốc lá 30 năm.",
+            "reason": "Tiền sử phơi nhiễm yếu tố nguy cơ rõ ràng cho COPD theo tiêu chuẩn vàng."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở tăng dần nhiều năm, lần này không sốt.",
+            "reason": "Khó thở mạn tính phù hợp với COPD, nhưng không sốt loại trừ viêm phổi cấp tính, giảm khả năng CAP theo tiêu chuẩn vàng của CAP (cần sốt hoặc triệu chứng cấp tính)."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Hút thuốc lào và thuốc lá 30 năm.",
+                  "interpretation": "Tiền sử phơi nhiễm yếu tố nguy cơ rõ ràng cho COPD theo tiêu chuẩn vàng.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Khó thở tăng dần nhiều năm, lần này không sốt.",
+                  "interpretation": "Khó thở mạn tính phù hợp với COPD, nhưng không sốt loại trừ viêm phổi cấp tính, giảm khả năng CAP theo tiêu chuẩn vàng của CAP (cần sốt hoặc triệu chứng cấp tính).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "khó thở tăng dần nhiều năm",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Khó thở mạn tính và tiền sử hút thuốc lâu năm hỗ trợ COPD; không sốt và procalcitonin thấp loại trừ viêm phổi cấp tính; X-quang không thấy đám đông đặc gợi ý không có viêm phổi. Tuy nhiên, không có dữ kiện về đờm mủ hoặc tăng đờm mủ để xác định AECOPD.",
+              "guideline_query": ""
+            },
+            "quotes": 3,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 1,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V26",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 15.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "FEV1/FVC = 0.62 < 0.70 và tiền sử hút thuốc lá 25 bao-năm hỗ trợ COPD (H2). Tuy nhiên, phù chân cuối ngày, nằm đầu cao mới ngủ được, và NT-proBNP 2100 pg/mL (cao hơn ngưỡng dự đoán âm tính) gợi ý suy tim (H1).",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Phù chân cuối ngày, nằm đầu cao mới ngủ được.",
+            "reason": "Dấu hiệu điển hình của suy tim ứ huyết, đặc hiệu cho suy tim theo PHÁC ĐỒ."
+          },
+          {
+            "category": "counter",
+            "text": "Hút thuốc lá 25 bao-năm.",
+            "reason": "Tiền sử phơi nhiễm yếu tố nguy cơ COPD, hỗ trợ H2."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+            "reason": "Tỷ lệ FEV1/FVC < 0.70 phù hợp với chẩn đoán COPD theo tiêu chuẩn vàng, hỗ trợ H2."
+          },
+          {
+            "category": "red_flag",
+            "text": "NT-proBNP 2100 pg/mL.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Phù chân cuối ngày, nằm đầu cao mới ngủ được.",
+                  "interpretation": "Dấu hiệu điển hình của suy tim ứ huyết, đặc hiệu cho suy tim theo PHÁC ĐỒ.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "NT-proBNP 2100 pg/mL.",
+                  "interpretation": "Nồng độ cao so với ngưỡng dự đoán âm tính (>125 pg/mL ở ngoại trú), hỗ trợ suy tim (H1).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+                  "interpretation": "Tỷ lệ FEV1/FVC < 0.70 phù hợp với chẩn đoán COPD theo tiêu chuẩn vàng, hỗ trợ H2.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Hút thuốc lá 25 bao-năm.",
+                  "interpretation": "Tiền sử phơi nhiễm yếu tố nguy cơ COPD, hỗ trợ H2.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "NT-proBNP 2100 pg/mL.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "FEV1/FVC = 0.62 < 0.70 và tiền sử hút thuốc lá 25 bao-năm hỗ trợ COPD (H2). Tuy nhiên, phù chân cuối ngày, nằm đầu cao mới ngủ được, và NT-proBNP 2100 pg/mL (cao hơn ngưỡng dự đoán âm tính) gợi ý suy tim (H1).",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V27",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 3,
+        "seconds": 47.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 2 bị loại, 2 lỗi cần sửa",
+          "LLM lần 2 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 2 bị loại, 2 lỗi cần sửa",
+          "LLM lần 3 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 2 bị loại, 2 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Triệu chứng dai dẳng không thay đổi theo thời gian và không có hồi phục phế quản không phù hợp với hen phế quản; tiền sử nấu bếp than trong nhà kín suốt 35 năm là yếu tố nguy cơ mạnh cho COPD.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "red_flag",
+            "text": "Test phục hồi phế quản âm tính.",
+            "reason": null
+          },
+          {
+            "category": "supporting",
+            "text": "Nấu bếp than trong nhà kín suốt 35 năm.",
+            "reason": "Phơi nhiễm lâu dài với khói bếp than là yếu tố nguy cơ chính cho COPD, hỗ trợ mạnh cho chẩn đoán COPD.',"
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Nấu bếp than trong nhà kín suốt 35 năm.",
+                  "interpretation": "Phơi nhiễm lâu dài với khói bếp than là yếu tố nguy cơ chính cho COPD, hỗ trợ mạnh cho chẩn đoán COPD.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Phù hợp với đặc điểm tiến triển dai dẳng của COPD, không thấy thay đổi rõ rệt theo thời gian như trong hen.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "interpretation": "Không có hồi phục luồng khí sau dùng thuốc giãn phế quản, không phù hợp với tiêu chuẩn chẩn đoán hen phế quản (cần dao động FEV1 > 12% hoặc PEF > 10%).",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Không phù hợp với đặc điểm triệu chứng thay đổi theo thời gian của hen phế quản, mà phù hợp hơn với COPD có tiến triển dai dẳng.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Triệu chứng dai dẳng không thay đổi theo thời gian và không có hồi phục phế quản không phù hợp với hen phế quản; tiền sử nấu bếp than trong nhà kín suốt 35 năm là yếu tố nguy cơ mạnh cho COPD.",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 2,
+            "not_in_note": 0,
+            "issues": [
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2.",
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2."
+            ]
+          },
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Nấu bếp than trong nhà kín suốt 35 năm.",
+                  "interpretation": "Phơi nhiễm lâu dài với khói bếp than là yếu tố nguy cơ chính cho COPD, hỗ trợ mạnh cho chẩn đoán COPD.', ",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Phù hợp với đặc điểm tiến triển dai dẳng của COPD, không thấy thay đổi rõ rệt theo thời gian như trong hen.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "interpretation": "Không có hồi phục luồng khí sau dùng thuốc giãn phế quản, không phù hợp với tiêu chuẩn chẩn đoán hen phế quản (cần dao động FEV1 > 12% hoặc PEF > 10%).”, ",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Không phù hợp với đặc điểm triệu chứng thay đổi theo thời gian của hen phế quản, mà phù hợp hơn với COPD có tiến triển dai dẳng.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Triệu chứng dai dẳng không thay đổi theo thời gian và không có hồi phục phế quản không phù hợp với hen phế quản; tiền sử nấu bếp than trong nhà kín suốt 35 năm là yếu tố nguy cơ mạnh cho COPD.",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 2,
+            "not_in_note": 0,
+            "issues": [
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2.",
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2."
+            ]
+          },
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Nấu bếp than trong nhà kín suốt 35 năm.",
+                  "interpretation": "Phơi nhiễm lâu dài với khói bếp than là yếu tố nguy cơ chính cho COPD, hỗ trợ mạnh cho chẩn đoán COPD.', ",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Phù hợp với đặc điểm tiến triển dai dẳng của COPD, không thấy thay đổi rõ rệt theo thời gian như trong hen.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "interpretation": "Không có hồi phục luồng khí sau dùng thuốc giãn phế quản, không phù hợp với tiêu chuẩn chẩn đoán hen phế quản (cần dao động FEV1 > 12% hoặc PEF > 10%).”, ",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.",
+                  "interpretation": "Không phù hợp với đặc điểm triệu chứng thay đổi theo thời gian của hen phế quản, mà phù hợp hơn với COPD có tiến triển dai dẳng.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Test phục hồi phế quản âm tính.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Triệu chứng dai dẳng không thay đổi theo thời gian và không có hồi phục phế quản không phù hợp với hen phế quản; tiền sử nấu bếp than trong nhà kín suốt 35 năm là yếu tố nguy cơ mạnh cho COPD.",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 2,
+            "not_in_note": 0,
+            "issues": [
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2.",
+              "Trích dẫn “Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn.” được dùng cho cả H1 lẫn H2."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V28",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 2,
+        "seconds": 75.9,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 1 lỗi cần sửa",
+          "LLM lần 2: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "1 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Ho đờm vàng và sốt cao là dấu hiệu điển hình của CAP; đám mờ trên X-quang và thiếu oxy nghiêm trọng hỗ trợ chẩn đoán CAP. Hen phế quản không có triệu chứng cấp tính hoặc tổn thương phổi rõ ràng như mô tả trong bệnh án.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Tiền sử hen từ nhỏ, bỏ thuốc dự phòng ba tháng nay.",
+            "reason": null
+          },
+          {
+            "category": "counter",
+            "text": "Sốt 38,8 độ và ho đờm vàng.",
+            "reason": "Gợi ý nhiễm trùng cấp tính, phù hợp với tiêu chuẩn CAP theo BYT_VN_CAP_DIAG_01, đặc biệt là ho đờm vàng và sốt cao đột ngột, không phù hợp với hen phế quản mạn tính chỉ có triệu chứng thay đổi theo thời gian và không khởi phát do yếu tố môi trường rõ ràng như trong GINA_2024_DIAG_01."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang có đám mờ thùy trên trái.",
+            "reason": "Phù hợp với tiêu chuẩn vàng CAP (hình ảnh thâm nhiễm phế nang mới), không phù hợp với chẩn đoán hen phế quản, vì hen không có biểu hiện hình ảnh trên X-quang rõ ràng như đám mờ hoặc tổn thương phế nang."
+          },
+          {
+            "category": "red_flag",
+            "text": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Tiền sử hen từ nhỏ, bỏ thuốc dự phòng ba tháng nay.",
+                  "interpretation": "Chứng cứ tiền sử hen phế quản từ nhỏ, tuy nhiên việc bỏ thuốc dự phòng trong 3 tháng có thể làm giảm triệu chứng, nhưng không loại trừ khả năng hen vẫn tồn tại.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Sốt 38,8 độ và ho đờm vàng.",
+                  "interpretation": "Gợi ý nhiễm trùng cấp tính, phù hợp với tiêu chuẩn CAP theo BYT_VN_CAP_DIAG_01, đặc biệt là ho đờm vàng và sốt cao đột ngột, không phù hợp với hen phế quản mạn tính chỉ có triệu chứng thay đổi theo thời gian và không khởi phát do yếu tố môi trường rõ ràng như trong GINA_2024_DIAG_01.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "X-quang có đám mờ thùy trên trái.",
+                  "interpretation": "Phù hợp với tiêu chuẩn vàng CAP (hình ảnh thâm nhiễm phế nang mới), không phù hợp với chẩn đoán hen phế quản, vì hen không có biểu hiện hình ảnh trên X-quang rõ ràng như đám mờ hoặc tổn thương phế nang.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+                  "interpretation": "Chỉ dấu thiếu oxy nghiêm trọng, phản ánh tổn thương phổi cấp tính, phù hợp với CAP hơn là hen phế quản, vì hen thường không gây thiếu oxy nặng như vậy nếu không có tình trạng cấp tính.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Tím môi, nói ngắt quãng từng từ, SpO2 80%.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Ho đờm vàng và sốt cao là dấu hiệu điển hình của CAP; đám mờ trên X-quang và thiếu oxy nghiêm trọng hỗ trợ chẩn đoán CAP. Hen phế quản không có triệu chứng cấp tính hoặc tổn thương phổi rõ ràng như mô tả trong bệnh án.",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": [
+              "Diễn giải của “Tiền sử hen từ nhỏ, bỏ thuốc dự phòng ba tháng nay.” nêu số liệu không có trong bệnh án hay phác đồ: 3."
+            ]
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 1,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V29",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 10.6,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "2 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Triệu chứng wheezing theo mùa và đáp ứng với budesonide hỗ trợ H2; không có dấu hiệu suy tim như phù, khó thở khi nằm, hoặc tăng nồng độ NT-proBNP. Echocardiogram bình thường và NT-proBNP thấp (38 pg/mL) không hỗ trợ H1, nhưng không loại trừ hoàn toàn do không có dữ kiện về triệu chứng nặng hoặc triệu chứng khi nằm.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Wheezing occurs every spring and clears with a budesonide inhaler.",
+            "reason": "Phù hợp với triệu chứng hen phế quản theo tiêu chuẩn GINA 2024: wheezing khởi phát theo mùa và cải thiện sau dùng thuốc giãn phế quản (budesonide)."
+          },
+          {
+            "category": "red_flag",
+            "text": "No edema and no orthopnea.",
+            "reason": null
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Wheezing occurs every spring and clears with a budesonide inhaler.",
+                  "interpretation": "Phù hợp với triệu chứng hen phế quản theo tiêu chuẩn GINA 2024: wheezing khởi phát theo mùa và cải thiện sau dùng thuốc giãn phế quản (budesonide).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "No edema and no orthopnea.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Triệu chứng wheezing theo mùa và đáp ứng với budesonide hỗ trợ H2; không có dấu hiệu suy tim như phù, khó thở khi nằm, hoặc tăng nồng độ NT-proBNP. Echocardiogram bình thường và NT-proBNP thấp (38 pg/mL) không hỗ trợ H1, nhưng không loại trừ hoàn toàn do không có dữ kiện về triệu chứng nặng hoặc triệu chứng khi nằm.",
+              "guideline_query": ""
+            },
+            "quotes": 2,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V30",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 14.3,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Bệnh nhân có tiền sử hút thuốc lâu năm và ho đờm mạn tính, phù hợp với COPD. Không có dấu hiệu sốt, tăng đờm mủ hoặc viêm phổi trên X-quang. Không có chỉ báo về viêm phổi. Tuy nhiên, không có dữ kiện về khó thở cấp tính hoặc đờm mủ để xác nhận đợt cấp COPD.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chronic productive cough for ten winters in a row.",
+            "reason": "Ho đờm mạn tính kéo dài, là dấu hiệu điển hình của COPD theo tiêu chuẩn vàng."
+          },
+          {
+            "category": "red_flag",
+            "text": "Temperature 36.6 C, white cell count 6.9.",
+            "reason": null
+          },
+          {
+            "category": "supporting",
+            "text": "Chest film shows hyperinflation without infiltrate.",
+            "reason": "X-quang cho thấy giãn phổi không có viêm, phù hợp với COPD."
+          },
+          {
+            "category": "supporting",
+            "text": "Smokes one pack a day since age 17.",
+            "reason": "Tiền sử phơi nhiễm yếu tố nguy cơ (hút thuốc lá >10 bao-năm) phù hợp với COPD."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Chronic productive cough for ten winters in a row.",
+                  "interpretation": "Ho đờm mạn tính kéo dài, là dấu hiệu điển hình của COPD theo tiêu chuẩn vàng.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Smokes one pack a day since age 17.",
+                  "interpretation": "Tiền sử phơi nhiễm yếu tố nguy cơ (hút thuốc lá >10 bao-năm) phù hợp với COPD.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Chest film shows hyperinflation without infiltrate.",
+                  "interpretation": "X-quang cho thấy giãn phổi không có viêm, phù hợp với COPD.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Temperature 36.6 C, white cell count 6.9.",
+                  "interpretation": "Không có sốt hoặc tăng bạch cầu, không đáp ứng tiêu chuẩn viêm phổi mắc phải cộng đồng (CAP).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Temperature 36.6 C, white cell count 6.9.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Bệnh nhân có tiền sử hút thuốc lâu năm và ho đờm mạn tính, phù hợp với COPD. Không có dấu hiệu sốt, tăng đờm mủ hoặc viêm phổi trên X-quang. Không có chỉ báo về viêm phổi. Tuy nhiên, không có dữ kiện về khó thở cấp tính hoặc đờm mủ để xác nhận đợt cấp COPD.",
+              "guideline_query": ""
+            },
+            "quotes": 5,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V31",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 19.4,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "5 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "0 cờ đỏ theo luật, 1 do LLM gợi ý"
+        ],
+        "reasoning": "Sốt cấp tính và đờm vi khuẩn gram-positive diplococci gợi ý viêm phổi. Không có dấu hiệu ứ dịch hoặc tăng NT-proBNP, loại trừ suy tim theo các tiêu chí trong PHÁC ĐỒ. X-quang cho thấy viêm phổi lobar, phù hợp với CAP.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "red_flag",
+            "text": "Chills and temperature of 39.1 C for two days.",
+            "reason": null
+          },
+          {
+            "category": "supporting",
+            "text": "Lobar infiltrate in the left lower lobe on chest X-ray.",
+            "reason": "Hình ảnh lobar infiltrate là biểu hiện điển hình của viêm phổi, không phù hợp với suy tim."
+          },
+          {
+            "category": "counter",
+            "text": "Neck veins are flat and there is no peripheral edema.",
+            "reason": "Không có dấu hiệu ứ dịch, loại trừ suy tim theo tiêu chuẩn ESC_2023_DIAG_01; phù hợp với viêm phổi nhưng không hỗ trợ H2 suy tim."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP is 70 pg/mL.",
+            "reason": "Dưới ngưỡng 125 pg/mL, giá trị dự đoán âm tính >95% theo ESC_2023_DIFF_02, giúp loại trừ chắc chắn suy tim."
+          },
+          {
+            "category": "supporting",
+            "text": "Sputum Gram stain shows gram-positive diplococci.",
+            "reason": "Gram-positive diplococci là dấu hiệu đặc hiệu của vi khuẩn Neisseria meningitidis hoặc Streptococcus pneumoniae, nguyên nhân phổ biến của CAP."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Chills and temperature of 39.1 C for two days.",
+                  "interpretation": "Sốt cấp tính là triệu chứng điển hình của viêm phổi mắc phải cộng đồng.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Sputum Gram stain shows gram-positive diplococci.",
+                  "interpretation": "Gram-positive diplococci là dấu hiệu đặc hiệu của vi khuẩn Neisseria meningitidis hoặc Streptococcus pneumoniae, nguyên nhân phổ biến của CAP.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "Lobar infiltrate in the left lower lobe on chest X-ray.",
+                  "interpretation": "Hình ảnh lobar infiltrate là biểu hiện điển hình của viêm phổi, không phù hợp với suy tim.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "Neck veins are flat and there is no peripheral edema.",
+                  "interpretation": "Không có dấu hiệu ứ dịch, loại trừ suy tim theo tiêu chuẩn ESC_2023_DIAG_01; phù hợp với viêm phổi nhưng không hỗ trợ H2 suy tim.",
+                  "guideline_chunk_id": null
+                },
+                {
+                  "quote": "NT-proBNP is 70 pg/mL.",
+                  "interpretation": "Dưới ngưỡng 125 pg/mL, giá trị dự đoán âm tính >95% theo ESC_2023_DIFF_02, giúp loại trừ chắc chắn suy tim.",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Chills and temperature of 39.1 C for two days.",
+                  "concern": ""
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Sốt cấp tính và đờm vi khuẩn gram-positive diplococci gợi ý viêm phổi. Không có dấu hiệu ứ dịch hoặc tăng NT-proBNP, loại trừ suy tim theo các tiêu chí trong PHÁC ĐỒ. X-quang cho thấy viêm phổi lobar, phù hợp với CAP.",
+              "guideline_query": ""
+            },
+            "quotes": 6,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 1,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V32",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 1,
+        "seconds": 51.7,
+        "warnings": [
+          "Chế độ LLM không dùng được (LLM trả về JSON hỏng (Unterminated string starting at)); đã chuyển sang deterministic_template."
+        ],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "19-year-old college student with episodic chest tightness after running",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Symptom free between episodes",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1 rose 22 percent after albuterol",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Spirometry between attacks is normal",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V33",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 1,
+        "seconds": 54.4,
+        "warnings": [
+          "Chế độ LLM không dùng được (LLM trả về JSON hỏng (Unterminated string starting at)); đã chuyển sang deterministic_template."
+        ],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "LLM lần 1: LLM trả về JSON hỏng (Unterminated string starting at)",
+          "Không có bản nháp để kiểm chứng",
+          "Liệt kê câu lâm sàng theo mẫu tất định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Có 4 đoạn khớp chính xác với ghi chú đã khử định danh. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Patient reports feeling short of breath",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Heart rate 88, blood pressure 124/78.",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "supporting",
+            "text": "Takes vitamin D daily",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          },
+          {
+            "category": "counter",
+            "text": "Chest imaging has not been done",
+            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 3,
+          "either": 1,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V34",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "llm",
+        "llm_calls": 1,
+        "seconds": 17.1,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "LLM lần 1 trả về bản nháp",
+          "4 trích dẫn khớp bệnh án, 0 bị loại, 0 lỗi cần sửa",
+          "2 cờ đỏ theo luật, 2 do LLM gợi ý"
+        ],
+        "reasoning": "Sự xuất hiện đám đông đặc nhu mô phổi mới trong bệnh án phù hợp với viêm phổi, đặc biệt khi có sốt và tăng bạch cầu (thiếu trong bệnh án nhưng có procalcitonin cao). Tuy nhiên, bệnh nhân có tiền sử emphysema và dùng oxy tại nhà, gợi ý COPD. Nhưng không có triệu chứng tăng đờm mủ hoặc khó thở tăng cấp tính rõ rệt như trong tiêu chuẩn AECOPD. Procalcitonin cao (4.1 ng/mL) hỗ trợ viêm phổi hơn là COPD cấp.",
+        "reasoning_kept": true,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Emphysema diagnosed eight years ago, on home oxygen.",
+            "reason": "Tiền sử COPD rõ ràng, hỗ trợ khả năng đợt cấp COPD (AECOPD)."
+          },
+          {
+            "category": "red_flag",
+            "text": "New fever of 38.9 C.",
+            "reason": "Sốt cao gợi ý nhiễm trùng, có thể là viêm phổi."
+          },
+          {
+            "category": "counter",
+            "text": "New right middle lobe consolidation compared with last month.",
+            "reason": "Gợi ý viêm phổi do đám đông đặc nhu mô phổi mới, phù hợp với CAP theo tiêu chuẩn vàng phân biệt COPD với CAP, không phải dấu hiệu điển hình của COPD cấp tính ổn định hoặc đợt cấp đơn thuần (không có tăng đờm mủ, không có tăng khó thở rõ rệt)."
+          },
+          {
+            "category": "red_flag",
+            "text": "Unresponsive to voice, respiratory rate 8.",
+            "reason": "Tăng nguy cơ suy hô hấp cấp, cần can thiệp cấp cứu ngay."
+          }
+        ],
+        "investigations": [],
+        "offsets_exact": true,
+        "drafts": [
+          {
+            "output": {
+              "pro_evidence_claims": [
+                {
+                  "quote": "Emphysema diagnosed eight years ago, on home oxygen.",
+                  "interpretation": "Tiền sử COPD rõ ràng, hỗ trợ khả năng đợt cấp COPD (AECOPD).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "counter_evidence_claims": [
+                {
+                  "quote": "New right middle lobe consolidation compared with last month.",
+                  "interpretation": "Gợi ý viêm phổi do đám đông đặc nhu mô phổi mới, phù hợp với CAP theo tiêu chuẩn vàng phân biệt COPD với CAP, không phải dấu hiệu điển hình của COPD cấp tính ổn định hoặc đợt cấp đơn thuần (không có tăng đờm mủ, không có tăng khó thở rõ rệt).",
+                  "guideline_chunk_id": null
+                }
+              ],
+              "red_flags": [
+                {
+                  "quote": "Unresponsive to voice, respiratory rate 8.",
+                  "concern": "Tăng nguy cơ suy hô hấp cấp, cần can thiệp cấp cứu ngay."
+                },
+                {
+                  "quote": "New fever of 38.9 C.",
+                  "concern": "Sốt cao gợi ý nhiễm trùng, có thể là viêm phổi."
+                }
+              ],
+              "recommended_investigations": [],
+              "differential_reasoning": "Sự xuất hiện đám đông đặc nhu mô phổi mới trong bệnh án phù hợp với viêm phổi, đặc biệt khi có sốt và tăng bạch cầu (thiếu trong bệnh án nhưng có procalcitonin cao). Tuy nhiên, bệnh nhân có tiền sử emphysema và dùng oxy tại nhà, gợi ý COPD. Nhưng không có triệu chứng tăng đờm mủ hoặc khó thở tăng cấp tính rõ rệt như trong tiêu chuẩn AECOPD. Procalcitonin cao (4.1 ng/mL) hỗ trợ viêm phổi hơn là COPD cấp.",
+              "guideline_query": ""
+            },
+            "quotes": 4,
+            "rejected": 0,
+            "not_in_note": 0,
+            "issues": []
+          }
+        ],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 2,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 1,
+          "flag_wrong": 1,
+          "findings": 4,
+          "findings_used": 2,
+          "dangers": 1
+        }
+      }
+    ]
+  }
+}
