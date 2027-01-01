@@ -509,9 +509,19 @@ export interface AgentExplainRequest {
   calibrated_probabilities?: Record<string, number>;
 }
 
+/** One executed node of the agent graph (what ran and what it found, not LLM reasoning) */
+export interface AgentStep {
+  node: "triage" | "retrieve" | "reason" | "ground" | "safety";
+  detail: string;
+  duration_ms: number;
+}
+
 export interface AgentExplainResponse {
   status?: string;
+  /** Mode that produced this answer: deterministic_template | llm */
   reasoning_mode?: string;
+  llm_model?: string | null;
+  agent_trace?: AgentStep[];
   /** hybrid_rrf | bm25_only | bm25_fallback_on_error */
   retrieval_mode?: string | null;
   /** Dense encoder behind Qdrant vectors, e.g. all-mpnet-base-v2 or hashed_fallback */

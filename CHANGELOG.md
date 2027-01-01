@@ -4,6 +4,19 @@ Tất cả các thay đổi quan trọng trong dự án M-CDSS (Multimodal Clini
 
 ---
 
+## [Agentic RAG: chế độ LLM] - 2027-01-01
+
+### Thêm
+- Chế độ `reasoning_mode = "llm"` cho `/agent/explain` (mặc định tắt): JSON có cấu trúc, kiểm chứng trích dẫn/số liệu/mã phác đồ, vòng tự sửa, LLM tự xin tra thêm phác đồ, tự lùi về template khi lỗi. Chi tiết: `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6.
+- Phản hồi có thêm `llm_model`, `agent_trace`; `claim_audits` có thêm `category`, `source_type`, `guideline_chunk_id`. Giao diện hiển thị `warning` và các bước tác tử.
+- `src/agent/safety_auditor.py`: cờ đỏ về nhịp thở, phù phổi cấp, hội chứng vành cấp, ý thức.
+
+### Đã sửa
+- `/agent/explain` nay chạy qua `DiagnosticStateGraph`; trước đó route tự cài lại luồng riêng, còn graph không được dùng, gán cứng `PT-0044`/`PT-0254` và tự chèn claim giả để bộ lọc loại bỏ.
+- Cờ đỏ SpO2 và huyết áp đọc giá trị số trong ghi chú (`triage_rules.py`, lấy từ nhánh `cuong-baocao`). Trước đó chỉ khớp chuỗi cố định `spo2 < 88` nên bỏ sót ghi chú như `SpO2: 68.9%`.
+
+---
+
 ## [Phase 3 / Backlog 08–10, Thành viên 1 + rà soát] - 2026-11-23
 
 ### Đã sửa – dữ liệu canonical (thay bản 2026-11-18)

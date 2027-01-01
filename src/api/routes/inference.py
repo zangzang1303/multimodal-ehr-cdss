@@ -20,6 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from datetime import datetime, timezone
+from src.agent.llm_client import LLMError, load_llm_client
 from src.api.schemas import (
     BaselineModelResult,
     ModalityStreamResult,
@@ -114,6 +115,14 @@ def _softmax_top(scores: dict[str, float]) -> tuple[str, float]:
     return best_k, round(exps[best_k] / total, 4)
 
 
+def _configured_reasoning_mode() -> str:
+    """Mode /agent/explain will try first; a failing LLM still falls back per request."""
+    try:
+        return "llm" if load_llm_client() else "deterministic_template"
+    except LLMError:
+        return "deterministic_template"
+
+
 @router.options("/status")
 async def options_status():
     """Direct OPTIONS handler for status endpoint."""
@@ -126,7 +135,7 @@ async def inference_status():
     return {
         "status": "inference_service_ready",
         "supported_baselines": ["classical", "tabular_deep", "text_only"],
-        "reasoning_mode": "deterministic_template",
+        "reasoning_mode": _configured_reasoning_mode(),
         "model_card": _load_model_card_metadata(),
     }
 

@@ -283,3 +283,47 @@ Trả về kết quả dưới định dạng JSON duy nhất:
             "guideline_sources": [c["source"] for c in guideline_chunks]
         }
 ```
+
+---
+
+## 6. HIỆN THỰC TRONG MÃ NGUỒN
+
+Mục 1–5 là thiết kế ban đầu. Phần này mô tả những gì đang chạy sau `POST /api/v1/agent/explain`.
+
+```
+triage ──> retrieve ──> reason ──> ground ──> safety
+              ▲           ▲          │
+              │           └──────────┤ có lỗi kiểm chứng: LLM sửa bản nháp
+              └──────────────────────┘ LLM xin tra thêm phác đồ (tối đa 1 lần)
+```
+
+| Bước | Mã nguồn | Việc làm |
+| :--- | :--- | :--- |
+| `triage` | `diagnostic_agent.select_hypotheses` | Khử định danh, chọn H1/H2 từ xác suất đã hiệu chuẩn. LLM không được đổi H1/H2. |
+| `retrieve` | `retriever.py` | Truy xuất lai BM25 + Qdrant. |
+| `reason` | `diagnostic_agent.DiagnosticAgent` | LLM trả JSON theo khuôn `ReasonerOutput`, hoặc template tất định. |
+| `ground` | `DiagnosticAgent.verify` | Kiểm chứng từng mục (bảng dưới). |
+| `safety` | `safety_auditor.py` | Cờ đỏ theo luật, luôn chạy. LLM chỉ được thêm, không được bớt. |
+
+**Kiểm chứng đầu ra LLM**
+
+| Nội dung LLM viết | Điều kiện giữ lại |
+| :--- | :--- |
+| Trích dẫn bệnh án | Có nguyên văn trong ghi chú đã khử định danh, không phải dòng hành chính, không bị cắt khỏi câu phủ định, không dùng cho cả H1 lẫn H2 |
+| Mã phác đồ | Nằm trong các đoạn vừa truy xuất |
+| Xét nghiệm đề nghị | Dẫn được mã phác đồ hợp lệ |
+| Diễn giải, biện luận | Mọi con số đều có trong bệnh án, phác đồ hoặc xác suất mô hình; không nêu triệu chứng mà bệnh án phủ định (danh sách 12 triệu chứng phân biệt `_FINDINGS`) |
+
+Mục bị loại được gửi lại cho LLM để sửa. Mỗi yêu cầu có tối đa 3 lượt gọi LLM và một quỹ thời gian chung. Nếu LLM lỗi, hết giờ hoặc không có trích dẫn nào hợp lệ, hệ thống trả kết quả `deterministic_template` và ghi lý do vào `warning`.
+
+**Bật chế độ LLM** (mặc định tắt), ví dụ với Ollama:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+ollama pull qwen3:4b
+MCDSS_LLM_BASE_URL=http://localhost:11434/v1 MCDSS_LLM_MODEL=qwen3:4b uvicorn src.api.main:app --port 8000
+```
+
+Máy chủ nào theo chuẩn OpenAI `/chat/completions` cũng dùng được (vLLM, LM Studio, `transformers serve`). Địa chỉ ngoài mạng nội bộ bị từ chối, trừ khi đặt `MCDSS_LLM_ALLOW_REMOTE=1`. Các biến còn lại nằm trong `.env.example`.
+
+**Giới hạn:** các phép kiểm chỉ chứng minh nguồn gốc của trích dẫn, số liệu và mã phác đồ. Chúng không phát hiện được việc LLM xếp nhầm một câu có thật sang giả thuyết kia, hay suy luận y khoa sai. Chưa có đánh giá định lượng cho chế độ LLM; các số liệu RAG, neo bằng chứng và độ trễ đã công bố đều đo ở `deterministic_template`.

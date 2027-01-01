@@ -348,6 +348,20 @@ class ClaimAudit(BaseModel):
     match_type: str = "none"
     reason: Optional[str] = None
     clinical_interpretation_note: Optional[str] = None
+    category: Optional[Literal["supporting", "counter", "red_flag"]] = None
+    source_type: Literal["patient_note"] = Field(
+        default="patient_note", description="Where the quoted text comes from"
+    )
+    guideline_chunk_id: Optional[str] = Field(
+        default=None, description="Retrieved guideline chunk the LLM cited for this claim"
+    )
+
+
+class AgentStep(BaseModel):
+    """One executed node of the agent graph (what ran and what it found, not LLM reasoning)."""
+    node: Literal["triage", "retrieve", "reason", "ground", "safety"]
+    detail: str
+    duration_ms: float
 
 
 class GuidelineReference(BaseModel):
@@ -401,7 +415,9 @@ class AgentExplainResponse(BaseModel):
     Comprehensive output payload of the Agentic RAG Clinical Consultation.
     """
     status: str = Field(default="success", description="Verification status ('success' or 'insufficient_evidence')")
-    reasoning_mode: str = Field(default="deterministic_template", description="Reasoning mode used to synthesize explanation")
+    reasoning_mode: str = Field(default="deterministic_template", description="Mode that produced this answer: deterministic_template or llm")
+    llm_model: Optional[str] = Field(default=None, description="Model name when reasoning_mode is llm")
+    agent_trace: List[AgentStep] = Field(default_factory=list, description="Agent graph nodes in execution order")
     retrieval_mode: Optional[str] = Field(default=None, description="Guideline retrieval path: hybrid_rrf, bm25_only or bm25_fallback_on_error")
     embedding_mode: Optional[str] = Field(default=None, description="Dense encoder behind Qdrant vectors (model name, hashed_fallback or none)")
     patient_id: str = Field(..., description="Patient identifier")

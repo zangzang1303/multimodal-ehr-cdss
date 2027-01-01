@@ -21,11 +21,20 @@ import {
 } from "lucide-react";
 import {
     AgentExplainResponse,
+    AgentStep,
     explainClinicalCase,
     MultimodalMockResponse,
 } from "@/lib/api";
 import EvidenceViewer from "@/components/EvidenceViewer";
 import GuidelineDrawer from "@/components/GuidelineDrawer";
+
+const AGENT_NODE_LABELS: Record<AgentStep["node"], string> = {
+    triage: "Chọn giả thuyết",
+    retrieve: "Tra phác đồ",
+    reason: "Biện luận",
+    ground: "Kiểm chứng",
+    safety: "Soát cờ đỏ",
+};
 
 interface DiagnosticCardProps {
     result: MultimodalMockResponse;
@@ -94,6 +103,9 @@ export default function DiagnosticCard({
                 target_diagnosis: result.predicted_disease,
                 differential_diagnosis:
                     result.top_k_predictions[1]?.disease || undefined,
+                calibrated_probabilities: Object.fromEntries(
+                    result.top_k_predictions.map((p) => [p.disease, p.probability]),
+                ),
             });
             if (requestId !== requestIdRef.current) return; // a newer prediction superseded this one
             setExplainData(data);
@@ -544,7 +556,9 @@ export default function DiagnosticCard({
                                             Biện Luận Chẩn Đoán Phân Biệt:
                                         </span>
                                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-mono">
-                                            Chế độ: {explainData.reasoning_mode || "deterministic_template"} (Pipeline truy xuất + neo bằng chứng tất định)
+                                            {explainData.reasoning_mode === "llm"
+                                                ? `Chế độ: LLM (${explainData.llm_model}) + kiểm chứng trích dẫn`
+                                                : "Chế độ: deterministic_template (Pipeline truy xuất + neo bằng chứng tất định)"}
                                         </span>
                                         {explainData.retrieval_mode && (
                                             <span
@@ -596,6 +610,20 @@ export default function DiagnosticCard({
                                     {explainData.differential_reasoning}
                                 </p>
 
+                                {explainData.reasoning_mode === "llm" && (
+                                    <p className="text-[11px] text-amber-700 dark:text-amber-300">
+                                        Phần biện luận do mô hình ngôn ngữ viết. Hệ thống chỉ kiểm chứng
+                                        trích dẫn, số liệu và mã phác đồ, không kiểm chứng kết luận y khoa.
+                                    </p>
+                                )}
+
+                                {explainData.warning && (
+                                    <p className="flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
+                                        <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                                        <span>{explainData.warning}</span>
+                                    </p>
+                                )}
+
                                 {/* Red Flags if any */}
                                 {explainData.red_flags &&
                                     explainData.red_flags.length > 0 && (
@@ -643,6 +671,27 @@ export default function DiagnosticCard({
                                         </div>
                                     )}
                             </div>
+
+                            {explainData.agent_trace && explainData.agent_trace.length > 0 && (
+                                <details className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs">
+                                    <summary className="cursor-pointer font-semibold text-slate-700 dark:text-slate-300">
+                                        Các bước tác tử đã chạy ({explainData.agent_trace.length})
+                                    </summary>
+                                    <ol className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-400">
+                                        {explainData.agent_trace.map((step, i) => (
+                                            <li key={`step-${i}`} className="flex gap-2">
+                                                <span className="w-32 flex-shrink-0 font-semibold">
+                                                    {i + 1}. {AGENT_NODE_LABELS[step.node]}
+                                                </span>
+                                                <span className="flex-1">{step.detail}</span>
+                                                <span className="font-mono text-slate-400">
+                                                    {Math.round(step.duration_ms)} ms
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </details>
+                            )}
 
                             {/* Evidence Viewer with Highlighted Spans */}
                             <EvidenceViewer

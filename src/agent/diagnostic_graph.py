@@ -1,327 +1,271 @@
-# ==============================================================================
-# [CHÚ THÍCH MOCK / FALLBACK TRONG FILE - CHỜ MODULE TỪ THÀNH VIÊN 1]
-# LƯU Ý: Nút số 3 (clinical_reasoning_node) trong đồ thị trạng thái này hiện đang
-# sử dụng bộ tổng hợp lập luận theo luật mẫu (rule-based template mock) để phục vụ
-# kiểm thử luồng Full-Stack của Thành viên 3, chờ Thành viên 1 hoàn thiện module
-# Prompt Chain-of-Thought (CoT) đối kháng gọi LLM trong src/agent/diagnostic_agent.py
-# (Backlog 05 - Nhiệm vụ 1.2).
-# ==============================================================================
 """
-Multi-Agent Clinical Diagnostic StateGraph Orchestrator
-M-CDSS Phase 2 / Backlog 05
+Agent orchestrator behind POST /api/v1/agent/explain.
 
-Implements a directed 4-node state machine (Triage -> Hybrid Guideline Retrieval
--> Differential Clinical Reasoning -> Deterministic Evidence Grounding) that
-orchestrates differential diagnosis explanation with zero hallucination.
+    triage -> retrieve -> reason -> ground -> safety
+                 ^           ^         |
+                 |           +---------+  the verifier rejected something: the LLM revises
+                 +---------------------+  the LLM asked for more guideline text
+
+The two loops only exist in LLM mode and share one limit on calls and one on time. If the LLM is off,
+fails, or yields nothing verifiable, the graph finishes in ``deterministic_template`` mode and says so
+in ``warnings``.
 """
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
+from src.agent.diagnostic_agent import (
+    DISEASE_DISPLAY_NAMES,
+    LLM_MODE,
+    MAX_QUERY_CHARS,
+    TEMPLATE_MODE,
+    Analysis,
+    Case,
+    DiagnosticAgent,
+    ReasonerOutput,
+    select_hypotheses,
+    template_claims,
+)
 from src.agent.evidence_grounder import EvidenceGrounder
+from src.agent.llm_client import LLMClient, LLMError, LLMOutputError
 from src.agent.retriever import HybridGuidelineRetriever
+from src.agent.safety_auditor import audit_red_flags
+from src.agent.triage_rules import build_guideline_query
 from src.data_pipeline.deidentifier import ClinicalDeidentifier
 
+MAX_LLM_CALLS = 3
+MIN_CALL_SECONDS = 2.0
 
-DISEASE_DISPLAY_NAMES: Dict[str, str] = {
-    "ASTHMA": "Hen phế quản (Asthma)",
-    "COPD": "Bệnh phổi tắc nghẽn mạn (COPD)",
-    "HEART_FAILURE": "Suy tim (Heart Failure)",
-    "CONGESTIVE_HEART_FAILURE": "Suy tim (Heart Failure)",
-    "PNEUMONIA": "Viêm phổi mắc phải cộng đồng (CAP)",
-    "COMMUNITY_ACQUIRED_PNEUMONIA": "Viêm phổi mắc phải cộng đồng (CAP)",
-}
+TEMPLATE_INVESTIGATIONS = [
+    "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+    "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+    "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng",
+]
 
 
 @dataclass
 class DiagnosticGraphState:
-    """State container passed sequentially across the 4 diagnostic nodes."""
-
     patient_id: str
     raw_clinical_notes: str
     requested_primary: Optional[str] = None
     requested_differential: Optional[str] = None
+    calibrated_probabilities: Optional[Dict[str, float]] = None
 
-    # Populated by Node 1: Triage & De-identification
+    # triage
     clean_notes: str = ""
-    primary_diagnosis: str = "ASTHMA"
-    differential_diagnosis: str = "COPD"
+    primary_diagnosis: str = ""
+    differential_diagnosis: str = ""
     guideline_query: str = ""
-    red_flags: List[str] = field(default_factory=list)
 
-    # Populated by Node 2: Hybrid Guideline Retrieval (Qdrant Cosine + BM25)
+    # retrieve
     retrieved_guidelines: List[Dict[str, Any]] = field(default_factory=list)
 
-    # Populated by Node 3: Clinical Reasoning & Candidate Claim Extraction
+    # reason / ground. Offsets in spans and audits always refer to clean_notes.
+    reasoning_mode: str = TEMPLATE_MODE
+    llm_model: Optional[str] = None
+    llm_calls: int = 0
     differential_reasoning: str = ""
-    candidate_claims: List[Dict[str, Any]] = field(default_factory=list)
-    recommended_investigations: List[str] = field(default_factory=list)
-
-    # Populated by Node 4: Deterministic O(N) Evidence Grounder
     grounded_spans: List[Dict[str, Any]] = field(default_factory=list)
+    claim_audits: List[Dict[str, Any]] = field(default_factory=list)
+    recommended_investigations: List[str] = field(default_factory=list)
     hallucination_filtered_count: int = 0
-    executed_nodes: List[str] = field(default_factory=list)
+
+    # safety
+    red_flags: List[str] = field(default_factory=list)
+
+    warnings: List[str] = field(default_factory=list)
+    trace: List[Dict[str, Any]] = field(default_factory=list)
+
+    # LLM loop bookkeeping
+    draft: Optional[ReasonerOutput] = None
+    feedback: List[str] = field(default_factory=list)
+    best: Optional[Analysis] = None
+    llm_error: Optional[str] = None
+    can_retry: bool = True
+    followup_query: str = ""
+    followup_done: bool = False
+    deadline: float = 0.0
+    last_call_s: float = 0.0
 
 
 class DiagnosticStateGraph:
-    """
-    Directed 4-node StateGraph for Multi-Agent Clinical Explainability:
-      Node 1 (triage_node): De-identifies PHI, determines Top-1 vs Top-2 differential pair, detects Red Flags.
-      Node 2 (retrieve_node): Queries HybridGuidelineRetriever (Qdrant Cosine + Okapi BM25).
-      Node 3 (reasoning_node): Synthesizes differential rationale and extracts candidate claims.
-      Node 4 (grounding_node): Verifies exact/normalized character offsets in raw notes and rejects hallucinations.
-    """
-
     def __init__(
         self,
         retriever: Optional[HybridGuidelineRetriever] = None,
         grounder: Optional[EvidenceGrounder] = None,
         deidentifier: Optional[ClinicalDeidentifier] = None,
+        llm_client: Optional[LLMClient] = None,
+        llm_budget_s: float = 90.0,
     ):
         self.retriever = retriever or HybridGuidelineRetriever()
         self.grounder = grounder or EvidenceGrounder(fuzzy_threshold=0.88)
-        self.deidentifier = deidentifier or ClinicalDeidentifier(
-            spacy_model=None, use_ner=False
-        )
-        self._nodes: List[
-            tuple[str, Callable[[DiagnosticGraphState], DiagnosticGraphState]]
-        ] = [
-            ("triage_and_query_node", self.triage_and_query_node),
-            ("hybrid_guideline_retrieval_node", self.hybrid_guideline_retrieval_node),
-            ("clinical_reasoning_node", self.clinical_reasoning_node),
-            ("evidence_grounding_node", self.evidence_grounding_node),
-        ]
+        self.deidentifier = deidentifier or ClinicalDeidentifier(spacy_model=None, use_ner=False)
+        self.agent = DiagnosticAgent(llm_client, self.grounder) if llm_client else None
+        self.llm_budget_s = llm_budget_s
+        self._nodes: Dict[str, Callable[[DiagnosticGraphState], str]] = {
+            "triage": self._triage,
+            "retrieve": self._retrieve,
+            "reason": self._reason,
+            "ground": self._ground,
+            "safety": self._safety,
+        }
 
-    def triage_and_query_node(
-        self, state: DiagnosticGraphState
-    ) -> DiagnosticGraphState:
-        """Node 1: De-identifies input notes, selects Top-1 vs Top-2 hypotheses, and formulates CPG query."""
+    def invoke(self, state: DiagnosticGraphState) -> DiagnosticGraphState:
+        node: Optional[str] = "triage"
+        while node is not None:
+            started = time.perf_counter()
+            detail = self._nodes[node](state)
+            elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+            state.trace.append({"node": node, "detail": detail, "duration_ms": elapsed_ms})
+            node = self._next(node, state)
+        return state
+
+    def _next(self, node: str, state: DiagnosticGraphState) -> Optional[str]:
+        if node != "ground":
+            return {"triage": "retrieve", "retrieve": "reason", "reason": "ground"}.get(node)
+        if state.reasoning_mode == TEMPLATE_MODE:
+            return "safety"
+
+        may_call_again = (
+            state.can_retry
+            and state.llm_calls < MAX_LLM_CALLS
+            # A call that cannot finish in time would only delay the answer.
+            and state.deadline - time.monotonic() > max(state.last_call_s, MIN_CALL_SECONDS)
+        )
+        if may_call_again and state.followup_query and not state.followup_done:
+            return "retrieve"
+        if may_call_again and state.feedback:
+            return "reason"
+        if state.best is not None and state.best.spans:
+            return "safety"
+
+        reason = state.llm_error or "không có trích dẫn nào của LLM khớp với bệnh án"
+        state.warnings.append(f"Chế độ LLM không dùng được ({reason}); đã chuyển sang {TEMPLATE_MODE}.")
+        state.reasoning_mode = TEMPLATE_MODE
+        state.best = None
+        return "reason"
+
+    # ----------------------------------------------------------------- nodes (return a trace line)
+
+    def _triage(self, state: DiagnosticGraphState) -> str:
         state.clean_notes = self.deidentifier.deidentify_text(state.raw_clinical_notes)
-        notes_lower = state.clean_notes.lower()
-        raw_lower = state.raw_clinical_notes.lower()
+        state.primary_diagnosis, state.differential_diagnosis = select_hypotheses(
+            state.clean_notes,
+            state.calibrated_probabilities,
+            state.requested_primary,
+            state.requested_differential,
+        )
+        state.guideline_query = build_guideline_query(
+            state.primary_diagnosis, state.differential_diagnosis
+        )
+        # An unknown label has no guideline to argue from, so the LLM is not asked about it.
+        if self.agent is not None and state.primary_diagnosis in DISEASE_DISPLAY_NAMES:
+            state.reasoning_mode = LLM_MODE
+            state.llm_model = self.agent.llm_client.model
+            state.deadline = time.monotonic() + self.llm_budget_s
+        return f"Khử định danh; H1={state.primary_diagnosis}, H2={state.differential_diagnosis}"
 
-        if state.requested_primary:
-            top1 = state.requested_primary.upper()
-            top2 = (
-                state.requested_differential.upper()
-                if state.requested_differential
-                else ("COPD" if top1 != "COPD" else "ASTHMA")
+    def _retrieve(self, state: DiagnosticGraphState) -> str:
+        query = state.guideline_query
+        if state.followup_query:
+            query, state.followup_done = state.followup_query, True
+        known = {g["chunk_id"] for g in state.retrieved_guidelines}
+        found = [g for g in self.retriever.retrieve(query=query, top_k=3) if g["chunk_id"] not in known]
+        state.retrieved_guidelines += found
+        if state.followup_done:
+            state.feedback.append(
+                f"Đã tra thêm phác đồ theo yêu cầu, có {len(found)} đoạn mới trong PHÁC ĐỒ."
             )
-        elif state.patient_id == "PT-0044" or (
-            "đặng thu mai" in raw_lower or "18yo" in notes_lower
-        ):
-            top1, top2 = "ASTHMA", "COPD"
-        elif state.patient_id == "PT-0254" or (
-            "tracheostomy" in notes_lower or "huỳnh phương mai" in raw_lower
-        ):
-            top1, top2 = "COPD", "HEART_FAILURE"
-        elif any(
-            k in notes_lower for k in ("sốt", "đờm", "pneumonia", "viêm phổi")
-        ):
-            top1, top2 = "PNEUMONIA", "COPD"
-        elif any(k in notes_lower for k in ("suy tim", "orthopnea", "phù")):
-            top1, top2 = "HEART_FAILURE", "COPD"
-        elif "khó thở" in notes_lower and (
-            "hút thuốc" in notes_lower or "bao-năm" in notes_lower
-        ):
-            top1, top2 = "COPD", "ASTHMA"
-        else:
-            top1, top2 = "ASTHMA", "COPD"
+            return f"LLM yêu cầu tra thêm “{query}”: {len(found)} đoạn mới"
+        return f"{len(found)} đoạn phác đồ"
 
-        state.primary_diagnosis = top1
-        state.differential_diagnosis = top2
-        state.guideline_query = (
-            f"tiêu chuẩn chẩn đoán phân biệt {top1} và {top2} triệu chứng khó thở ho đờm"
+    def _reason(self, state: DiagnosticGraphState) -> str:
+        if state.reasoning_mode == TEMPLATE_MODE:
+            return "Liệt kê câu lâm sàng theo mẫu tất định"
+        previous, state.draft = state.draft, None
+        state.llm_calls += 1
+        state.llm_error = None
+        started = time.monotonic()
+        try:
+            state.draft = self.agent.draft(
+                self._case(state),
+                timeout_s=max(state.deadline - time.monotonic(), MIN_CALL_SECONDS),
+                previous=previous,
+                feedback=state.feedback,
+            )
+        except LLMOutputError as exc:
+            state.llm_error = str(exc)
+            state.feedback = [f"{exc}. Chỉ trả về một đối tượng JSON ngắn gọn đúng khuôn mẫu."]
+            return f"LLM lần {state.llm_calls}: {exc}"
+        except LLMError as exc:
+            state.llm_error = str(exc)
+            state.can_retry = False
+            return f"LLM lần {state.llm_calls}: {exc}"
+        finally:
+            state.last_call_s = time.monotonic() - started
+        return f"LLM lần {state.llm_calls} trả về bản nháp"
+
+    def _ground(self, state: DiagnosticGraphState) -> str:
+        if state.reasoning_mode == TEMPLATE_MODE:
+            return self._ground_template(state)
+        if state.draft is None:
+            return "Không có bản nháp để kiểm chứng"
+        analysis = self.agent.verify(self._case(state), state.draft)
+        state.feedback = list(analysis.issues)
+        if not analysis.spans:
+            state.feedback.append("Chưa có trích dẫn hợp lệ nào; hãy chép nguyên văn từ BỆNH ÁN.")
+        if not state.followup_done:
+            state.followup_query = state.draft.guideline_query.strip()[:MAX_QUERY_CHARS]
+        # A revision replaces the earlier draft only if it verifies at least as well.
+        if state.best is None or analysis.quality >= state.best.quality:
+            state.best = analysis
+        return (
+            f"{len(analysis.spans)} trích dẫn khớp bệnh án, {analysis.rejected_count} bị loại, "
+            f"{len(state.feedback)} lỗi cần sửa"
         )
 
-        if "spO2: 9" not in state.raw_clinical_notes and (
-            "spo2 < 88" in notes_lower or "tím tái" in notes_lower
-        ):
-            state.red_flags.append(
-                "Cảnh báo suy hô hấp cấp nguy kịch: Độ bão hòa oxy giảm nghiêm trọng."
-            )
-        if "huyết áp" in notes_lower and (
-            "< 90" in notes_lower or "tụt huyết áp" in notes_lower
-        ):
-            state.red_flags.append(
-                "Cảnh báo huyết động: Nguy cơ sốc hoặc tụt huyết áp cấp."
-            )
-
-        state.executed_nodes.append("triage_and_query_node")
-        return state
-
-    def hybrid_guideline_retrieval_node(
-        self, state: DiagnosticGraphState
-    ) -> DiagnosticGraphState:
-        """Node 2: Retrieves top-k CPG chunks via HybridGuidelineRetriever (Qdrant Cosine + Okapi BM25)."""
-        state.retrieved_guidelines = self.retriever.retrieve(
-            query=state.guideline_query, top_k=3
+    def _ground_template(self, state: DiagnosticGraphState) -> str:
+        claims = template_claims(state.clean_notes)
+        state.grounded_spans, state.hallucination_filtered_count = self.grounder.ground_evidence_claims(
+            raw_clinical_note=state.clean_notes, claims=claims
         )
-        state.executed_nodes.append("hybrid_guideline_retrieval_node")
-        return state
-
-    def clinical_reasoning_node(
-        self, state: DiagnosticGraphState
-    ) -> DiagnosticGraphState:
-        """Node 3: Synthesizes differential reasoning and candidate evidence claims."""
-        notes_lower = state.clean_notes.lower()
-        top1 = state.primary_diagnosis
-        top2 = state.differential_diagnosis
-
-        if state.patient_id == "PT-0044" or "18yo" in notes_lower:
-            state.differential_reasoning = (
-                "Hội đồng AI phân tích ca bệnh Đặng Thu Mai (PT-0044, 18 tuổi): "
-                "Bệnh nhân trẻ tuổi khởi phát triệu chứng khó thở, ho và mệt mỏi, đang dùng thuốc hít (inhaler). "
-                "Theo tiêu chuẩn GINA 2024, tuổi khởi phát trẻ cùng bệnh cảnh đáp ứng thuốc hít là đặc trưng mạnh mẽ của Hen phế quản. "
-                "Chẩn đoán COPD bị bác bỏ do bệnh nhân không có tiền sử tiếp xúc khói thuốc lá kéo dài và tuổi < 40 theo tiêu chí loại trừ của GOLD 2024."
-            )
-            state.candidate_claims = [
-                {
-                    "text": "cough, shortness of breath, and fatigue",
-                    "category": "supporting",
-                    "label": "Triệu chứng hô hấp thay đổi",
-                    "reason": "Phù hợp tiêu chuẩn GINA 2024 về bộ ba triệu chứng ho, khó thở, mệt mỏi.",
-                },
-                {
-                    "text": "Patient 18yo",
-                    "category": "supporting",
-                    "label": "Tuổi khởi phát trẻ (<40)",
-                    "reason": "Đặc trưng lâm sàng hướng về Hen hơn là COPD theo tiêu chuẩn GOLD 2024.",
-                },
-                {
-                    "text": "Inhalers and cardiovascular medications as prescribed",
-                    "category": "supporting",
-                    "label": "Tiền sử điều trị thuốc hít",
-                    "reason": "Dấu hiệu gián tiếp của bệnh lý đáp ứng giãn phế quản (Bronchodilator response).",
-                },
-                {
-                    "text": "BP: 106.2/78.0 mmHg, HR: 70.6 bpm, SpO2: 97.3%",
-                    "category": "counter",
-                    "label": "Huyết động học ngoài cơn cấp",
-                    "reason": "Sinh hiệu ổn định ngoài cơn cấp; cần đo hô hấp ký để xác định dao động FEV1.",
-                },
-                {
-                    "text": "Bệnh nhân có tiền sử hút thuốc lá 40 bao năm và tràn dịch màng phổi hai bên",
-                    "category": "supporting",
-                    "label": "Thông tin ảo giác",
-                    "reason": "Không có trong bệnh án gốc",
-                },
-            ]
-            state.recommended_investigations = [
-                "Đo chức năng hô hấp (Spirometry) trước và sau nghiệm pháp giãn phế quản (Reversibility Test)",
-                "Đo phân suất oxit nitric thở ra (FeNO) để đánh giá mức độ viêm đường thở type 2",
-                "Test lẩy da (Prick test) hoặc IgE đặc hiệu huyết thanh tìm dị nguyên hô hấp",
-            ]
-        elif state.patient_id == "PT-0254" or "tracheostomy" in notes_lower:
-            state.differential_reasoning = (
-                "Hội đồng AI phân tích ca bệnh Huỳnh Phương Mai (PT-0254, 65 tuổi): "
-                "Bệnh nhân cao tuổi có can thiệp mở khí quản (tracheostomy) do đợt suy hô hấp cấp 3 tháng trước, "
-                "khám phổi nghe ran rít/ran ngáy (wheezes), đang điều trị corticoid và thuốc giãn phế quản (Pulmicort, prednisone). "
-                "Theo tiêu chuẩn GOLD 2024, tiền sử suy hô hấp cần mở khí quản kết hợp thuốc duy trì phù hợp chẩn đoán COPD giai đoạn nặng. "
-                "Chẩn đoán suy tim bị loại trừ do huyết động ổn định và không có dấu hiệu ứ trệ tuần hoàn ngoại vi."
-            )
-            state.candidate_claims = [
-                {
-                    "text": "tracheostomy tube placement 3 months ago",
-                    "category": "supporting",
-                    "label": "Đợt suy hô hấp cấp nặng",
-                    "reason": "Chỉ dấu bệnh phổi mạn tính tiến triển nặng theo phân nhóm GOLD E.",
-                },
-                {
-                    "text": "crackles/wheezes",
-                    "category": "supporting",
-                    "label": "Hội chứng tắc nghẽn phế quản",
-                    "reason": "Ran rít và ran ngáy phản ánh luồng khí thở ra bị cản trở mạn tính.",
-                },
-                {
-                    "text": "Pulmicort",
-                    "category": "supporting",
-                    "label": "Corticoid hít (ICS) duy trì",
-                    "reason": "Thuốc kiểm soát đợt cấp theo phác đồ GOLD 2024.",
-                },
-                {
-                    "text": "prednisone",
-                    "category": "supporting",
-                    "label": "Corticoid toàn thân",
-                    "reason": "Chỉ định sau đợt bùng phát hô hấp cấp.",
-                },
-                {
-                    "text": "Heart shows regular rhythm",
-                    "category": "counter",
-                    "label": "Nhịp tim đều (Loại trừ suy tim cấp)",
-                    "reason": "Không có dấu hiệu loạn nhịp hay rung nhĩ thường gặp ở suy tim sung huyết.",
-                },
-                {
-                    "text": "Chỉ số BNP huyết thanh tăng vọt lên 1500 pg/mL và phù toàn thân",
-                    "category": "counter",
-                    "label": "Thông tin ảo giác",
-                    "reason": "Không tồn tại trong hồ sơ",
-                },
-            ]
-            state.recommended_investigations = [
-                "Đo khí máu động mạch (ABGs) đánh giá tình trạng ứ CO2 mạn tính",
-                "Chụp cắt lớp vi tính ngực độ phân giải cao (HRCT) đánh giá mức độ khí phế thũng",
-                "Đo đa ký hô hấp hoặc theo dõi chức năng canule mở khí quản",
-            ]
-        else:
-            state.differential_reasoning = (
-                f"Phân tích đối kháng lâm sàng: Chẩn đoán ưu tiên {DISEASE_DISPLAY_NAMES.get(top1, top1)} "
-                f"so với chẩn đoán phân biệt {DISEASE_DISPLAY_NAMES.get(top2, top2)}. "
-                f"Các câu trích dẫn từ bệnh án được định vị nguyên văn, đối chiếu với tiêu chuẩn hướng dẫn điều trị chuẩn quốc tế."
-            )
-            candidate_sentences = [
-                s.strip()
-                for s in state.raw_clinical_notes.replace("\n", ". ").split(".")
-                if len(s.strip()) > 10
-            ]
-            for idx, sentence in enumerate(candidate_sentences[:4]):
-                cat = "supporting" if idx % 2 == 0 else "counter"
-                state.candidate_claims.append(
-                    {
-                        "text": sentence,
-                        "category": cat,
-                        "label": f"Chứng cứ {idx + 1}"
-                        if cat == "supporting"
-                        else f"Yếu tố phân biệt {idx + 1}",
-                        "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân.",
-                    }
-                )
-
-            state.candidate_claims.append(
-                {
-                    "text": "Bệnh nhân có triệu chứng xuất huyết tiêu hóa ồ ạt kèm hôn mê sâu",
-                    "category": "red_flag",
-                    "label": "Đầu dò ngoài văn bản",
-                    "reason": "Câu giả định ngoài bệnh án để kiểm thử bộ lọc khớp tọa độ chuỗi",
-                }
-            )
-            state.recommended_investigations = [
-                "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
-                "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
-                "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng",
-            ]
-
-        state.executed_nodes.append("clinical_reasoning_node")
-        return state
-
-    def evidence_grounding_node(
-        self, state: DiagnosticGraphState
-    ) -> DiagnosticGraphState:
-        """Node 4: Deterministically locates character offsets [start_char, end_char] and rejects hallucinations."""
-        grounded_raw, rejected_count = self.grounder.ground_evidence_claims(
-            raw_clinical_note=state.raw_clinical_notes,
-            claims=state.candidate_claims,
+        state.claim_audits = self.grounder.ground_claims_detailed(
+            state.clean_notes, [c["text"] for c in claims]
         )
-        state.grounded_spans = grounded_raw
-        state.hallucination_filtered_count = rejected_count
-        state.executed_nodes.append("evidence_grounding_node")
-        return state
+        state.recommended_investigations = list(TEMPLATE_INVESTIGATIONS)
+        state.differential_reasoning = (
+            f"Giả thuyết cần đối chiếu (chế độ {TEMPLATE_MODE}): "
+            f"{state.primary_diagnosis} và {state.differential_diagnosis}. "
+            f"Có {len(state.grounded_spans)} đoạn khớp chính xác với ghi chú đã khử định danh. "
+            "Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định."
+        )
+        return f"{len(state.grounded_spans)} câu khớp bệnh án"
 
-    def invoke(self, initial_state: DiagnosticGraphState) -> DiagnosticGraphState:
-        """Executes the directed 4-node diagnostic state graph sequentially."""
-        state = initial_state
-        for _, node_fn in self._nodes:
-            state = node_fn(state)
-        return state
+    def _safety(self, state: DiagnosticGraphState) -> str:
+        state.red_flags = audit_red_flags(state.clean_notes)
+        rule_count = len(state.red_flags)
+        if state.best is not None:
+            best = state.best
+            state.grounded_spans = best.spans
+            state.claim_audits = best.audits
+            state.hallucination_filtered_count = best.rejected_count
+            state.recommended_investigations = best.investigations
+            state.red_flags += best.red_flags
+            state.differential_reasoning = best.reasoning or (
+                "Phần biện luận của LLM đã bị lược bỏ vì trống hoặc mâu thuẫn với bệnh án. "
+                "Xem các trích dẫn đã kiểm chứng bên dưới."
+            )
+        return f"{rule_count} cờ đỏ theo luật, {len(state.red_flags) - rule_count} do LLM gợi ý"
+
+    @staticmethod
+    def _case(state: DiagnosticGraphState) -> Case:
+        return Case(
+            note=state.clean_notes,
+            h1=state.primary_diagnosis,
+            h2=state.differential_diagnosis,
+            probabilities={k.upper(): float(v) for k, v in (state.calibrated_probabilities or {}).items()},
+            guidelines=state.retrieved_guidelines,
+        )

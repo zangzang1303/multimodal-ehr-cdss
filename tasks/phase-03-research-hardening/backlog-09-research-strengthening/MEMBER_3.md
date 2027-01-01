@@ -26,7 +26,7 @@
 
 ## Nhiệm vụ 3.3 [OPTIONAL] – Chế độ suy luận LLM có ràng buộc
 
-- [ ] **Tùy chọn tích hợp `reasoning_mode = "llm"` có ràng buộc JSON + `EvidenceGrounder`:** **Chủ động không triển khai (chọn nhánh fallback của đặc tả)** — _Lý do:_ Giữ chế độ mặc định tất định **`deterministic_template`** và gọi đúng tên trong mọi tài liệu.
+- [x] **Tùy chọn tích hợp `reasoning_mode = "llm"` có ràng buộc JSON + `EvidenceGrounder`:** Đã hiện thực 2027-01-01 (xem `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6). Mặc định vẫn là **`deterministic_template`**; chế độ LLM chưa được đánh giá định lượng.
 
 ## Nhiệm vụ 3.4 [CORE] – Đo độ trễ
 
