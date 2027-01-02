@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex overleaf_main"] 1798818622.95131 "overleaf_main.aux" "overleaf_main.bbl" "overleaf_main" 1798818624.65368 0
+["bibtex overleaf_main"] 1798818622.95131 "overleaf_main.aux" "overleaf_main.bbl" "overleaf_main" 1798856331.62503 0
   "./references.bib" 1798804393.10182 13489 37fd602077af1ae4b87f1bb058a6470e ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/unsrt.bst" 1795478400 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "overleaf_main.aux" 1798818624.44486 21875 afd51fa689842556aaaef12a07681004 "pdflatex"
+  "overleaf_main.aux" 1798856331.48724 21875 afd51fa689842556aaaef12a07681004 "pdflatex"
   (generated)
   "overleaf_main.bbl"
   "overleaf_main.blg"
   (rewritten before read)
-["pdflatex"] 1798818622.97561 "overleaf_main.tex" "overleaf_main.pdf" "overleaf_main" 1798818624.65387 0
+["pdflatex"] 1798856329.68508 "/mnt/sharedpartition/Project/EHR/multimodal-ehr-cdss/Báo_cáo_nhóm_6/overleaf_main.tex" "overleaf_main.pdf" "overleaf_main" 1798856331.62522 0
   "/home/cuong/texmf/fonts/tfm/vntex/vnr/vnbx10.tfm" 1647811568 4020 1192bc0956e4b07657fef5079c22be26 ""
   "/home/cuong/texmf/fonts/tfm/vntex/vnr/vnbx12.tfm" 1647811568 4020 c48f3c7e11edde839ff6260300faa1bb ""
   "/home/cuong/texmf/fonts/tfm/vntex/vnr/vnbx6.tfm" 1647811568 4032 042f0219ddcb651b3b6e28557abd8e23 ""
@@ -57,6 +57,7 @@
   "/home/cuong/texmf/tex/latex/vntex/t5cmtt.fd" 1164574466 860 ace2c897f6dd06f95e7b6314e005c728 ""
   "/home/cuong/texmf/tex/latex/vntex/t5enc.def" 1164574466 21986 ccb3b8f7cc27fbd61b3daabbbb82ad3f ""
   "/home/cuong/texmf/tex/latex/vntex/t5enc.dfu" 1164574466 13949 387dd4fa58aea5f873839c93430fffed ""
+  "/mnt/sharedpartition/Project/EHR/multimodal-ehr-cdss/Báo_cáo_nhóm_6/overleaf_main.tex" 1798856329.38022 188651 fdd4b242a5a6fe753530f5454b26593f ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
@@ -290,13 +291,13 @@
   "figures/generated/fig_rq2_text_decomposition.pdf" 1798804393.07682 22508 629d1602e3be705fece1c9b9f93d9187 ""
   "figures/generated/fig_rq3_heatmap.pdf" 1798804393.07782 26936 826336f4dc1be10cd9c46d1f9305cf59 ""
   "figures/uet.jpg" 1798804393.08082 555464 1c8480ce421b40ea66c620fa022ddd4d ""
-  "overleaf_main.aux" 1798818624.44486 21875 afd51fa689842556aaaef12a07681004 "pdflatex"
+  "overleaf_main.aux" 1798856331.48724 21875 afd51fa689842556aaaef12a07681004 "pdflatex"
   "overleaf_main.bbl" 1798818622.96185 6237 4d377f35725169a68ec6ad0d394352d1 "bibtex overleaf_main"
-  "overleaf_main.lof" 1798818624.44786 2042 d68d8f15c26500d124b0eed032b01b8b "pdflatex"
-  "overleaf_main.lot" 1798818624.44786 2662 dea9e09b69927f56ae585ec0e30be801 "pdflatex"
-  "overleaf_main.out" 1798818624.44786 13880 0559132d5ae11ea5a30511d28239850e "pdflatex"
-  "overleaf_main.tex" 1798818611.42476 188937 2820736c3f4ae71517aaffe924ebabde ""
-  "overleaf_main.toc" 1798818624.44786 5635 61baecbc4badd0707cfd7a7c99a66ec7 "pdflatex"
+  "overleaf_main.lof" 1798856331.49024 2042 d68d8f15c26500d124b0eed032b01b8b "pdflatex"
+  "overleaf_main.lot" 1798856331.49024 2662 dea9e09b69927f56ae585ec0e30be801 "pdflatex"
+  "overleaf_main.out" 1798856331.48923 13880 0559132d5ae11ea5a30511d28239850e "pdflatex"
+  "overleaf_main.tex" 1798856329.38022 188651 fdd4b242a5a6fe753530f5454b26593f ""
+  "overleaf_main.toc" 1798856331.49024 5635 61baecbc4badd0707cfd7a7c99a66ec7 "pdflatex"
   (generated)
   "overleaf_main.aux"
   "overleaf_main.fls"

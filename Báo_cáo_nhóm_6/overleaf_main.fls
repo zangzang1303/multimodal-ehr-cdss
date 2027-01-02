@@ -2,7 +2,7 @@ PWD /mnt/sharedpartition/Project/EHR/multimodal-ehr-cdss/Báo_cáo_nhóm_6
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT overleaf_main.tex
+INPUT /mnt/sharedpartition/Project/EHR/multimodal-ehr-cdss/Báo_cáo_nhóm_6/overleaf_main.tex
 OUTPUT overleaf_main.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
