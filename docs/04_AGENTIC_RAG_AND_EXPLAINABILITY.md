@@ -307,6 +307,10 @@ triage ──> retrieve ──> reason ──> ground ──> safety
 
 **LLM trả về gì.** Một danh sách `evidence`; mỗi mục viết theo thứ tự `quote` (trích câu) → `reading` (giải thích) → `source_id` (mã phác đồ) → `supports` (mã bệnh được ủng hộ, hoặc `NEITHER`). Model chọn phía *sau khi* đã giải thích, vì khi phải xếp thẳng vào hai danh sách ủng hộ/đối trọng, model 4B hay xếp nhầm câu phủ định. Tên khóa được đặt theo thứ tự bảng chữ cái do Ollama bắt model viết khóa theo thứ tự đó; đổi tên khóa phải giữ tính chất này (có test).
 
+**Chế độ luật cố định (`deterministic_template`) xếp câu thế nào.** `evidence_rules.py` có bảng luật cố định: mỗi dấu hiệu (kể cả khi bị phủ định) làm một bệnh tăng hoặc giảm khả năng. Một câu chỉ được ghi "Gợi ý {tên bệnh}" khi mọi dấu hiệu trong câu cùng nghiêng về một trong hai bệnh; dấu hiệu chung cho cả hai, trái chiều hoặc ở vùng giữa của ngưỡng xét nghiệm thì ghi "Chưa phân loại". Nếu không câu nào xếp được, `status = "insufficient_evidence"`. Luật là kiến thức phổ thông, **chưa có bác sĩ duyệt**, và không cân nặng nhẹ giữa các dấu hiệu.
+
+**Trạng thái nguồn phác đồ.** `source_verified` chỉ là `true` khi file trong `data/guidelines/` ghi rõ như vậy: 50/64 đoạn (`extended_clinical_guidelines_v2.json`). 14 đoạn còn lại không có ghi nhận nên trả về `source_verified = false`; trạng thái này chỉ có trong phản hồi API, giao diện không hiển thị. Repo chưa lưu ai đã đối chiếu 50 đoạn kia và đối chiếu thế nào. Kho Qdrant lưu trên đĩa trước 2027-01-01 còn giá trị cũ, nên phải nạp lại trước khi chạy `scripts/eval_rag.py`; API tự nạp lại mỗi lần khởi động.
+
 **Kiểm chứng đầu ra LLM**
 
 | Nội dung LLM viết | Điều kiện giữ lại |
@@ -319,13 +323,15 @@ triage ──> retrieve ──> reason ──> ground ──> safety
 
 Mục bị loại được gửi lại cho LLM để sửa. Mỗi yêu cầu có tối đa 3 lượt gọi LLM và một quỹ thời gian chung; dừng sớm khi bản sửa không tốt hơn. Nếu LLM lỗi, hết giờ hoặc không có trích dẫn nào hợp lệ, hệ thống trả kết quả `deterministic_template` và ghi lý do vào `warning`. Nếu LLM đọc được bệnh án nhưng không thấy dữ kiện nào phân biệt H1 với H2, đó là câu trả lời hợp lệ: `status = "insufficient_evidence"`, giữ nguyên phần biện luận.
 
-**Bật chế độ LLM** (mặc định tắt), ví dụ với Ollama:
+**Chế độ LLM bật mặc định**, gọi Ollama tại `http://127.0.0.1:11434/v1` với model `qwen3:4b-instruct`. Cần cài Ollama và tải model một lần:
 
 ```bash
 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
 ollama pull qwen3:4b-instruct
-MCDSS_LLM_BASE_URL=http://localhost:11434/v1 MCDSS_LLM_MODEL=qwen3:4b-instruct uvicorn src.api.main:app --port 8000
+uvicorn src.api.main:app --port 8000
 ```
+
+Ollama chưa chạy thì mỗi yêu cầu lùi về `deterministic_template` và ghi lý do vào `warning`. Tắt hẳn LLM bằng `MCDSS_LLM_BASE_URL=off`. Đặt địa chỉ khác thì phải đặt cả `MCDSS_LLM_MODEL`.
 
 Dùng đúng tag `qwen3:4b-instruct`: trên Ollama, `qwen3:4b` là bản *thinking*, viết phần suy nghĩ dài trước khi trả lời và chưa được thử với hệ thống này.
 
@@ -337,16 +343,16 @@ Máy chủ nào theo chuẩn OpenAI `/chat/completions` cũng dùng được (vL
 
 Bộ thử `data/agent_llm_vignettes.json` gồm 34 ca ngắn tự soạn. Mỗi câu được gán nhãn trước khi chạy model: ủng hộ H1, ủng hộ H2 hay không phân biệt được. 20 ca `dev` đã dùng khi chỉnh tác tử. Bảng dưới chỉ tính 14 ca `test`, gán nhãn trước lần sửa cuối và không dùng để chỉnh. **Nhãn do AI gán, chưa có bác sĩ duyệt.**
 
-| 14 ca `test` | Mẫu tất định | Qwen3-0.6B | Qwen3-4B, trước khi sửa (`096424b`) | Qwen3-4B, hiện tại |
-| :--- | :--- | :--- | :--- | :--- |
-| Câu được xếp đúng phía | 25/52 (48,1%) | 27/37 (73,0%) | 19/27 (70,4%) | 52/52 |
-| Dữ kiện phân biệt được dùng tới | 89,7% | 63,8% | 56,3% | 89,7% |
-| Ca phải lùi về mẫu | – | 1/14 | 3/14 | 0/14 |
-| Trích dẫn không có trong bệnh án ở bản nháp đầu (đều bị lọc) | – | 6/55 | 0/50 | 0/60 |
-| Cờ đỏ LLM gợi ý: đúng / thừa | – | 0 / 4 | 2 / 11 | 2 / 4 |
-| Thời gian trung vị mỗi ca | < 0,1 s | 6,9 s | 33,4 s | 27,2 s |
+| 14 ca `test` | Mẫu tất định, chia xen kẽ (đã bỏ) | Mẫu tất định, xếp theo luật (hiện tại) | Qwen3-0.6B | Qwen3-4B, trước khi sửa (`096424b`) | Qwen3-4B, hiện tại |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Câu được xếp đúng phía | 25/52 (48,1%) | 34/34 | 27/37 (73,0%) | 19/27 (70,4%) | 52/52 |
+| Dữ kiện phân biệt được dùng tới | 89,7% | 58,6% (34/58) | 63,8% | 56,3% | 89,7% |
+| Ca phải lùi về mẫu | – | – | 1/14 | 3/14 | 0/14 |
+| Trích dẫn không có trong bệnh án ở bản nháp đầu (đều bị lọc) | – | – | 6/55 | 0/50 | 0/60 |
+| Cờ đỏ LLM gợi ý: đúng / thừa | – | – | 0 / 4 | 2 / 11 | 2 / 4 |
+| Thời gian trung vị mỗi ca | < 0,1 s | < 0,1 s | 6,9 s | 33,4 s | 27,2 s |
 
-Tỷ lệ đúng phía và dữ kiện dùng tới chỉ tính trên các ca LLM trả lời được. Mẫu tất định liệt kê câu luân phiên hai cột nên khoảng 50% là mức ngẫu nhiên. 52/52 không có nghĩa là không sai: bộ thử nhỏ, câu ngắn và rõ nghĩa (với cỡ mẫu này, tỷ lệ sai thật vẫn có thể tới khoảng 6%). Đo bằng Ollama 0.40.26, model nén Q4_K_M, GPU RTX 3050 Ti Laptop 4 GB (bản 4B chạy 36% trên CPU).
+Tỷ lệ đúng phía và dữ kiện dùng tới chỉ tính trên các ca LLM trả lời được. Bản mẫu cũ liệt kê câu luân phiên hai cột nên khoảng 50% là mức ngẫu nhiên. Bản theo luật không xếp nhầm câu nào nhưng bỏ trống khoảng 4/10 dữ kiện; phải đọc hai dòng đầu cùng nhau. Luật được viết khi chỉ xem 20 ca `dev` (86/86 đúng phía, dùng 86/92 dữ kiện); 14 ca `test` chạy một lần sau khi chốt luật (`results/agent_llm/template_rules.json`). 52/52 không có nghĩa là không sai: bộ thử nhỏ, câu ngắn và rõ nghĩa (với cỡ mẫu này, tỷ lệ sai thật vẫn có thể tới khoảng 6%). Đo bằng Ollama 0.40.26, model nén Q4_K_M, GPU RTX 3050 Ti Laptop 4 GB (bản 4B chạy 36% trên CPU).
 
 Trên 24 ghi chú hold-out dài nhất, bản 4B trả lời được cả 24 ca, trung vị 63 s, lâu nhất 76 s. Phần lớn ghi chú này nói về bệnh khác. AI đọc lại thấy ít nhất 7/24 câu trả lời có một ý sai rõ ràng. Các kiểu sai còn lại:
 

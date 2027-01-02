@@ -324,7 +324,8 @@ export interface EvidenceSpan {
   start_char: number;
   end_char: number;
   text: string;
-  category: "supporting" | "counter" | "red_flag" | string;
+  /** supporting: suggests the primary diagnosis; counter: suggests the differential one */
+  category: "supporting" | "counter" | "neutral" | "red_flag" | string;
   label: string;
   reason?: string;
   confidence?: number;

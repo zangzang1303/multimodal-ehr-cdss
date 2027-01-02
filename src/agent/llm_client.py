@@ -7,8 +7,8 @@ network, so endpoints outside localhost / private networks are refused unless th
 ``MCDSS_LLM_ALLOW_REMOTE=1``.
 
 Environment:
-    MCDSS_LLM_BASE_URL      e.g. http://localhost:11434/v1 (empty = LLM mode off)
-    MCDSS_LLM_MODEL         model name as the server knows it
+    MCDSS_LLM_BASE_URL      unset = http://127.0.0.1:11434/v1 (local Ollama); "off" or empty = LLM mode off
+    MCDSS_LLM_MODEL         model name as the server knows it; only the default server has a default model
     MCDSS_LLM_API_KEY       optional bearer token
     MCDSS_LLM_ALLOW_REMOTE  "1" allows a public endpoint
     MCDSS_LLM_TIMEOUT_S     time budget for all LLM calls of one request (default 90)
@@ -28,6 +28,8 @@ import httpx
 
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 _CONNECT_TIMEOUT_S = 3.0
+DEFAULT_BASE_URL = "http://127.0.0.1:11434/v1"  # not "localhost": Windows would try IPv6 first and lose 2 s
+DEFAULT_MODEL = "qwen3:4b-instruct"
 
 
 class LLMError(RuntimeError):
@@ -134,14 +136,19 @@ def _build_client(base_url: str, model: str, api_key: str) -> OpenAICompatibleCl
 
 
 def load_llm_client() -> Optional[LLMClient]:
-    """Client described by the environment, or None when LLM mode is off.
+    """Client described by the environment (default: a local Ollama), or None when LLM mode is off.
 
+    The server is not contacted here; if it is down, each request falls back to the template.
     Raises LLMError when it is configured but must not be used.
     """
-    base_url = os.getenv("MCDSS_LLM_BASE_URL", "").strip()
-    if not base_url:
+    configured_url = os.getenv("MCDSS_LLM_BASE_URL")
+    base_url = DEFAULT_BASE_URL if configured_url is None else configured_url.strip()
+    # PowerShell deletes a variable that is set to "", hence the explicit word.
+    if base_url.lower() in ("", "off"):
         return None
     model = os.getenv("MCDSS_LLM_MODEL", "").strip()
+    if not model and configured_url is None:
+        model = DEFAULT_MODEL
     if not model:
         raise LLMError("thiếu MCDSS_LLM_MODEL")
     if not is_local_endpoint(base_url) and os.getenv("MCDSS_LLM_ALLOW_REMOTE") != "1":

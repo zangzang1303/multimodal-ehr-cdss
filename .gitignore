@@ -44,3 +44,8 @@ catboost_info/
 # Phase 3 research caches (regenerable)
 data/cache/
 data/checkpoints/runs/
+
+# Presentation files
+Slide_Nhom_6_M-CDSS (1).pdf
+template.pptx
+

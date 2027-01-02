@@ -97,7 +97,7 @@ def score_vignette(state: DiagnosticGraphState, sentences: List[List[str]]) -> D
             for sentence in sentence_hits(state.clean_notes, where["start"], where["end"], sentences):
                 score["flag_right" if "danger" in sentence[2:] else "flag_wrong"] += 1
     for span in state.grounded_spans:
-        if span["category"] == "red_flag":
+        if span["category"] not in SIDE:  # a red flag, or a sentence left unclassified
             continue
         for sentence in sentence_hits(state.clean_notes, span["start_char"], span["end_char"], sentences):
             text, label = sentence[0], sentence[1]

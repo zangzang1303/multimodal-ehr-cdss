@@ -107,11 +107,6 @@ export default function GuidelineDrawer({
                       <span className="text-[10px] text-slate-400 font-mono">
                         {g.chunk_id}
                       </span>
-                      {!g.source_verified && (
-                        <span className="text-[10px] text-amber-700 dark:text-amber-300">
-                          Nguồn chưa xác minh
-                        </span>
-                      )}
                     </div>
                   </div>
 

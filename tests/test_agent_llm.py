@@ -16,6 +16,8 @@ from src.agent.diagnostic_agent import (
 )
 from src.agent.diagnostic_graph import MAX_LLM_CALLS, DiagnosticGraphState, DiagnosticStateGraph
 from src.agent.llm_client import (
+    DEFAULT_BASE_URL,
+    DEFAULT_MODEL,
     LLMError,
     LLMOutputError,
     OpenAICompatibleClient,
@@ -429,9 +431,22 @@ def test_is_local_endpoint(url, local):
     assert is_local_endpoint(url) is local
 
 
-def test_llm_mode_is_off_without_configuration(monkeypatch):
+def test_llm_mode_defaults_to_local_ollama(monkeypatch):
     monkeypatch.delenv("MCDSS_LLM_BASE_URL", raising=False)
+    monkeypatch.delenv("MCDSS_LLM_MODEL", raising=False)
+    assert load_llm_client().model == DEFAULT_MODEL
+    assert is_local_endpoint(DEFAULT_BASE_URL)
+    monkeypatch.setenv("MCDSS_LLM_MODEL", "other-model")
+    assert load_llm_client().model == "other-model"
+
+
+@pytest.mark.parametrize("value", ["", "off", " OFF "])
+def test_llm_mode_can_be_switched_off(monkeypatch, value):
+    monkeypatch.setenv("MCDSS_LLM_BASE_URL", value)
     assert load_llm_client() is None
+
+
+def test_custom_llm_server_needs_a_model(monkeypatch):
     monkeypatch.setenv("MCDSS_LLM_BASE_URL", "http://localhost:11434/v1")
     monkeypatch.delenv("MCDSS_LLM_MODEL", raising=False)
     with pytest.raises(LLMError, match="MCDSS_LLM_MODEL"):

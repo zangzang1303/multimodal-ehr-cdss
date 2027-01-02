@@ -9,3 +9,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.10
+      # No LLM server next to this deployment
+      - key: MCDSS_LLM_BASE_URL
+        value: "off"

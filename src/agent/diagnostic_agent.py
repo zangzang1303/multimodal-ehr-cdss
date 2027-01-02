@@ -2,7 +2,8 @@
 Differential reasoner (Agents 1 and 3): which two hypotheses to compare, and the evidence for each.
 
 Two modes feed the same evidence-grounding step:
-- ``deterministic_template`` (default): note sentences are listed as they are, no interpretation.
+- ``deterministic_template`` (default): note sentences are filed under H1 or H2 by the fixed rules in
+  ``evidence_rules.py``, or left unclassified.
 - ``llm``: a language model answers with structured JSON (``ReasonerOutput``).
 
 Nothing the LLM writes is trusted. ``DiagnosticAgent.verify`` keeps a claim only when its quote is
@@ -22,6 +23,7 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agent.evidence_grounder import EvidenceGrounder
+from src.agent.evidence_rules import NEUTRAL, category_label, classify_sentence
 from src.agent.llm_client import LLMClient, LLMOutputError
 from src.agent.safety_auditor import is_negated
 
@@ -103,6 +105,10 @@ _LESS_LIKELY_AFTER = (
 
 NEITHER = "NEITHER"  # the LLM's label for a sentence that does not separate H1 from H2
 
+MIN_RULE_CHARS = 5  # the shortest quote the grounder accepts
+MIN_TEMPLATE_CLAIMS = 4
+MAX_TEMPLATE_CLAIMS = 8
+
 MAX_ITEMS_PER_LIST = 6
 MAX_EVIDENCE_ITEMS = 12
 MAX_SENTENCES_PER_QUOTE = 2  # two, because a hard-wrapped sentence also splits in two
@@ -163,21 +169,33 @@ def is_admin_line(line: str) -> bool:
     )
 
 
-def template_claims(note: str) -> List[Dict[str, Any]]:
-    """First clinical sentences of the note, alternately listed under each hypothesis."""
-    sentences = [part.strip() for part in SENTENCE_BOUNDARY.split(note)]
-    chosen = [s for s in sentences if len(s) >= 15 and not is_admin_line(s)]
-    if not chosen:
-        chosen = [s for s in sentences if len(s) > 10]
-    return [
-        {
-            "text": sentence,
-            "category": "supporting" if index % 2 == 0 else "counter",
-            "label": f"Chứng cứ {index + 1}" if index % 2 == 0 else f"Yếu tố phân biệt {index + 1}",
-            "reason": "Trích dẫn nguyên văn từ nội dung diễn biến lâm sàng của bệnh nhân.",
-        }
-        for index, sentence in enumerate(chosen[:4])
-    ]
+def template_claims(note: str, h1: str, h2: str) -> List[Dict[str, Any]]:
+    """Note sentences that a rule files under H1 or H2, padded with unclassified ones if there are few."""
+    sentences = list(dict.fromkeys(part.strip() for part in SENTENCE_BOUNDARY.split(note)))
+    clinical = [s for s in sentences if len(s) >= MIN_RULE_CHARS and not is_admin_line(s)]
+    verdicts = {s: classify_sentence(s, h1, h2) for s in clinical}
+    decided = [s for s in clinical if verdicts[s][0] != NEUTRAL][:MAX_TEMPLATE_CLAIMS]
+    others = [s for s in clinical if verdicts[s][0] == NEUTRAL and len(s) >= 15]
+    if not decided and not others:
+        others = [s for s in sentences if len(s) > 10]
+    chosen = {*decided, *others[: max(0, MIN_TEMPLATE_CLAIMS - len(decided))]}
+
+    claims = []
+    for sentence in (s for s in sentences if s in chosen):
+        category, findings = verdicts.get(sentence, (NEUTRAL, None))
+        claims.append(
+            {
+                "text": sentence,
+                "category": category,
+                "label": category_label(category, h1, h2),
+                "reason": (
+                    f"Dấu hiệu: {findings}. Xếp theo luật, cần bác sĩ xác nhận."
+                    if findings
+                    else "Không có luật nào xếp được câu này về một trong hai bệnh."
+                ),
+            }
+        )
+    return claims
 
 
 # --------------------------------------------------------------------------- LLM mode
@@ -441,8 +459,8 @@ class DiagnosticAgent:
             return " ".join(quote.lower().split())
 
         sides = {
-            case.h1: ("supporting", f"Ủng hộ {case.h1}"),
-            case.h2: ("counter", f"Hướng về {case.h2} / giảm {case.h1}"),
+            case.h1: ("supporting", category_label("supporting", case.h1, case.h2)),
+            case.h2: ("counter", category_label("counter", case.h1, case.h2)),
         }
         quotes_by_side = {
             side: {key(c.quote) for c in output.evidence if c.supports == side} for side in sides

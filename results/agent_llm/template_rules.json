@@ -1,0 +1,2122 @@
+{
+  "generated_at": "2027-01-01T13:35:55+00:00",
+  "mode": "deterministic_template",
+  "model": null,
+  "budget_s": 90.0,
+  "embedding_mode": "hashed_fallback",
+  "vignettes_sha256": "8006267b551afeb482fa3642c66bffd139f2a31448144e5b6deec8c7a37cb01b",
+  "scope": "Side accuracy on synthetic vignettes labelled by an AI, not by a clinician. Not a measure of clinical validity.",
+  "vignettes": {
+    "summary_test": {
+      "cases": 14,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "all_offsets_exact": true,
+      "filed_on_correct_side": 34,
+      "filed_on_wrong_side": 0,
+      "side_accuracy": 1.0,
+      "irrelevant_sentences_used": 0,
+      "findings_used_rate": 0.5862,
+      "red_flags_right": 0,
+      "red_flags_wrong": 0,
+      "red_flag_sentences_in_reference": 2
+    },
+    "summary_dev": {
+      "cases": 20,
+      "median_seconds": 0.0,
+      "max_seconds": 0.0,
+      "all_offsets_exact": true,
+      "filed_on_correct_side": 86,
+      "filed_on_wrong_side": 0,
+      "side_accuracy": 1.0,
+      "irrelevant_sentences_used": 0,
+      "findings_used_rate": 0.9348,
+      "red_flags_right": 0,
+      "red_flags_wrong": 0,
+      "red_flag_sentences_in_reference": 3
+    },
+    "cases": [
+      {
+        "id": "V01",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Theo luật cố định, 5 câu gợi ý COPD, 0 câu gợi ý Hen phế quản, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nam 68 tuổi, khó thở tăng dần trong 3 năm",
+            "reason": "Dấu hiệu: khó thở tăng dần nhiều năm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 40 bao-năm, chưa bỏ",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 40. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Ho khạc đờm trắng vào buổi sáng gần như hằng ngày",
+            "reason": "Dấu hiệu: ho khạc đờm mạn tính. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,55, FEV1 tăng 4%",
+            "reason": "Dấu hiệu: FEV1/FVC 0,55, FEV1 sau giãn phế quản 4. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Không có tiền sử dị ứng hay chàm",
+            "reason": "Dấu hiệu: không có cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V02",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Theo luật cố định, 4 câu gợi ý Hen phế quản, 0 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 24 tuổi, khó thở từng cơn từ nhỏ",
+            "reason": "Dấu hiệu: triệu chứng từng cơn, có khoảng khỏe hẳn, triệu chứng hô hấp từ nhỏ. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Viêm mũi dị ứng theo mùa, mẹ bị hen",
+            "reason": "Dấu hiệu: cơ địa dị ứng / chàm, gia đình có người bị hen. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1 tăng 18% và 350 ml sau salbutamol",
+            "reason": "Dấu hiệu: FEV1 sau giãn phế quản 18. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Không hút thuốc lá",
+            "reason": "Dấu hiệu: không có hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V03",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Theo luật cố định, 0 câu gợi ý COPD, 3 câu gợi ý Hen phế quản, 1 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Bệnh nhân nam 45 tuổi, khò khè tái diễn theo mùa",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "counter",
+            "text": "Triệu chứng hết hẳn giữa các đợt",
+            "reason": "Dấu hiệu: triệu chứng từng cơn, có khoảng khỏe hẳn. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Bạch cầu ái toan trong máu 520/µL",
+            "reason": "Dấu hiệu: bạch cầu ái toan 520. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC trở về 0,78 sau thuốc giãn phế quản",
+            "reason": "Dấu hiệu: FEV1/FVC 0,78. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V04",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "6 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Theo luật cố định, 6 câu gợi ý Suy tim, 0 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Bệnh nhân nữ 74 tuổi khó thở khi nằm, phải kê ba gối",
+            "reason": "Dấu hiệu: khó thở khi nằm / kịch phát về đêm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Phù hai chi dưới tăng dần hai tuần nay",
+            "reason": "Dấu hiệu: phù. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 4200 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 4200. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Siêu âm tim: phân suất tống máu 32%",
+            "reason": "Dấu hiệu: phân suất tống máu 32. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Tĩnh mạch cổ nổi ở tư thế 45 độ",
+            "reason": "Dấu hiệu: tĩnh mạch cổ nổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Chưa từng hút thuốc lá",
+            "reason": "Dấu hiệu: không có hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 6,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 6,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V05",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "6 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Theo luật cố định, 2 câu gợi ý Suy tim, 4 câu gợi ý Viêm phổi, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Nhồi máu cơ tim cũ ba năm trước",
+            "reason": "Dấu hiệu: bệnh cơ tim / nhồi máu cơ tim cũ. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Khó thở kịch phát về đêm",
+            "reason": "Dấu hiệu: khó thở khi nằm / kịch phát về đêm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Sốt 38,9 độ từ hai ngày nay",
+            "reason": "Dấu hiệu: sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Ho đờm mủ xanh",
+            "reason": "Dấu hiệu: đờm mủ / đờm đục. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Bạch cầu 17,2 G/L, CRP 160 mg/L",
+            "reason": "Dấu hiệu: CRP 160. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang có đông đặc thùy dưới phải",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 6,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 6,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V06",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "6 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Theo luật cố định, 6 câu gợi ý Viêm phổi, 0 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt cao 39,2 độ kèm rét run ba ngày",
+            "reason": "Dấu hiệu: sốt, rét run. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Ho đờm đục màu gỉ sắt",
+            "reason": "Dấu hiệu: đờm gỉ sắt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Đau ngực kiểu màng phổi bên phải",
+            "reason": "Dấu hiệu: đau ngực kiểu màng phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang phổi: đông đặc thùy giữa phải",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin 2,8 ng/mL",
+            "reason": "Dấu hiệu: procalcitonin 2,8. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Không có tiền sử bệnh phổi mạn",
+            "reason": "Dấu hiệu: không có không có bệnh phổi mạn. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 6,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 6,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V07",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Theo luật cố định, 0 câu gợi ý Viêm phổi, 5 câu gợi ý Suy tim, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Không sốt, không ho đờm",
+            "reason": "Dấu hiệu: không có sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "CRP 3 mg/L, bạch cầu 6,8 G/L",
+            "reason": "Dấu hiệu: CRP 3. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Phù mềm ấn lõm hai cẳng chân",
+            "reason": "Dấu hiệu: phù. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang: bóng tim to, tái phân bố tuần hoàn phổi",
+            "reason": "Dấu hiệu: bóng tim to / ứ huyết phổi trên X-quang. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Tăng cân 5 kg trong hai tuần",
+            "reason": "Dấu hiệu: tăng cân nhanh. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 6,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V08",
+        "h1": "ASTHMA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và HEART_FAILURE. Theo luật cố định, 5 câu gợi ý Hen phế quản, 0 câu gợi ý Suy tim, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Khò khè khi tiếp xúc lông mèo",
+            "reason": "Dấu hiệu: khò khè / ran rít, khởi phát khi tiếp xúc dị nguyên. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Triệu chứng hết sau khi xịt salbutamol",
+            "reason": "Dấu hiệu: đáp ứng với thuốc giãn phế quản. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Chàm da từ nhỏ",
+            "reason": "Dấu hiệu: cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Siêu âm tim bình thường, phân suất tống máu 65%",
+            "reason": "Dấu hiệu: siêu âm tim bình thường. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Không phù chân, không khó thở khi nằm",
+            "reason": "Dấu hiệu: không có khó thở khi nằm / kịch phát về đêm, không có phù. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V09",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và PNEUMONIA. Theo luật cố định, 3 câu gợi ý COPD, 2 câu gợi ý Viêm phổi, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 50 bao-năm",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 50. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Đang dùng tiotropium hằng ngày",
+            "reason": "Dấu hiệu: đang dùng thuốc nền COPD. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Lồng ngực hình thùng, rì rào phế nang giảm",
+            "reason": "Dấu hiệu: lồng ngực hình thùng. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Sốt 38,7 độ",
+            "reason": "Dấu hiệu: sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang: đám mờ mới ở đáy phổi trái",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V10",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Theo luật cố định, 3 câu gợi ý COPD, 1 câu gợi ý Suy tim, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Hút thuốc lá 45 bao-năm",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 45. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,48.",
+            "reason": "Dấu hiệu: FEV1/FVC 0,48. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 90 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 90. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Phù nhẹ mắt cá chân hai bên",
+            "reason": "Dấu hiệu: phù. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V11",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Theo luật cố định, 0 câu gợi ý Suy tim, 5 câu gợi ý Hen phế quản, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Bệnh nhân nữ 30 tuổi, ho khan và khò khè về đêm",
+            "reason": "Dấu hiệu: khò khè / ran rít. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Lưu lượng đỉnh dao động 25% trong ngày",
+            "reason": "Dấu hiệu: dao động lưu lượng đỉnh 25. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP 45 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 45. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Điện tâm đồ và siêu âm tim bình thường",
+            "reason": "Dấu hiệu: siêu âm tim bình thường. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Triệu chứng nặng lên khi hít bụi",
+            "reason": "Dấu hiệu: khởi phát khi tiếp xúc dị nguyên. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V12",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Theo luật cố định, 0 câu gợi ý COPD, 0 câu gợi ý Hen phế quản, 4 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Bệnh nhân 60 tuổi đến khám vì ho và khó thở",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Huyết áp 128/76 mmHg, mạch 84 lần/phút",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "SpO2 95% khí trời",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Chưa đo chức năng hô hấp",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V13",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Theo luật cố định, 4 câu gợi ý Viêm phổi, 0 câu gợi ý Suy tim, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39 độ, ho đờm mủ",
+            "reason": "Dấu hiệu: sốt, đờm mủ / đờm đục. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "X-quang: đông đặc thùy dưới trái",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 60 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 60. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Không phù chân",
+            "reason": "Dấu hiệu: không có phù. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V14",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Theo luật cố định, 5 câu gợi ý COPD, 0 câu gợi ý Hen phế quản, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "68-year-old man with progressive dyspnea over five years",
+            "reason": "Dấu hiệu: khó thở tăng dần nhiều năm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Smoked 45 pack-years",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 45. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Post-bronchodilator FEV1/FVC 0.52 with minimal reversibility",
+            "reason": "Dấu hiệu: FEV1/FVC 0.52. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Denies childhood asthma, eczema or allergic rhinitis",
+            "reason": "Dấu hiệu: không có cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "CT shows centrilobular emphysema",
+            "reason": "Dấu hiệu: khí phế thũng. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V15",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Theo luật cố định, 5 câu gợi ý Suy tim, 0 câu gợi ý Viêm phổi, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sleeps on three pillows because of orthopnea",
+            "reason": "Dấu hiệu: khó thở khi nằm / kịch phát về đêm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Bilateral pitting edema to the knees",
+            "reason": "Dấu hiệu: phù. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "BNP 1850 pg/mL",
+            "reason": "Dấu hiệu: BNP 1850. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Afebrile, white cell count 7.1.",
+            "reason": "Dấu hiệu: không sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Ejection fraction 25 percent on echocardiogram",
+            "reason": "Dấu hiệu: phân suất tống máu 25. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V16",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Theo luật cố định, 4 câu gợi ý Viêm phổi, 0 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Fever of 39.4 C with rigors since yesterday",
+            "reason": "Dấu hiệu: sốt, rét run. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Productive cough with rust-colored sputum",
+            "reason": "Dấu hiệu: đờm gỉ sắt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Chest X-ray shows right lower lobe consolidation",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Lifelong non-smoker",
+            "reason": "Dấu hiệu: không hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V17",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Theo luật cố định, 2 câu gợi ý Hen phế quản, 2 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "35 pack-year smoker",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 35. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Fixed airflow obstruction, post-bronchodilator FEV1/FVC 0.61.",
+            "reason": "Dấu hiệu: FEV1/FVC 0.61. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Seasonal allergic rhinitis since childhood",
+            "reason": "Dấu hiệu: cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Blood eosinophils 450 cells per microliter",
+            "reason": "Dấu hiệu: bạch cầu ái toan 450. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V18",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và ASTHMA. Theo luật cố định, 0 câu gợi ý Viêm phổi, 5 câu gợi ý Hen phế quản, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "No fever and no sputum",
+            "reason": "Dấu hiệu: không có sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Chest X-ray is clear",
+            "reason": "Dấu hiệu: X-quang phổi bình thường. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Diffuse expiratory wheeze after exposure to cat dander",
+            "reason": "Dấu hiệu: khò khè / ran rít, khởi phát khi tiếp xúc dị nguyên. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Peak flow improved from 210 to 380 after albuterol",
+            "reason": "Dấu hiệu: đáp ứng với thuốc giãn phế quản. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "C-reactive protein 2 mg/L",
+            "reason": "Dấu hiệu: CRP 2. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V19",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "5 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Theo luật cố định, 4 câu gợi ý Suy tim, 1 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Known ischemic cardiomyopathy with ejection fraction 30 percent",
+            "reason": "Dấu hiệu: bệnh cơ tim / nhồi máu cơ tim cũ, phân suất tống máu 30. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Paroxysmal nocturnal dyspnea twice this week",
+            "reason": "Dấu hiệu: khó thở khi nằm / kịch phát về đêm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Jugular venous distension is present",
+            "reason": "Dấu hiệu: tĩnh mạch cổ nổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Dyspnea improved after intravenous furosemide",
+            "reason": "Dấu hiệu: đáp ứng với lợi tiểu. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Former smoker, 10 pack-years",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 10. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 5,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 5,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V20",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Theo luật cố định, 0 câu gợi ý COPD, 0 câu gợi ý Suy tim, 4 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Patient presents with cough, shortness of breath and fatigue",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Blood pressure 118/76, heart rate 90.",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Inhalers and cardiovascular medications as prescribed",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "No spirometry or echocardiogram is available",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "dev",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V21",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và PNEUMONIA. Theo luật cố định, 1 câu gợi ý Hen phế quản, 0 câu gợi ý Viêm phổi, 3 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Ho và khò khè tái phát mỗi khi trở trời từ năm 10 tuổi",
+            "reason": "Dấu hiệu: khò khè / ran rít. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "Nhiệt độ 36,7 độ",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Công thức máu và CRP trong giới hạn bình thường",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "X-quang phổi không thấy thâm nhiễm",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V22",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Theo luật cố định, 2 câu gợi ý Suy tim, 0 câu gợi ý Hen phế quản, 2 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Bệnh nhân nam 71 tuổi, tăng huyết áp 20 năm không kiểm soát",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Nghe tim có tiếng T3.",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "supporting",
+            "text": "Không có tiền sử dị ứng, test phục hồi phế quản âm tính",
+            "reason": "Dấu hiệu: không có cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 6100 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 6100. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 2,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 2,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V23",
+        "h1": "PNEUMONIA",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và ASTHMA. Theo luật cố định, 1 câu gợi ý Viêm phổi, 0 câu gợi ý Hen phế quản, 3 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Sốt 39,4 độ, rét run từ hôm qua",
+            "reason": "Dấu hiệu: sốt, rét run. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "Nghe ran nổ khu trú đáy phổi phải",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Chưa từng có cơn khò khè nào trước đây",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Cấy đờm mọc phế cầu",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V24",
+        "h1": "COPD",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và HEART_FAILURE. Theo luật cố định, 0 câu gợi ý COPD, 3 câu gợi ý Suy tim, 1 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Chưa bao giờ hút thuốc, không tiếp xúc khói bụi",
+            "reason": "Dấu hiệu: không có hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "Đo chức năng hô hấp bình thường",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "counter",
+            "text": "Siêu âm tim: phân suất tống máu 28%, thất trái giãn",
+            "reason": "Dấu hiệu: phân suất tống máu 28. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở giảm rõ sau tiêm furosemid",
+            "reason": "Dấu hiệu: đáp ứng với lợi tiểu. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V25",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Theo luật cố định, 0 câu gợi ý Viêm phổi, 3 câu gợi ý COPD, 1 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Hút thuốc lào và thuốc lá 30 năm",
+            "reason": "Dấu hiệu: hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Khó thở tăng dần nhiều năm, lần này không sốt",
+            "reason": "Dấu hiệu: không có sốt, khó thở tăng dần nhiều năm. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "Procalcitonin dưới 0,05 ng/mL",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang: phổi tăng sáng, vòm hoành dẹt, không có đông đặc",
+            "reason": "Dấu hiệu: không có đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V26",
+        "h1": "HEART_FAILURE",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và COPD. Theo luật cố định, 2 câu gợi ý Suy tim, 2 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Phù chân cuối ngày, nằm đầu cao mới ngủ được",
+            "reason": "Dấu hiệu: phù. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Hút thuốc lá 25 bao-năm",
+            "reason": "Dấu hiệu: hút thuốc (bao-năm) 25. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "FEV1/FVC sau thuốc giãn phế quản là 0,62.",
+            "reason": "Dấu hiệu: FEV1/FVC 0,62. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP 2100 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 2100. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V27",
+        "h1": "COPD",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và ASTHMA. Theo luật cố định, 1 câu gợi ý COPD, 0 câu gợi ý Hen phế quản, 3 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Triệu chứng dai dẳng hằng ngày, không có khoảng hết hẳn",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Test phục hồi phế quản âm tính",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Bạch cầu ái toan trong máu 60/µL",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "supporting",
+            "text": "Chưa từng bị viêm mũi dị ứng",
+            "reason": "Dấu hiệu: không có cơ địa dị ứng / chàm. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V28",
+        "h1": "ASTHMA",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "1 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và PNEUMONIA. Theo luật cố định, 1 câu gợi ý Hen phế quản, 2 câu gợi ý Viêm phổi, 1 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Tiền sử hen từ nhỏ, bỏ thuốc dự phòng ba tháng nay",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "counter",
+            "text": "Sốt 38,8 độ và ho đờm vàng",
+            "reason": "Dấu hiệu: sốt, đờm mủ / đờm đục. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "X-quang có đám mờ thùy trên trái",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Khò khè lan tỏa hai bên phổi",
+            "reason": "Dấu hiệu: khò khè / ran rít. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 1
+        }
+      },
+      {
+        "id": "V29",
+        "h1": "HEART_FAILURE",
+        "h2": "ASTHMA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=ASTHMA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và ASTHMA. Theo luật cố định, 0 câu gợi ý Suy tim, 4 câu gợi ý Hen phế quản, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Echocardiogram is normal with an ejection fraction of 64 percent",
+            "reason": "Dấu hiệu: siêu âm tim bình thường. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "NT-proBNP is 38 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 38. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "Wheezing occurs every spring and clears with a budesonide inhaler",
+            "reason": "Dấu hiệu: khò khè / ran rít. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "counter",
+            "text": "No edema and no orthopnea",
+            "reason": "Dấu hiệu: không có khó thở khi nằm / kịch phát về đêm, không có phù. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V30",
+        "h1": "COPD",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=COPD, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): COPD và PNEUMONIA. Theo luật cố định, 3 câu gợi ý COPD, 0 câu gợi ý Viêm phổi, 1 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chronic productive cough for ten winters in a row",
+            "reason": "Dấu hiệu: ho khạc đờm mạn tính. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "Temperature 36.6 C, white cell count 6.9.",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "supporting",
+            "text": "Chest film shows hyperinflation without infiltrate",
+            "reason": "Dấu hiệu: không có đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Smokes one pack a day since age 17.",
+            "reason": "Dấu hiệu: hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 3,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 3,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V31",
+        "h1": "PNEUMONIA",
+        "h2": "HEART_FAILURE",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=HEART_FAILURE",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và HEART_FAILURE. Theo luật cố định, 4 câu gợi ý Viêm phổi, 0 câu gợi ý Suy tim, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "supporting",
+            "text": "Chills and temperature of 39.1 C for two days",
+            "reason": "Dấu hiệu: thân nhiệt 39.1. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Lobar infiltrate in the left lower lobe on chest X-ray",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Neck veins are flat and there is no peripheral edema",
+            "reason": "Dấu hiệu: không có phù. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "NT-proBNP is 70 pg/mL",
+            "reason": "Dấu hiệu: NT-proBNP 70. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 4,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V32",
+        "h1": "ASTHMA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=ASTHMA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): ASTHMA và COPD. Theo luật cố định, 1 câu gợi ý Hen phế quản, 0 câu gợi ý COPD, 3 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "19-year-old college student with episodic chest tightness after running",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Symptom free between episodes",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "supporting",
+            "text": "Never smoked",
+            "reason": "Dấu hiệu: không hút thuốc. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "neutral",
+            "text": "FEV1 rose 22 percent after albuterol",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 1,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 5,
+          "findings_used": 1,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V33",
+        "h1": "HEART_FAILURE",
+        "h2": "PNEUMONIA",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=HEART_FAILURE, H2=PNEUMONIA",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "0 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): HEART_FAILURE và PNEUMONIA. Theo luật cố định, 0 câu gợi ý Suy tim, 0 câu gợi ý Viêm phổi, 4 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "neutral",
+            "text": "Patient reports feeling short of breath",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Heart rate 88, blood pressure 124/78.",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Takes vitamin D daily",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          },
+          {
+            "category": "neutral",
+            "text": "Chest imaging has not been done",
+            "reason": "Không có luật nào xếp được câu này về một trong hai bệnh."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 0,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 0,
+          "findings_used": 0,
+          "dangers": 0
+        }
+      },
+      {
+        "id": "V34",
+        "h1": "PNEUMONIA",
+        "h2": "COPD",
+        "mode": "deterministic_template",
+        "llm_calls": 0,
+        "seconds": 0.0,
+        "warnings": [],
+        "trace": [
+          "Khử định danh; H1=PNEUMONIA, H2=COPD",
+          "3 đoạn phác đồ",
+          "Xếp câu lâm sàng theo luật cố định",
+          "4 câu khớp bệnh án",
+          "2 cờ đỏ theo luật, 0 do LLM gợi ý"
+        ],
+        "reasoning": "Giả thuyết cần đối chiếu (chế độ deterministic_template): PNEUMONIA và COPD. Theo luật cố định, 3 câu gợi ý Viêm phổi, 1 câu gợi ý COPD, 0 câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định.",
+        "reasoning_kept": false,
+        "evidence": [
+          {
+            "category": "counter",
+            "text": "Emphysema diagnosed eight years ago, on home oxygen",
+            "reason": "Dấu hiệu: khí phế thũng. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "New fever of 38.9 C",
+            "reason": "Dấu hiệu: sốt. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "Procalcitonin 4.1 ng/mL",
+            "reason": "Dấu hiệu: procalcitonin 4.1. Xếp theo luật, cần bác sĩ xác nhận."
+          },
+          {
+            "category": "supporting",
+            "text": "New right middle lobe consolidation compared with last month",
+            "reason": "Dấu hiệu: đông đặc / thâm nhiễm phổi. Xếp theo luật, cần bác sĩ xác nhận."
+          }
+        ],
+        "investigations": [
+          "Đo chức năng thông khí phổi (Hô hấp ký) trước và sau nghiệm pháp giãn phế quản",
+          "Chụp X-quang tim phổi thẳng hoặc CT lồng ngực liều thấp",
+          "Xét nghiệm tổng phân tích tế bào máu và nồng độ CRP định lượng"
+        ],
+        "offsets_exact": true,
+        "drafts": [],
+        "split": "test",
+        "score": {
+          "correct": 4,
+          "wrong": 0,
+          "irrelevant": 0,
+          "either": 0,
+          "flag_right": 0,
+          "flag_wrong": 0,
+          "findings": 4,
+          "findings_used": 4,
+          "dangers": 1
+        }
+      }
+    ]
+  }
+}

@@ -132,8 +132,10 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
         )
         for s in state.grounded_spans
     ]
-    has_verified_guideline = any(reference.source_verified for reference in guideline_refs)
-    has_insufficient_evidence = top1 not in DISEASE_DISPLAY_NAMES or not grounded_spans
+    # Unclassified sentences are shown for context; they are not evidence for either hypothesis.
+    has_insufficient_evidence = top1 not in DISEASE_DISPLAY_NAMES or all(
+        span.category == "neutral" for span in grounded_spans
+    )
 
     return AgentExplainResponse(
         status="insufficient_evidence" if has_insufficient_evidence else "success",
@@ -157,7 +159,7 @@ def explain_clinical_case(request: AgentExplainRequest) -> AgentExplainResponse:
         guideline_citations=guideline_refs,
         claim_audits=[ClaimAudit(**item) for item in state.claim_audits],
         red_flags=state.red_flags,
-        recommended_investigations=state.recommended_investigations if has_verified_guideline else [],
+        recommended_investigations=state.recommended_investigations if guideline_refs else [],
         hallucination_filtered_count=state.hallucination_filtered_count,
         has_insufficient_evidence=has_insufficient_evidence,
         warning=" ".join(warnings) or None,
