@@ -342,11 +342,11 @@ class EvidenceGrounder:
         s = int(top["start"])
         e = int(top["end"])
         text_in_note = raw_clinical_note[s:e]
-        default_label = (
-            "Bằng chứng ủng hộ"
-            if category == "supporting"
-            else ("Dấu hiệu cờ đỏ" if category == "red_flag" else "Yếu tố phân biệt")
-        )
+        default_label = {
+            "supporting": "Gợi ý chẩn đoán chính",
+            "red_flag": "Dấu hiệu cờ đỏ",
+            "neutral": "Chưa phân loại",
+        }.get(category, "Gợi ý chẩn đoán còn lại")
         return {
             "start_char": s,
             "end_char": e,

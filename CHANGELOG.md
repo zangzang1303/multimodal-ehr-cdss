@@ -4,11 +4,32 @@ Tất cả các thay đổi quan trọng trong dự án M-CDSS (Multimodal Clini
 
 ---
 
+## [Agentic RAG: bật LLM mặc định] - 2027-01-01
+
+### Đã đổi
+- `/agent/explain` mặc định gọi Ollama cục bộ (`qwen3:4b-instruct`); không có máy chủ LLM thì lùi về luật cố định kèm `warning`. Tắt bằng `MCDSS_LLM_BASE_URL=off`. Bản deploy Render và phép đo độ trễ nội bộ đặt sẵn `off`.
+
+---
+
+## [Agentic RAG: xếp bằng chứng theo luật ở chế độ mặc định] - 2027-01-01
+
+### Đã sửa
+- `deterministic_template` không còn chia câu xen kẽ "ủng hộ" / "phân biệt" bất kể nội dung (từng xếp "Orthopnea at night" vào phía chống lại suy tim). `src/agent/evidence_rules.py` xếp theo luật và nêu dấu hiệu đã khớp; câu không rõ thuộc loại mới `neutral`. Trên 14 ca `test` do AI gán nhãn: đúng phía 34/34 (trước 25/52), dùng 34/58 dữ kiện (trước 89,7%).
+- `source_verified` không còn mặc định là `true`: 14/64 đoạn phác đồ không có ghi nhận nay trả về `source_verified = false` trong API (giao diện không hiển thị). Khuyến nghị xét nghiệm vẫn hiển thị trong trường hợp này.
+- `/agent/explain` trả `insufficient_evidence` khi không câu nào xếp được về H1 hoặc H2.
+
+### Đã đổi
+- Nhãn bằng chứng ghi thẳng tên bệnh ("Gợi ý Suy tim", "Gợi ý COPD", "Chưa phân loại") ở cả hai chế độ. Mã `supporting` / `counter` giữ nguyên.
+
+Số liệu RAG, neo bằng chứng và độ trễ trong `results/registry.json` đo trước thay đổi này và chưa được đo lại.
+
+---
+
 ## [Agentic RAG: chế độ LLM] - 2027-01-01
 
 ### Thêm
 - Chế độ `reasoning_mode = "llm"` cho `/agent/explain` (mặc định tắt): JSON có cấu trúc, kiểm chứng trích dẫn/số liệu/mã phác đồ, vòng tự sửa, LLM tự xin tra thêm phác đồ, tự lùi về template khi lỗi. Chi tiết: `docs/04_AGENTIC_RAG_AND_EXPLAINABILITY.md` mục 6.
-- Phản hồi có thêm `llm_model`, `agent_trace`; `claim_audits` có thêm `category`, `source_type`, `guideline_chunk_id`. Giao diện hiển thị `warning` và các bước tác tử.
+- Phản hồi có thêm `llm_model`, `agent_trace`; `claim_audits` có thêm `category`, `source_type`, `guideline_chunk_id`. Giao diện hiển thị `warning`.
 - `scripts/eval_agent_llm.py`, `data/agent_llm_vignettes.json`, `results/agent_llm/`: kiểm tra sơ bộ chế độ LLM trên 34 ca do AI gán nhãn. Trên 14 ca không dùng để chỉnh, Qwen3-4B-Instruct xếp đúng phía 52/52 câu (trước khi sửa: 19/27; mẫu tất định: 25/52). Bảng và các kiểu sai còn lại ở `docs/04` mục 6.
 - `src/agent/safety_auditor.py`: cờ đỏ về nhịp thở, phù phổi cấp, hội chứng vành cấp, ý thức.
 

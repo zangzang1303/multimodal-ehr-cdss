@@ -12,6 +12,8 @@ import { EvidenceSpan } from "@/lib/api";
 interface EvidenceViewerProps {
   rawNotes: string;
   spans: EvidenceSpan[];
+  primaryName: string;
+  differentialName?: string;
   hallucinationFilteredCount?: number;
   onOpenGuidelineDrawer?: () => void;
 }
@@ -19,6 +21,8 @@ interface EvidenceViewerProps {
 export default function EvidenceViewer({
   rawNotes,
   spans,
+  primaryName,
+  differentialName,
   hallucinationFilteredCount = 0,
   onOpenGuidelineDrawer,
 }: EvidenceViewerProps) {
@@ -100,6 +104,14 @@ export default function EvidenceViewer({
             "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30",
           bulletColor: "bg-rose-500",
         };
+      case "neutral":
+        return {
+          markClass:
+            "bg-slate-500/10 text-slate-800 dark:text-slate-200 border-b-2 border-slate-400 hover:bg-slate-500/20",
+          badgeBg:
+            "bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30",
+          bulletColor: "bg-slate-400",
+        };
       default:
         return {
           markClass:
@@ -122,7 +134,7 @@ export default function EvidenceViewer({
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold flex items-center gap-1">
             <ShieldCheck className="w-3 h-3" />
-            {validSpans.length} đoạn chứng cứ
+            {validSpans.length} đoạn trích
           </span>
         </div>
 
@@ -130,11 +142,17 @@ export default function EvidenceViewer({
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            Ủng hộ chẩn đoán chính
+            Gợi ý {primaryName}
           </span>
+          {differentialName && (
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
+              Gợi ý {differentialName}
+            </span>
+          )}
           <span className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
-            Chẩn đoán phân biệt
+            <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+            Chưa phân loại
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />

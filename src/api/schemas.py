@@ -328,11 +328,11 @@ class EvidenceSpan(BaseModel):
     start: Optional[int] = Field(default=None, ge=0, description="Alias for start_char")
     end: Optional[int] = Field(default=None, ge=0, description="Alias for end_char")
     text: str = Field(..., description="Exact substring matched within the note")
-    category: Literal["supporting", "counter", "red_flag"] = Field(
+    category: Literal["supporting", "counter", "neutral", "red_flag"] = Field(
         default="supporting",
-        description="Category of evidence: supporting top-1 diagnosis, counter/differential, or red-flag emergency",
+        description="supporting: suggests the top-1 diagnosis; counter: suggests the top-2; neutral: not classified; red_flag: emergency",
     )
-    label: str = Field(..., description="Human-readable badge label (e.g., 'Bằng chứng ủng hộ', 'Dấu hiệu cờ đỏ')")
+    label: str = Field(..., description="Human-readable badge label (e.g., 'Gợi ý Suy tim', 'Chưa phân loại')")
     reason: Optional[str] = Field(default=None, description="Clinical reason or guideline criteria why this text is significant")
     confidence: float = Field(default=1.0, ge=0.0, le=1.0, description="Grounding confidence")
     is_exact: bool = Field(default=True, description="Whether matched exactly or via normalized regex")
@@ -355,7 +355,7 @@ class ClaimAudit(BaseModel):
     match_type: str = "none"
     reason: Optional[str] = None
     clinical_interpretation_note: Optional[str] = None
-    category: Optional[Literal["supporting", "counter", "red_flag"]] = None
+    category: Optional[Literal["supporting", "counter", "neutral", "red_flag"]] = None
     source_type: Literal["patient_note"] = Field(
         default="patient_note", description="Where the quoted text comes from"
     )
@@ -379,7 +379,7 @@ class GuidelineReference(BaseModel):
     source_id: str = Field(default="", description="Stable source document identifier")
     version: str = Field(default="", description="Source edition or year")
     section_locator: str = Field(default="", description="Section or page locator")
-    source_verified: bool = Field(default=False, description="Whether source metadata was verified")
+    source_verified: bool = Field(default=False, description="True only if the guideline file records that the source was checked")
     guideline_source: str = Field(..., description="Guideline name (GOLD 2024, GINA 2024, ESC 2023, BYT 2020)")
     disease_entity: str = Field(..., description="Disease entity (COPD, ASTHMA, HEART_FAILURE, PNEUMONIA)")
     section_title: str = Field(..., description="Guideline section header")

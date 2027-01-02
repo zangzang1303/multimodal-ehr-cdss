@@ -21,20 +21,11 @@ import {
 } from "lucide-react";
 import {
     AgentExplainResponse,
-    AgentStep,
     explainClinicalCase,
     MultimodalMockResponse,
 } from "@/lib/api";
 import EvidenceViewer from "@/components/EvidenceViewer";
 import GuidelineDrawer from "@/components/GuidelineDrawer";
-
-const AGENT_NODE_LABELS: Record<AgentStep["node"], string> = {
-    triage: "Chọn giả thuyết",
-    retrieve: "Tra phác đồ",
-    reason: "Biện luận",
-    ground: "Kiểm chứng",
-    safety: "Soát cờ đỏ",
-};
 
 interface DiagnosticCardProps {
     result: MultimodalMockResponse;
@@ -226,11 +217,7 @@ export default function DiagnosticCard({
                 {/* Top-1 Diagnosis Showcase */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
                     <div>
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                            Gợi ý chẩn đoán có xác suất cao nhất (Mô hình tham
-                            khảo)
-                        </span>
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1 flex items-center gap-3">
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
                             <span>{topPrediction.disease_name}</span>
                         </h3>
                         <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 flex items-center gap-2">
@@ -448,14 +435,6 @@ export default function DiagnosticCard({
                                     </span>
                                 </div>
                             </div>
-                            {result.prediction_source === "checkpoint" && (
-                                <p className="md:col-span-3 text-[11px] text-slate-500 dark:text-slate-400 italic">
-                                    Ước lượng bằng cách che phương thức còn lại trên cùng mô hình
-                                    cross-attention (văn bản → câu giữ chỗ RQ4; bảng số → trung bình
-                                    tập train, biến phân loại &quot;thiếu&quot;); không phải mô hình đơn
-                                    phương thức huấn luyện riêng.
-                                </p>
-                            )}
                         </div>
                     )}
                 </div>
@@ -528,7 +507,7 @@ export default function DiagnosticCard({
                             {explainLoading ? (
                                 <>
                                     <Activity className="w-4 h-4 animate-spin" />
-                                    <span>Đang đối chiếu phác đồ...</span>
+                                    <span>Đang đối chiếu phác đồ, có thể mất khoảng một phút...</span>
                                 </>
                             ) : (
                                 <>
@@ -562,26 +541,6 @@ export default function DiagnosticCard({
                                         <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300">
                                             Biện Luận Chẩn Đoán Phân Biệt:
                                         </span>
-                                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-mono">
-                                            {explainData.reasoning_mode === "llm"
-                                                ? `Chế độ: LLM (${explainData.llm_model}) + kiểm chứng trích dẫn`
-                                                : "Chế độ: deterministic_template (Pipeline truy xuất + neo bằng chứng tất định)"}
-                                        </span>
-                                        {explainData.retrieval_mode && (
-                                            <span
-                                                className={`text-[10px] px-2 py-0.5 rounded-full font-mono border ${
-                                                    explainData.retrieval_mode === "hybrid_rrf"
-                                                        ? "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30"
-                                                        : "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30"
-                                                }`}
-                                                title="Đường truy xuất phác đồ của lần đối chiếu này"
-                                            >
-                                                Truy xuất:{" "}
-                                                {explainData.retrieval_mode === "hybrid_rrf"
-                                                    ? `Qdrant + BM25 (${explainData.embedding_mode || "dense"})`
-                                                    : "BM25 (dự phòng, không có Qdrant)"}
-                                            </span>
-                                        )}
                                         <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30">
                                             {explainData.primary_diagnosis_name}{" "}
                                             (Ưu tiên)
@@ -616,13 +575,6 @@ export default function DiagnosticCard({
                                 <p className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
                                     {explainData.differential_reasoning}
                                 </p>
-
-                                {explainData.reasoning_mode === "llm" && (
-                                    <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                                        Phần biện luận do mô hình ngôn ngữ viết. Hệ thống chỉ kiểm chứng
-                                        trích dẫn, số liệu và mã phác đồ, không kiểm chứng kết luận y khoa.
-                                    </p>
-                                )}
 
                                 {explainData.warning && (
                                     <p className="flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
@@ -679,31 +631,12 @@ export default function DiagnosticCard({
                                     )}
                             </div>
 
-                            {explainData.agent_trace && explainData.agent_trace.length > 0 && (
-                                <details className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs">
-                                    <summary className="cursor-pointer font-semibold text-slate-700 dark:text-slate-300">
-                                        Các bước tác tử đã chạy ({explainData.agent_trace.length})
-                                    </summary>
-                                    <ol className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-400">
-                                        {explainData.agent_trace.map((step, i) => (
-                                            <li key={`step-${i}`} className="flex gap-2">
-                                                <span className="w-32 flex-shrink-0 font-semibold">
-                                                    {i + 1}. {AGENT_NODE_LABELS[step.node]}
-                                                </span>
-                                                <span className="flex-1">{step.detail}</span>
-                                                <span className="font-mono text-slate-400">
-                                                    {Math.round(step.duration_ms)} ms
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ol>
-                                </details>
-                            )}
-
                             {/* Evidence Viewer with Highlighted Spans */}
                             <EvidenceViewer
                                 rawNotes={explainData.display_note}
                                 spans={explainData.grounded_spans}
+                                primaryName={explainData.primary_diagnosis_name}
+                                differentialName={explainData.differential_diagnosis_name}
                                 hallucinationFilteredCount={
                                     explainData.hallucination_filtered_count
                                 }

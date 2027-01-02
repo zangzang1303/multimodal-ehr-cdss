@@ -10,6 +10,7 @@ FRONTEND_BASE_URL="${FRONTEND_BASE_URL:-http://127.0.0.1:3000}"
 API_BASE_URL="${API_BASE_URL%/}"
 FRONTEND_BASE_URL="${FRONTEND_BASE_URL%/}"
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-20}"
+EXPLAIN_TIMEOUT_SECONDS="${EXPLAIN_TIMEOUT_SECONDS:-120}"  # the LLM may use up to MCDSS_LLM_TIMEOUT_S (90)
 ALLOW_LIGHTWEIGHT_NO_TORCH=0
 
 for arg in "$@"; do
@@ -115,7 +116,7 @@ read -r -d '' EXPLAIN_PAYLOAD <<'EOF' || true
 }
 EOF
 
-code=$(curl -sS -m "${TIMEOUT_SECONDS}" -X POST -H "Content-Type: application/json" -d "${EXPLAIN_PAYLOAD}" -o /tmp/mcdss_explain.json -w "%{http_code}" "${API_BASE_URL}/api/v1/agent/explain" || echo "000")
+code=$(curl -sS -m "${EXPLAIN_TIMEOUT_SECONDS}" -X POST -H "Content-Type: application/json" -d "${EXPLAIN_PAYLOAD}" -o /tmp/mcdss_explain.json -w "%{http_code}" "${API_BASE_URL}/api/v1/agent/explain" || echo "000")
 if [ "$code" = "200" ] && json_check "import json; d=json.load(open('/tmp/mcdss_explain.json')); spans = d.get('verified_spans') or d.get('evidence_spans') or []; assert len(spans) > 0"; then
     pass_check "POST /api/v1/agent/explain" "HTTP ${code} with non-empty verified_spans"
 else

@@ -123,6 +123,9 @@ def main() -> None:
         measurement_mode = "http_docker_end_to_end"
         client = httpx.Client(base_url=target_url, timeout=30.0)
     else:
+        # The published latency is that of deterministic_template. With --base-url, start the server
+        # with MCDSS_LLM_BASE_URL=off to measure the same thing.
+        os.environ["MCDSS_LLM_BASE_URL"] = "off"
         from fastapi.testclient import TestClient
         from src.api.main import app
 

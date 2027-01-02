@@ -80,7 +80,7 @@ class ClinicalChunk:
         data["guideline_source"] = self.source_id
         data["disease_entity"] = self.target_disease
         data["section_locator"] = self.page_or_section
-        data["source_verified"] = bool(extra.get("source_verified", True))
+        data["source_verified"] = bool(extra.get("source_verified", False))
         if extra:
             data.update(extra)
         data.pop("extra_metadata", None)

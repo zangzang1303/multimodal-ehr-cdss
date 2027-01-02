@@ -14,6 +14,7 @@ in ``warnings``.
 from __future__ import annotations
 
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
@@ -30,6 +31,7 @@ from src.agent.diagnostic_agent import (
     template_claims,
 )
 from src.agent.evidence_grounder import EvidenceGrounder
+from src.agent.evidence_rules import COUNTER, NEUTRAL, SUPPORTING, short_name
 from src.agent.llm_client import LLMClient, LLMError, LLMOutputError
 from src.agent.retriever import HybridGuidelineRetriever
 from src.agent.safety_auditor import audit_red_flags
@@ -190,7 +192,7 @@ class DiagnosticStateGraph:
 
     def _reason(self, state: DiagnosticGraphState) -> str:
         if state.reasoning_mode == TEMPLATE_MODE:
-            return "Liệt kê câu lâm sàng theo mẫu tất định"
+            return "Xếp câu lâm sàng theo luật cố định"
         previous, state.draft = state.draft, None
         state.llm_calls += 1
         state.llm_error = None
@@ -237,18 +239,25 @@ class DiagnosticStateGraph:
         )
 
     def _ground_template(self, state: DiagnosticGraphState) -> str:
-        claims = template_claims(state.clean_notes)
+        claims = template_claims(
+            state.clean_notes, state.primary_diagnosis, state.differential_diagnosis
+        )
         state.grounded_spans, state.hallucination_filtered_count = self.grounder.ground_evidence_claims(
             raw_clinical_note=state.clean_notes, claims=claims
         )
         state.claim_audits = self.grounder.ground_claims_detailed(
             state.clean_notes, [c["text"] for c in claims]
         )
+        for audit, claim in zip(state.claim_audits, claims):
+            audit["category"] = claim["category"]
+        counts = Counter(span["category"] for span in state.grounded_spans)
         state.recommended_investigations = list(TEMPLATE_INVESTIGATIONS)
         state.differential_reasoning = (
             f"Giả thuyết cần đối chiếu (chế độ {TEMPLATE_MODE}): "
             f"{state.primary_diagnosis} và {state.differential_diagnosis}. "
-            f"Có {len(state.grounded_spans)} đoạn khớp chính xác với ghi chú đã khử định danh. "
+            f"Theo luật cố định, {counts[SUPPORTING]} câu gợi ý {short_name(state.primary_diagnosis)}, "
+            f"{counts[COUNTER]} câu gợi ý {short_name(state.differential_diagnosis)}, "
+            f"{counts[NEUTRAL]} câu chưa phân loại. Số câu không nói lên bệnh nào khả năng cao hơn. "
             "Các trích đoạn phác đồ cần được bác sĩ kiểm tra nguồn và phiên bản trước khi quyết định."
         )
         return f"{len(state.grounded_spans)} câu khớp bệnh án"

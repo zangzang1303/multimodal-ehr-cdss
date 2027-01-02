@@ -170,7 +170,7 @@ def load_extended_guideline_corpus(base_corpus: Optional[List[Dict[str, Any]]] =
                         "clinical_category": raw.get("clinical_category", "DIAGNOSTIC_CRITERIA"),
                         "evidence_level": raw.get("evidence_level") or "N/A",
                         "text_content": raw.get("text_content", ""),
-                        "source_verified": bool(meta.get("source_verified", True)),
+                        "source_verified": bool(meta.get("source_verified", False)),
                         "is_paraphrase": bool(meta.get("is_paraphrase", True)),
                         "keywords": meta.get("keywords", []),
                     }
